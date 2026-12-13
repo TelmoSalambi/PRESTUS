@@ -41,8 +41,14 @@ async function photos() {
     const unique = [...new Set(widths)].sort((a, b) => a - b);
     for (const w of unique) {
       const base = sharp(input).resize({ width: w, withoutEnlargement: true });
-      await base.clone().avif({ quality: 52, effort: 6 }).toFile(path.join(out, `${slug}-${w}.avif`));
-      await base.clone().webp({ quality: 74, effort: 6 }).toFile(path.join(out, `${slug}-${w}.webp`));
+      await base
+        .clone()
+        .avif({ quality: 52, effort: 6 })
+        .toFile(path.join(out, `${slug}-${w}.avif`));
+      await base
+        .clone()
+        .webp({ quality: 74, effort: 6 })
+        .toFile(path.join(out, `${slug}-${w}.webp`));
     }
     // Placeholder minúsculo (blur-up) embutido no HTML
     const lqip = await sharp(input).resize(24).webp({ quality: 40 }).toBuffer();
@@ -77,10 +83,16 @@ async function brand() {
   const { width, height } = await sharp(trimmed).metadata();
 
   // Logótipo completo (azul e branco), 2× para ecrãs retina a ~56px de altura
-  await sharp(trimmed).resize({ height: 160 }).webp({ quality: 90 }).toFile(path.join(out, 'logo.webp'));
+  await sharp(trimmed)
+    .resize({ height: 160 })
+    .webp({ quality: 90 })
+    .toFile(path.join(out, 'logo.webp'));
   await sharp(trimmed).resize({ height: 160 }).png().toFile(path.join(out, 'logo.png'));
   const white = await tinted(trimmed, '#ffffff');
-  await sharp(white).resize({ height: 160 }).webp({ quality: 90 }).toFile(path.join(out, 'logo-white.webp'));
+  await sharp(white)
+    .resize({ height: 160 })
+    .webp({ quality: 90 })
+    .toFile(path.join(out, 'logo-white.webp'));
 
   // Símbolo (o "P" à esquerda) para favicons
   const markW = Math.round(width * 0.17);
@@ -90,13 +102,24 @@ async function brand() {
     .png()
     .toBuffer();
   const markWhite = await tinted(mark, '#ffffff');
-  await sharp(markWhite).resize({ height: 160 }).webp({ quality: 90 }).toFile(path.join(out, 'mark-white.webp'));
-  await sharp(mark).resize({ height: 160 }).webp({ quality: 90 }).toFile(path.join(out, 'mark.webp'));
+  await sharp(markWhite)
+    .resize({ height: 160 })
+    .webp({ quality: 90 })
+    .toFile(path.join(out, 'mark-white.webp'));
+  await sharp(mark)
+    .resize({ height: 160 })
+    .webp({ quality: 90 })
+    .toFile(path.join(out, 'mark.webp'));
 
   const square = async (size, bg, pad) => {
     const inner = Math.round(size * (1 - pad * 2));
     const icon = await sharp(markWhite)
-      .resize({ width: inner, height: inner, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .resize({
+        width: inner,
+        height: inner,
+        fit: 'contain',
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      })
       .toBuffer();
     return sharp({ create: { width: size, height: size, channels: 4, background: bg } })
       .composite([{ input: icon, gravity: 'center' }])
@@ -152,8 +175,16 @@ async function brand() {
       .jpeg({ quality: 82, mozjpeg: true })
       .toFile(path.join(PUB, 'og', `og-${lang}.jpg`));
   };
-  await og('pt', 'Construção · Fiscalização · Fornecimentos', 'Alvarás IRCOP 6.ª Classe · Fornecedor do Estado SNCP n.º 671/2025');
-  await og('en', 'Construction · Supervision · Supply', 'IRCOP Class 6 licences · State Supplier SNCP No. 671/2025');
+  await og(
+    'pt',
+    'Construção · Fiscalização · Fornecimentos',
+    'Alvarás IRCOP 6.ª Classe · Fornecedor do Estado SNCP n.º 671/2025',
+  );
+  await og(
+    'en',
+    'Construction · Supervision · Supply',
+    'IRCOP Class 6 licences · State Supplier SNCP No. 671/2025',
+  );
   console.log('brand  logo, ícones, og');
 }
 

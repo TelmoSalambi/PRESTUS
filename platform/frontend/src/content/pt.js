@@ -93,7 +93,8 @@ export default {
       },
       notFound: {
         title: 'Página não encontrada | PRESTUS',
-        description: 'O endereço solicitado não foi encontrado no website institucional da PRESTUS.',
+        description:
+          'O endereço solicitado não foi encontrado no website institucional da PRESTUS.',
       },
     },
   },
@@ -281,8 +282,7 @@ export default {
       },
     ],
     ctaTitle: 'Precisa do dossier de habilitação para um concurso?',
-    ctaText:
-      'Solicite a nossa pasta documental ou descarregue o Portfólio Corporativo oficial.',
+    ctaText: 'Solicite a nossa pasta documental ou descarregue o Portfólio Corporativo oficial.',
   },
 
   credentialsPage: {
@@ -395,7 +395,8 @@ export default {
     servicesTitle: 'Principais Áreas',
     officesTitle: 'Presença em Angola',
     downloadPortfolio: 'Descarregar Portfólio (PDF)',
-    copyright: 'PRESTUS — Comércio & Prestação de Serviços (SU), LDA. Todos os direitos reservados.',
+    copyright:
+      'PRESTUS — Comércio & Prestação de Serviços (SU), LDA. Todos os direitos reservados.',
     tagline: 'Compromisso • Realização • Conformidade Legal',
   },
 

@@ -1,31 +1,34 @@
-import { useTranslation } from 'react-i18next';
-import { PORTFOLIO_FILE } from '../config.js';
+import { PORTFOLIO_FILE, buildMailtoUrl, buildWhatsAppUrl } from '../content/company.js';
 
-export default function CtaBand() {
-  const { t } = useTranslation();
+export default function CtaBand({ copy }) {
+  const { ctaBand } = copy.home;
 
   return (
-    <section className="cta-section" aria-label={t('cta.label')}>
-      <div className="container cta-inner reveal">
-        <div>
-          <span className="section-label section-label-light">{t('cta.label')}</span>
-          <h2>
-            {t('cta.titleA')}
-            <em>{t('cta.titleEm')}</em>
-            {t('cta.titleB')}
-          </h2>
-          <p>{t('cta.text')}</p>
+    <section className="section cta-band">
+      <div className="container cta-band-grid">
+        <div className="cta-band-copy">
+          <span className="eyebrow">{ctaBand.label}</span>
+          <h2>{ctaBand.title}</h2>
+          <p>{ctaBand.text}</p>
         </div>
-        <div className="cta-actions">
-          <a href="#contacto" className="btn btn-gold btn-lg">
-            {t('cta.primary')}
+
+        <div className="cta-band-actions">
+          <a
+            href={buildWhatsAppUrl(copy.whatsapp.defaultMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-whatsapp btn-lg"
+          >
+            {ctaBand.whatsappCta}
           </a>
           <a
-            href={PORTFOLIO_FILE}
-            className="btn btn-ghost btn-lg"
-            download={PORTFOLIO_FILE.split('/').pop()}
+            href={buildMailtoUrl(copy.contactPage.emailSubject, copy.contactPage.emailBody)}
+            className="btn btn-accent btn-lg"
           >
-            {t('cta.secondary')}
+            {ctaBand.emailCta}
+          </a>
+          <a href={PORTFOLIO_FILE} download className="btn btn-outline-light btn-lg">
+            {ctaBand.portfolioCta}
           </a>
         </div>
       </div>

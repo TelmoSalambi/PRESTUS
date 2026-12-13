@@ -185,18 +185,14 @@ export function buildSeoMeta({ key = 'home', lang = 'pt', serviceId = null }) {
     description = pageSeo.description;
 
     if (key === 'home') {
-      jsonLd.push(
-        buildOrganizationSchema(),
-        ...buildLocalBusinessesSchema(),
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: `${COMPANY.shortName} — ${lang === 'en' ? 'Commitment & Delivery' : 'Compromisso e Realização'}`,
-          url: `${SITE_URL}/`,
-          inLanguage: ['pt', 'en'],
-          publisher: { '@id': `${SITE_URL}/#organization` },
-        },
-      );
+      jsonLd.push(buildOrganizationSchema(), ...buildLocalBusinessesSchema(), {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: `${COMPANY.shortName} — ${lang === 'en' ? 'Commitment & Delivery' : 'Compromisso e Realização'}`,
+        url: `${SITE_URL}/`,
+        inLanguage: ['pt', 'en'],
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      });
     } else if (key !== 'notFound') {
       jsonLd.push(
         buildOrganizationSchema(),

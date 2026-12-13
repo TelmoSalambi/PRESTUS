@@ -2,61 +2,18 @@
  * src/routes.jsx
  * Definição única de rotas PT/EN e catálogo de rotas para pré-renderização SSG.
  */
-import { Link, useOutletContext } from 'react-router';
 import RouteLayout from './components/RouteLayout.jsx';
 import { getCopy, getRoutePath } from './content/i18n.js';
 import { SERVICES } from './content/services.js';
-import HomePage from './pages/HomePage.jsx';
 import CompanyPage from './pages/CompanyPage.jsx';
-import ServicesPage from './pages/ServicesPage.jsx';
-
-function RouteSummaryView({ pageKey, serviceId = null }) {
-  const { lang, copy } = useOutletContext();
-
-  if (pageKey === 'serviceDetail' && serviceId) {
-    const service = SERVICES.find((item) => item.id === serviceId);
-    const localized = service?.[lang];
-    if (!localized) return null;
-    return (
-      <article>
-        <Link to={copy.routes.services}>{copy.servicesPage.backToList}</Link>
-        <p>{localized.category}</p>
-        <h1>{localized.title}</h1>
-        <p>{localized.headline}</p>
-        <p>{localized.summary}</p>
-      </article>
-    );
-  }
-
-  if (pageKey === 'notFound') {
-    return (
-      <section>
-        <p>{copy.notFoundPage.code}</p>
-        <h1>{copy.notFoundPage.title}</h1>
-        <p>{copy.notFoundPage.text}</p>
-        <Link to={copy.routes.home}>{copy.notFoundPage.ctaHome}</Link>
-      </section>
-    );
-  }
-
-  const pageMap = {
-    methodology: copy.methodologyPage,
-    procurement: copy.procurementPage,
-    credentials: copy.credentialsPage,
-    faq: copy.faqPage,
-    contact: copy.contactPage,
-  };
-  const page = pageMap[pageKey];
-  if (!page) return null;
-
-  return (
-    <section>
-      <p>{page.label}</p>
-      <h1>{page.title}</h1>
-      <p>{page.subtitle}</p>
-    </section>
-  );
-}
+import ContactPage from './pages/ContactPage.jsx';
+import CredentialsPage from './pages/CredentialsPage.jsx';
+import FaqPage from './pages/FaqPage.jsx';
+import HomePage from './pages/HomePage.jsx';
+import MethodologyPage from './pages/MethodologyPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+import ProcurementPage from './pages/ProcurementPage.jsx';
+import ServicesPage, { ServiceDetailView } from './pages/ServicesPage.jsx';
 
 function buildLocaleChildren(lang) {
   const copy = getCopy(lang);
@@ -80,32 +37,32 @@ function buildLocaleChildren(lang) {
     },
     ...SERVICES.map((service) => ({
       path: `${servicePrefix}/${lang === 'en' ? service.slugEn : service.slugPt}`,
-      element: <RouteSummaryView pageKey="serviceDetail" serviceId={service.id} />,
+      element: <ServiceDetailView serviceId={service.id} />,
       handle: { key: 'serviceDetail', lang, serviceId: service.id },
     })),
     {
       path: copy.routes.methodology.replace(/^\/(en\/)?/, ''),
-      element: <RouteSummaryView pageKey="methodology" />,
+      Component: MethodologyPage,
       handle: { key: 'methodology', lang, serviceId: null },
     },
     {
       path: copy.routes.procurement.replace(/^\/(en\/)?/, ''),
-      element: <RouteSummaryView pageKey="procurement" />,
+      Component: ProcurementPage,
       handle: { key: 'procurement', lang, serviceId: null },
     },
     {
       path: copy.routes.credentials.replace(/^\/(en\/)?/, ''),
-      element: <RouteSummaryView pageKey="credentials" />,
+      Component: CredentialsPage,
       handle: { key: 'credentials', lang, serviceId: null },
     },
     {
       path: copy.routes.faq.replace(/^\/(en\/)?/, ''),
-      element: <RouteSummaryView pageKey="faq" />,
+      Component: FaqPage,
       handle: { key: 'faq', lang, serviceId: null },
     },
     {
       path: copy.routes.contact.replace(/^\/(en\/)?/, ''),
-      element: <RouteSummaryView pageKey="contact" />,
+      Component: ContactPage,
       handle: { key: 'contact', lang, serviceId: null },
     },
   ];
@@ -123,12 +80,12 @@ export const routes = [
       },
       {
         path: '404',
-        element: <RouteSummaryView pageKey="notFound" />,
+        Component: NotFoundPage,
         handle: { key: 'notFound', lang: 'pt', serviceId: null },
       },
       {
         path: '*',
-        element: <RouteSummaryView pageKey="notFound" />,
+        Component: NotFoundPage,
         handle: { key: 'notFound', lang: 'pt', serviceId: null },
       },
     ],

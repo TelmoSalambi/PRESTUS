@@ -21,8 +21,7 @@ function buildSitemapXml(routes, buildSeoMeta) {
   const today = new Date().toISOString().slice(0, 10);
   const entries = routes.map((route) => {
     const meta = buildSeoMeta(route);
-    const priority =
-      route.key === 'home' ? '1.0' : route.key === 'services' ? '0.9' : '0.8';
+    const priority = route.key === 'home' ? '1.0' : route.key === 'services' ? '0.9' : '0.8';
     const changefreq = route.key === 'home' || route.key === 'services' ? 'weekly' : 'monthly';
     return [
       '  <url>',
@@ -70,9 +69,7 @@ async function main() {
   await fs.writeFile(path.join(DIST, 'sitemap.xml'), sitemapXml, 'utf8');
   await fs.rm(DIST_SSR, { recursive: true, force: true });
 
-  console.log(
-    `prerender  ${PRERENDER_ROUTES.length} páginas geradas + sitemap.xml (${SITE_URL})`,
-  );
+  console.log(`prerender  ${PRERENDER_ROUTES.length} páginas geradas + sitemap.xml (${SITE_URL})`);
 }
 
 main();

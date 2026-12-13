@@ -8,33 +8,39 @@ export const SERVICE_PILLARS = [
     id: 'engineering',
     pt: {
       title: 'Engenharia & Infraestrutura',
-      description: 'Empreitadas de construção civil e fiscalização técnica com alvarás IRCOP de 6.ª Classe.',
+      description:
+        'Empreitadas de construção civil e fiscalização técnica com alvarás IRCOP de 6.ª Classe.',
     },
     en: {
       title: 'Engineering & Infrastructure',
-      description: 'Civil construction works and technical supervision backed by IRCOP Class 6 licenses.',
+      description:
+        'Civil construction works and technical supervision backed by IRCOP Class 6 licenses.',
     },
   },
   {
     id: 'operations',
     pt: {
       title: 'Saúde, Educação & Operações',
-      description: 'Equipamento hospitalar, merenda escolar certificada e higienização de infraestruturas.',
+      description:
+        'Equipamento hospitalar, merenda escolar certificada e higienização de infraestruturas.',
     },
     en: {
       title: 'Healthcare, Education & Operations',
-      description: 'Hospital equipment, certified school catering and institutional sanitation services.',
+      description:
+        'Hospital equipment, certified school catering and institutional sanitation services.',
     },
   },
   {
     id: 'supply',
     pt: {
       title: 'Tecnologia, Logística & Fornecimentos',
-      description: 'Redes informáticas, mobiliário corporativo, logística nacional, pescas e aprovisionamento.',
+      description:
+        'Redes informáticas, mobiliário corporativo, logística nacional, pescas e aprovisionamento.',
     },
     en: {
       title: 'Technology, Logistics & Supply',
-      description: 'IT networks, corporate furniture, national logistics, fisheries and general procurement.',
+      description:
+        'IT networks, corporate furniture, national logistics, fisheries and general procurement.',
     },
   },
 ];
