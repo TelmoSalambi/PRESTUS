@@ -1,0 +1,102 @@
+/**
+ * src/components/RouteLayout.jsx
+ * Moldura institucional PT/EN com MotionConfig, Lenis, Topbar, Header, ViewTransition e Footer.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
+import Lenis from 'lenis';
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
+import { ViewTransition, useEffect, useSyncExternalStore } from 'react';
+import { Outlet, useLocation, useMatches } from 'react-router';
+import { getAlternateRoutes, getCopy } from '../content/i18n.js';
+import { buildSeoMeta, syncClientSeo } from '../seo/meta.js';
+import FloatingActions from './FloatingActions.jsx';
+import Footer from './Footer.jsx';
+import Header from './Header.jsx';
+import ScrollProgress from './ScrollProgress.jsx';
+import Topbar from './Topbar.jsx';
+
+const emptySubscribe = () => () => {};
+
+export default function RouteLayout() {
+  const matches = useMatches();
+  const location = useLocation();
+  const leaf = matches[matches.length - 1];
+  const handle = leaf?.handle || { key: 'notFound', lang: 'pt', serviceId: null };
+  const { key, lang, serviceId } = handle;
+  const copy = getCopy(lang);
+  const alternate = getAlternateRoutes(key, serviceId);
+  const telemetryReady = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+
+  useEffect(() => {
+    const meta = buildSeoMeta({ key, lang, serviceId });
+    syncClientSeo(meta);
+  }, [key, lang, serviceId]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
+    };
+    rafId = window.requestAnimationFrame(raf);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!location.hash && typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [location.pathname, location.hash]);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={domAnimation} strict>
+        <div className="app-shell">
+          <ScrollProgress />
+          <a href="#main-content" className="skip-link">
+            {copy.skipLink}
+          </a>
+          <Topbar copy={copy} />
+          <Header copy={copy} lang={lang} alternate={alternate} />
+
+          <ViewTransition>
+            <main id="main-content" className="app-main">
+              <Outlet context={{ lang, copy, handle }} />
+            </main>
+          </ViewTransition>
+
+          <Footer copy={copy} lang={lang} />
+          <FloatingActions copy={copy} />
+          {telemetryReady && (
+            <>
+              <Analytics />
+              <SpeedInsights />
+            </>
+          )}
+        </div>
+      </LazyMotion>
+    </MotionConfig>
+  );
+}
