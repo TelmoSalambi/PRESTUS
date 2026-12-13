@@ -1,0 +1,69 @@
+# PRESTUS — Revisão completa e próximos passos (13/12/2026)
+
+Ramo: `redesign-multipagina`. Estado: build, lint e format **verdes**; 37 páginas pré-renderizadas
+(8 estáticas ×2 idiomas + 10 serviços ×2 + 404); sem links internos partidos.
+
+## Próxima sessão (pedido do dono, 13/12)
+
+**Criar uma página altamente profissional para cada área de atuação, ao estilo landing page.**
+Hoje cada área usa `ServiceDetailView` (`src/pages/ServicesPage.jsx`): hero + imagem + lista + sidebar. É curto.
+Ponto de partida sugerido (secção 5 do `PLANO-REDESIGN-2026-12-13.md`, adaptada a landing page):
+
+1. Hero de impacto com foto da área, kicker `01 / 10`, título, lead, CTA WhatsApp com mensagem pré-preenchida
+2. Faixa de prova: alvará/classe/valor máximo aplicável, SNCP
+3. Enquadramento (texto + bloco de dados)
+4. Âmbito / o que fazemos (lista com hairlines)
+5. Como trabalhamos (4 passos, partilhados com `/metodologia`)
+6. O que precisamos de si (3 requisitos)
+7. FAQ da área (3–4 perguntas, todas no HTML) + JSON-LD
+8. CTA final + navegação anterior/seguinte entre áreas
+
+Conteúdo novo a escrever por área (PT e EN): lead, requisitos, FAQ, dados do alvará. Vive em `src/content/services.js`.
+
+### Decisão pendente do dono (perguntar antes de começar)
+O plano de hoje (`PLANO-REDESIGN-2026-12-13.md`) e o código divergem:
+
+| | Plano 13/12 | Código actual |
+|---|---|---|
+| Visual | Stitch, **sem dourado** | Navy & Gold |
+| Fontes | Manrope / Lato / Source Code Pro | Archivo / Inter / JetBrains Mono |
+| Rotas | `/areas-de-atuacao/...`, `/en/areas/...` | `/servicos/...`, `/en/services/...` |
+| Navegação | dropdown com as 10 áreas | links simples |
+| Outras | página `/sectores` | não existe |
+
+Escolher um antes de construir as landing pages.
+
+## Problemas encontrados na revisão
+
+### Críticos
+- ~~Ramo só local~~ → enviado para o GitHub em 13/12.
+- Plano vs código divergentes (acima).
+- **FAQ**: só a resposta aberta vai para o HTML (1 de 5); o JSON-LD declara as 5. Renderizar todas e usar `hidden` nas fechadas (`src/pages/FaqPage.jsx`).
+
+### Importantes
+- 404 sempre em PT, mesmo em `/en/...` (rota `*` com `lang: 'pt'` em `src/routes.jsx`).
+- `npm audit`: 1 crítica + 4 altas (dev tooling: vite 8.3.0, cross-spawn, zod…) → `npm audit fix` (vite 8.4.2).
+- Bundle JS 549 KB (173 KB gzip) num só ficheiro; dividir por página/idioma.
+- `Header.jsx`: `end` em `services` tira o estado activo nas páginas de detalhe; Metodologia e FAQ só no menu móvel.
+- `syncClientSeo` não actualiza JSON-LD e deixa hreflang antigo na 404 (navegação no cliente).
+- Lenis + `window.scrollTo` no `RouteLayout` podem conflituar (confirmar no browser).
+
+### Conteúdo (confirmar com o dono)
+- Afirmações que têm de se manter verdadeiras: "AGT & INSS Regularizados", "Empresa de Pequena Dimensão Certificada", "24–48 h úteis", validade dos alvarás (fiscalização vence **Fev/2027**).
+- Nome completo do gerente na homepage e NISS em 4 sítios: confirmar que é para publicar.
+- E-mail `@gmail.com` apresentado como "e-mail corporativo" → criar `@prestus.ao`.
+- Foto `logistica` com marca "ANGOLA CARGO"; fotos com ar de IA.
+- "Pilares Institucionais" repetido (eyebrow + título) na Empresa; âmbito do alvará de fiscalização difere entre FAQ ("pontes") e Credenciais ("monumentos").
+
+### Qualidade / limpeza
+- Filtros de serviços sem `aria-pressed`; setas em texto `->`; muitos estilos inline.
+- README desactualizado (React 18, i18next, `config.js`).
+- Dois `vercel.json`; `converter_webp.py`, `Logo.png` na raiz; ramo `master`; `.agents/` (1,9 MB); `prestus-redesign-multipagina.md` duplica o plano.
+- Zero testes (sugestão: smoke test que confirma 37 páginas com `<h1>` e `<title>`).
+
+## O que está bem
+HTML completo por rota com title/description/canonical/hreflang/sitemap; 404 com `noindex`; PT/EN com chaves
+idênticas; imagens AVIF/WebP responsivas com LQIP; skip link, foco visível, `prefers-reduced-motion`;
+headers de segurança; sem rewrite catch-all.
+
+Nota: não foi possível ver o site no browser nesta sessão (extensão do Chrome desligada) — fazer verificação visual amanhã.
