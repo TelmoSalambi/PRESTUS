@@ -36,7 +36,7 @@ Escolher um antes de construir as landing pages.
 ## Problemas encontrados na revisão
 
 ### Críticos
-- ~~Ramo só local~~ → enviado para o GitHub em 13/12.
+- **Ramo só local** (nunca enviado para o GitHub): fazer `git push -u origin redesign-multipagina`. Em 13/12 o push ficou à espera de login e foi cancelado.
 - Plano vs código divergentes (acima).
 - **FAQ**: só a resposta aberta vai para o HTML (1 de 5); o JSON-LD declara as 5. Renderizar todas e usar `hidden` nas fechadas (`src/pages/FaqPage.jsx`).
 
