@@ -35,9 +35,8 @@ certidão tributária caducada (12/03/2026), NISS visível, fotos pequenas/de or
 
 ## Atualização — fim da sessão (14/12, noite)
 
-Tudo gravado e enviado no ramo `redesign-multipagina` (último commit `582424d`).
-**Ainda NÃO publicado**: o dono aprovou publicar em https://prestus.vercel.app, mas o
-merge do PR #1 falhou por rede (GitHub instável) e a sessão foi interrompida.
+**PUBLICADO**: o PR #1 foi juntado ao `main` (commit `aa5a79f`, apesar de o comando ter dado erro de rede)
+e a Vercel publicou em produção: https://prestus.vercel.app. Trabalho futuro continua no `main`.
 
 ### Feito nesta sessão
 - Banner da equipa nítido (`Nitido.jpg`, 7680×2400) → `banner-equipa.jpg` 3840×1200 + versão telemóvel.
@@ -49,7 +48,6 @@ merge do PR #1 falhou por rede (GitHub instável) e a sessão foi interrompida.
   `vercel.json` da raiz); textos PT/EN reescritos; páginas institucionais com cor própria (`site.css`).
 
 ### Próximo passo (amanhã)
-1. Publicar: `gh pr merge 1 --merge` (ou merge de `redesign-multipagina` em `main` e push) →
-   a Vercel publica em https://prestus.vercel.app. Confirmar no fim que o link mostra a versão nova.
+1. Abrir https://prestus.vercel.app e confirmar com o dono que está tudo bem (início, áreas, telemóvel).
 2. Perguntar ao dono se quer banner com foto também em Empresa, Serviços, Contratação pública e
    Contactos (hoje abrem com bloco de cor sem foto) e que fotos usar.
