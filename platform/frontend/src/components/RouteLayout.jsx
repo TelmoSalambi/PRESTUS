@@ -7,6 +7,7 @@ import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/components.css';
 import '../styles/pages.css';
+import '../styles/service-landing.css';
 
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
@@ -15,6 +16,7 @@ import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import { ViewTransition, useEffect, useRef, useSyncExternalStore } from 'react';
 import { Outlet, useLocation, useMatches } from 'react-router';
 import { getAlternateRoutes, getCopy } from '../content/i18n.js';
+import { getServiceTheme, themeVars } from '../content/serviceThemes.js';
 import { buildSeoMeta, syncClientSeo } from '../seo/meta.js';
 import FloatingActions from './FloatingActions.jsx';
 import Footer from './Footer.jsx';
@@ -80,7 +82,18 @@ export default function RouteLayout() {
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation} strict>
-        <div className="app-shell">
+        <div
+          className={`app-shell${serviceId ? ' has-theme' : ''}`}
+          style={
+            serviceId
+              ? {
+                  ...themeVars(serviceId),
+                  '--header-solid': getServiceTheme(serviceId).deep,
+                  '--progress-color': getServiceTheme(serviceId).accent,
+                }
+              : undefined
+          }
+        >
           <ScrollProgress />
           <a href="#main-content" className="skip-link">
             {copy.skipLink}

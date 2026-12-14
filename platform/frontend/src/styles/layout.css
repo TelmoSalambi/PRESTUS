@@ -24,7 +24,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: var(--gold-500);
+  background: var(--progress-color, var(--gold-500));
   transform-origin: 0% 50%;
   z-index: var(--z-progress);
   pointer-events: none;
@@ -46,7 +46,7 @@
 }
 
 .site-header.is-solid {
-  background-color: rgba(9, 24, 62, 0.97);
+  background-color: var(--header-solid, rgba(9, 24, 62, 0.97));
   backdrop-filter: saturate(140%) blur(10px);
   border-bottom-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 30px rgba(2, 10, 30, 0.28);
