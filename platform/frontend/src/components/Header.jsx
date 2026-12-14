@@ -1,244 +1,332 @@
-import { useState, useEffect, useRef, Fragment } from 'react';
-import { useTranslation } from 'react-i18next';
-import { lockScroll, unlockScroll } from '../utils/scrollLock.js';
+import { AnimatePresence, m } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router';
+import { buildWhatsAppUrl } from '../content/company.js';
+import { getRoutePath } from '../content/i18n.js';
+import { getServiceTheme } from '../content/serviceThemes.js';
+import { SERVICES } from '../content/services.js';
 
-const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+const NAV_KEYS = ['home', 'company', 'services', 'procurement', 'contact'];
 
-/** Shared PT/EN language switcher — renders compact (PT|EN) or full-name variants. */
-function LangSwitcher({ i18n, t, variant, onChange }) {
-  const langs =
-    variant === 'full'
-      ? [
-          { code: 'pt', label: t('header.langPt') },
-          { code: 'en', label: t('header.langEn') },
-        ]
-      : [
-          { code: 'pt', label: 'PT', aria: t('header.switchToPt') },
-          { code: 'en', label: 'EN', aria: t('header.switchToEn') },
-        ];
-
+function Chevron() {
   return (
-    <div className={variant === 'full' ? 'mobile-lang-selector' : 'lang-selector'}>
-      {langs.map((lang, idx) => (
-        <Fragment key={lang.code}>
-          {variant !== 'full' && idx > 0 && <span className="lang-divider">|</span>}
-          <button
-            type="button"
-            className={`lang-btn ${i18n.language.startsWith(lang.code) ? 'active' : ''}`}
-            aria-label={lang.aria}
-            onClick={() => onChange(lang.code)}
-          >
-            {lang.label}
-          </button>
-        </Fragment>
-      ))}
-    </div>
+    <svg
+      className="nav-chevron"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      aria-hidden="true"
+    >
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
   );
 }
 
-export default function Header() {
-  const { t, i18n } = useTranslation();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('inicio');
-  const menuRef = useRef(null);
-  const previousMenuFocusRef = useRef(null);
+/**
+ * Cabeçalho por cima do banner: transparente no topo da página, fundo azul sólido ao fazer
+ * scroll. `solid` força o fundo desde o início (páginas sem banner escuro, como a 404).
+ */
+export default function Header({ copy, lang, alternate, solid = false }) {
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [areasOpen, setAreasOpen] = useState(false);
+  const [drawerAreasOpen, setDrawerAreasOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
-  // Sticky header on scroll
+  const servicesActive =
+    location.pathname === copy.routes.services ||
+    location.pathname.startsWith(`${copy.routes.services}/`);
+
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open (ref-counted)
+  // Fecha a lista de áreas com Escape ou clique fora.
   useEffect(() => {
-    if (isMobileOpen) {
-      lockScroll();
-      return () => unlockScroll();
-    }
-  }, [isMobileOpen]);
-
-  // ESC key to close mobile menu
-  useEffect(() => {
+    if (!areasOpen) return undefined;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape' && isMobileOpen) {
-        setIsMobileOpen(false);
-      }
+      if (e.key === 'Escape') setAreasOpen(false);
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isMobileOpen]);
-
-  // Focus management: focus first link on open, restore trigger on close
-  useEffect(() => {
-    if (!isMobileOpen) return undefined;
-    previousMenuFocusRef.current = document.activeElement;
-    const firstFocusable = menuRef.current?.querySelector(FOCUSABLE_SELECTOR);
-    firstFocusable?.focus();
+    const onPointerDown = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) setAreasOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
     return () => {
-      const prev = previousMenuFocusRef.current;
-      if (prev && typeof prev.focus === 'function') prev.focus();
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
     };
-  }, [isMobileOpen]);
+  }, [areasOpen]);
 
-  // Tab focus trap while the drawer is open
   useEffect(() => {
-    if (!isMobileOpen) return undefined;
+    if (!menuOpen) return undefined;
     const onKeyDown = (e) => {
-      if (e.key !== 'Tab') return;
-      const focusables = menuRef.current?.querySelectorAll(FOCUSABLE_SELECTOR);
-      if (!focusables || !focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      const active = document.activeElement;
-
-      if (!menuRef.current.contains(active)) {
-        e.preventDefault();
-        first.focus();
-      } else if (e.shiftKey && active === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && active === last) {
-        e.preventDefault();
-        first.focus();
-      }
+      if (e.key === 'Escape') setMenuOpen(false);
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isMobileOpen]);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
 
-  // Active nav link on scroll
-  useEffect(() => {
-    const sections = document.querySelectorAll('section[id]');
-    if (!sections.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: '-40% 0px -55% 0px',
-        threshold: 0,
-      },
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
-
-  const changeLang = (lang) => {
-    i18n.changeLanguage(lang);
-  };
-
-  const navLinks = [
-    { href: '#inicio', label: t('nav.home'), id: 'inicio' },
-    { href: '#sobre', label: t('nav.about'), id: 'sobre' },
-    { href: '#servicos', label: t('nav.services'), id: 'servicos' },
-    { href: '#credenciais', label: t('nav.credentials'), id: 'credenciais' },
-    { href: '#faq', label: t('nav.faq'), id: 'faq' },
-    { href: '#contacto', label: t('nav.contact'), id: 'contacto' },
-  ];
+  const closeMenu = () => setMenuOpen(false);
+  const isSolid = solid || scrolled || areasOpen;
 
   return (
     <>
-      <header className={`main-header ${isScrolled ? 'scrolled' : ''}`}>
-        <div className="container header-container">
-          <a href="#inicio" className="logo-link" aria-label={t('header.logoAlt')}>
-            <img src="/Logo.png" alt="PRESTUS Logo" className="header-logo" />
-          </a>
+      <header className={`site-header${isSolid ? ' is-solid' : ''}`}>
+        <div className="container header-inner">
+          <Link to={copy.routes.home} className="brand-link" aria-label={copy.nav.logoAlt}>
+            <img
+              src="/brand/logo-white.webp"
+              alt="PRESTUS"
+              className="brand-logo"
+              width="395"
+              height="160"
+              decoding="async"
+            />
+          </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="nav-desktop" aria-label={t('header.navDesktop')}>
-            <ul className="nav-list">
-              {navLinks.map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={link.href}
-                    className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
+          <nav className="desktop-nav" aria-label={copy.nav.navDesktop}>
+            {NAV_KEYS.map((key) =>
+              key === 'services' ? (
+                <div
+                  key={key}
+                  ref={dropdownRef}
+                  className={`nav-dropdown${areasOpen ? ' is-open' : ''}`}
+                >
+                  <button
+                    type="button"
+                    className={`nav-link nav-dropdown-trigger${servicesActive ? ' is-active' : ''}`}
+                    aria-expanded={areasOpen}
+                    aria-controls="areas-menu"
+                    onClick={() => setAreasOpen((open) => !open)}
                   >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+                    {copy.nav.services}
+                    <Chevron />
+                  </button>
+
+                  <div
+                    id="areas-menu"
+                    className="nav-dropdown-panel"
+                    hidden={!areasOpen}
+                    aria-label={copy.nav.areasMenu}
+                  >
+                    <ul className="nav-dropdown-grid">
+                      {SERVICES.map((service) => (
+                        <li key={service.id}>
+                          <NavLink
+                            to={getRoutePath('serviceDetail', lang, service.id)}
+                            className={({ isActive }) =>
+                              `nav-dropdown-link${isActive ? ' is-active' : ''}`
+                            }
+                            style={{ '--dot': getServiceTheme(service.id).accent }}
+                            onClick={() => setAreasOpen(false)}
+                          >
+                            {service[lang].shortTitle}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      to={copy.routes.services}
+                      className="nav-dropdown-all"
+                      onClick={() => setAreasOpen(false)}
+                    >
+                      {copy.nav.allAreas}
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <NavLink
+                  key={key}
+                  to={copy.routes[key]}
+                  end={key === 'home'}
+                  className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
+                >
+                  {copy.nav[key]}
+                </NavLink>
+              ),
+            )}
           </nav>
 
-          {/* Utility Actions (Language & CTA) */}
-          <div className="header-utilities">
-            <LangSwitcher i18n={i18n} t={t} variant="compact" onChange={changeLang} />
-            <a href="#contacto" className="btn btn-accent btn-header">
-              {t('header.cta')}
-            </a>
+          <div className="header-actions">
+            {alternate && (
+              <div className="lang-switch" role="group" aria-label={copy.nav.switchLangLabel}>
+                <Link
+                  to={alternate.pt}
+                  className={`lang-pill${lang === 'pt' ? ' is-current' : ''}`}
+                  hrefLang="pt"
+                  aria-current={lang === 'pt' ? 'true' : undefined}
+                >
+                  PT
+                </Link>
+                <Link
+                  to={alternate.en}
+                  className={`lang-pill${lang === 'en' ? ' is-current' : ''}`}
+                  hrefLang="en"
+                  aria-current={lang === 'en' ? 'true' : undefined}
+                >
+                  EN
+                </Link>
+              </div>
+            )}
 
-            {/* Mobile Menu Trigger */}
+            <Link to={copy.routes.contact} className="x-btn x-btn-primary x-btn-sm header-cta">
+              {copy.nav.cta}
+            </Link>
+
             <button
-              className={`menu-toggle ${isMobileOpen ? 'open' : ''}`}
-              aria-expanded={isMobileOpen}
-              aria-controls="mobile-nav"
-              aria-label={t('header.openMenu')}
-              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              type="button"
+              className="menu-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation-drawer"
+              aria-label={menuOpen ? copy.nav.closeMenu : copy.nav.openMenu}
+              onClick={() => setMenuOpen((prev) => !prev)}
             >
-              <span className="hamburger-box">
-                <span className="hamburger-inner"></span>
+              <span className="menu-bars" aria-hidden="true">
+                <span />
+                <span />
+                <span />
               </span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
-      <div
-        className={`mobile-menu-overlay ${isMobileOpen ? 'open' : ''}`}
-        id="mobile-nav"
-        ref={menuRef}
-        aria-hidden={!isMobileOpen}
-        onClick={(e) => {
-          if (e.target.id === 'mobile-nav') setIsMobileOpen(false);
-        }}
-      >
-        <nav className="nav-mobile" aria-label={t('header.navMobile')}>
-          <ul className="mobile-nav-list">
-            {navLinks.map((link) => (
-              <li key={`mob-${link.id}`}>
-                <a
-                  href={link.href}
-                  className={`mobile-nav-link ${activeSection === link.id ? 'active' : ''}`}
-                  onClick={() => setIsMobileOpen(false)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="mobile-menu-footer">
-            <LangSwitcher
-              i18n={i18n}
-              t={t}
-              variant="full"
-              onChange={(code) => {
-                changeLang(code);
-                setIsMobileOpen(false);
-              }}
+      <AnimatePresence>
+        {menuOpen && (
+          <>
+            <m.div
+              className="drawer-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={closeMenu}
+              aria-hidden="true"
             />
-            <a
-              href="#contacto"
-              className="btn btn-accent mobile-cta-btn"
-              onClick={() => setIsMobileOpen(false)}
+            <m.aside
+              id="mobile-navigation-drawer"
+              className="mobile-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label={copy.nav.navMobile}
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 28, stiffness: 280 }}
             >
-              {t('header.cta')}
-            </a>
-          </div>
-        </nav>
-      </div>
+              <div className="drawer-header">
+                <img
+                  src="/brand/logo-white.webp"
+                  alt="PRESTUS"
+                  className="brand-logo"
+                  width="395"
+                  height="160"
+                />
+                <button
+                  type="button"
+                  className="drawer-close"
+                  aria-label={copy.nav.closeMenu}
+                  onClick={closeMenu}
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <nav className="drawer-nav" aria-label={copy.nav.navMobile}>
+                {NAV_KEYS.map((key) =>
+                  key === 'services' ? (
+                    <div key={key} className="drawer-group">
+                      <button
+                        type="button"
+                        className={`drawer-link drawer-group-trigger${servicesActive ? ' is-active' : ''}`}
+                        aria-expanded={drawerAreasOpen}
+                        aria-controls="drawer-areas"
+                        onClick={() => setDrawerAreasOpen((open) => !open)}
+                      >
+                        {copy.nav.services}
+                        <Chevron />
+                      </button>
+                      <ul id="drawer-areas" className="drawer-sublist" hidden={!drawerAreasOpen}>
+                        {SERVICES.map((service) => (
+                          <li key={service.id}>
+                            <NavLink
+                              to={getRoutePath('serviceDetail', lang, service.id)}
+                              className={({ isActive }) =>
+                                `drawer-sublink${isActive ? ' is-active' : ''}`
+                              }
+                              style={{ '--dot': getServiceTheme(service.id).accent }}
+                              onClick={closeMenu}
+                            >
+                              {service[lang].shortTitle}
+                            </NavLink>
+                          </li>
+                        ))}
+                        <li>
+                          <Link
+                            to={copy.routes.services}
+                            className="drawer-sublink drawer-sublink-all"
+                            onClick={closeMenu}
+                          >
+                            {copy.nav.allAreas} →
+                          </Link>
+                        </li>
+                      </ul>
+                    </div>
+                  ) : (
+                    <NavLink
+                      key={key}
+                      to={copy.routes[key]}
+                      end={key === 'home'}
+                      className={({ isActive }) => `drawer-link${isActive ? ' is-active' : ''}`}
+                      onClick={closeMenu}
+                    >
+                      {copy.nav[key]}
+                    </NavLink>
+                  ),
+                )}
+              </nav>
+
+              <div className="drawer-footer">
+                <a
+                  href={buildWhatsAppUrl(copy.whatsapp.defaultMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="x-btn x-btn-line"
+                  onClick={closeMenu}
+                >
+                  WhatsApp
+                </a>
+                <Link to={copy.routes.contact} className="x-btn x-btn-primary" onClick={closeMenu}>
+                  {copy.nav.cta}
+                </Link>
+              </div>
+            </m.aside>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }

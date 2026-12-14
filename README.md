@@ -1,91 +1,65 @@
 # PRESTUS — Website Institucional
 
-> **Website Institucional da PRESTUS — Comércio & Prestação de Serviços (SU), LDA**  
-> Construção Civil, Fiscalização de Obras, Saúde, Tecnologias, Logística, Merenda Escolar, Pescas e Fornecimentos.  
-> Comunicação exclusiva via **WhatsApp** — sem formulários, sem servidor.
+> **PRESTUS — Comércio & Prestação de Serviços (SU), LDA**
+> Construção Civil, Fiscalização de Obras, Saúde, Tecnologias, Logística, Merenda Escolar, Pescas e Fornecimentos.
+> Contacto por **WhatsApp** e e-mail — sem formulários, sem servidor.
 
 ---
 
-## 🏛️ Arquitetura
+## Arquitetura
 
-Site **100% estático** (SPA) — não requer backend, base de dados nem hospedagem de servidor:
+Site **estático pré-renderizado (SSG)**, multi-página, em português e inglês. Não precisa de backend.
 
-- **React 18 + Vite** (SPA de alta performance)
-- Internacionalização nativa (Português & Inglês via `i18next`; suporta `?lang=en` na URL)
-- Design Tokens Institucionais (Navy & Gold, sem frameworks pesados de CSS)
-- Sanitização de conteúdo HTML contra XSS (`DOMPurify`)
-- Modais de serviços com CTA direto para WhatsApp (área pré-preenchida na mensagem)
-- Acordeão de FAQs, botão flutuante de WhatsApp, mapa Google embutido
-- SEO: JSON-LD (Corporation/WebSite/FAQ), Open Graph, sitemap.xml, robots.txt
+- **React 19 + React Router 8 + Vite 8**. Cada rota é renderizada no build (`scripts/prerender.mjs`)
+  e hidratada no browser.
+- **37 páginas**: 8 páginas institucionais × 2 idiomas, 10 áreas de atuação × 2 idiomas, 404.
+- Rotas: PT na raiz (`/servicos/construcao-civil`), EN em `/en/...` (`/en/services/civil-construction`).
+- SEO por página: title, description, canonical, hreflang, Open Graph, JSON-LD (Organization,
+  LocalBusiness, BreadcrumbList, Service, FAQPage) e `sitemap.xml` gerado no build.
+- Imagens AVIF + WebP responsivas com placeholder LQIP (`npm run images`).
+- Design tokens Navy & Gold em CSS puro (`src/styles/`).
 
-> ℹ️ O backend Node.js/Express + Firebase foi removido em setembro de 2026 — o contacto passou a ser feito exclusivamente via WhatsApp. O código histórico permanece disponível no histórico do git (commit anterior a `feat`: *remove News, Legal e formulário; contacto via WhatsApp*).
+### Onde está o conteúdo (`platform/frontend/src/content/`)
+
+| Ficheiro | Conteúdo |
+|---|---|
+| `company.js` | Dados da empresa: contactos, moradas, alvarás, NIF, WhatsApp |
+| `pt.js` / `en.js` | Textos de todas as páginas e rotas por idioma |
+| `services.js` | As 10 áreas de atuação (título, âmbito, alvará, slugs PT/EN) |
+| `serviceLanding.js` | Landing page de cada área: dados de prova, requisitos, FAQ |
+| `images.json` | Manifesto gerado pelo pipeline de imagens |
 
 ---
 
-## 🚀 Como Executar
+## Como executar
 
-### 1. Pré-requisitos
-- Node.js >= 20.x
-- npm >= 10.x
+Pré-requisitos: Node.js 22 ou superior.
 
-### 2. Instalação de Dependências
-Na raiz do projeto:
 ```bash
 npm install
 npm --prefix platform/frontend install
+npm run dev            # http://localhost:5173
 ```
 
-### 3. Ambiente de Desenvolvimento
-```bash
-npm run dev
-```
-- **Frontend**: `http://localhost:5173`
-
----
-
-## 📦 Build de Produção
+## Build de produção
 
 ```bash
-npm run build:frontend
-```
-Os ficheiros otimizados são gerados em `platform/frontend/dist`.
-
-### Pré-visualizar o build localmente:
-```bash
+npm run build:frontend # gera platform/frontend/dist (HTML de todas as rotas + sitemap)
 npm run preview
 ```
 
----
-
-## ▲ Deploy no Vercel
-
-O projeto já inclui `vercel.json` (build, SPA rewrites, cache e security headers).
-
-### Opção 1 — Dashboard (recomendado, com CI/CD automático)
-1. Aceda a [vercel.com/new](https://vercel.com/new) e importe o repositório `TelmoSalambi/PRESTUS`
-2. O Vercel deteta as configurações automaticamente (framework: Vite)
-3. Clique em **Deploy** — cada push no `main` gera um novo deploy em produção
-
-### Opção 2 — CLI
-```bash
-npm run deploy          # produção
-npm run deploy:preview  # preview (draft URL)
-```
-Na primeira vez o CLI pede login e cria o projeto automaticamente.
-
----
-
-## 🧪 Qualidade
+## Qualidade
 
 ```bash
 npm --prefix platform/frontend run lint
+npm --prefix platform/frontend run format:check
 ```
+
+## Deploy (Vercel)
+
+O `vercel.json` na raiz define o build, `cleanUrls`, cache e headers de segurança.
+Cada push no `main` faz deploy em produção; os outros ramos geram deploys de pré-visualização.
 
 ---
 
-## 📞 Contacto no Site
-
-Todo o fluxo de conversão aponta para o WhatsApp (`+244 923 677 253`), configurado em `platform/frontend/src/config.js`:
-- Botão flutuante em todas as secções
-- CTA no bloco de contacto
-- CTA "Solicitar Proposta" em cada modal de serviço (com o serviço pré-preenchido na mensagem)
+Documentação do redesign e próximos passos: pasta `docs/`.

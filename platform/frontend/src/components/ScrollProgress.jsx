@@ -1,34 +1,12 @@
-import { useEffect, useState } from 'react';
+import { m, useScroll, useSpring } from 'motion/react';
 
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
-  useEffect(() => {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-          if (scrollHeight > 0) {
-            const current = window.scrollY / scrollHeight;
-            setProgress(Math.min(1, Math.max(0, current)));
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  return (
-    <div className="scroll-progress" aria-hidden="true">
-      <span className="scroll-progress-fill" style={{ transform: `scaleX(${progress})` }}></span>
-    </div>
-  );
+  return <m.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;
 }

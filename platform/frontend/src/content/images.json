@@ -1,0 +1,135 @@
+{
+  "banner-equipa-mobile": {
+    "w": 2160,
+    "h": 2700,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920,
+      2160
+    ],
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYAB4APt1co02opaMiN/qoARAbiUAX5zF0zPLlvOil4DScWgAA/vHx8Ti2pWiumtNyfpO8scU1lWYxxcZduNyoPLz/c/aOgreAW0+eziFOH/z25as/fEnU2PGXYeAK3VAIqWSCOK+ujFUfa1IwVz1iqGdF2ynwgAA="
+  },
+  "banner-equipa": {
+    "w": 3840,
+    "h": 1200,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920,
+      2560
+    ],
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoYAAgAPu1iqU2ppaOiMAgBMB2JYgCdAGlf4jfbtHvbdYAA/v1TifoNOi/XvtwFS3+m+LvYRvzz2Se9LLMdI+CWUJ/Ma2gbp6iorwWoz7ei7rRNOlza4AAA"
+  },
+  "construcao-civil": {
+    "w": 1200,
+    "h": 805,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoADKQru/lBQWU5vfM/zTwAA/r6JcONHgJn9gutu9fOe/PrtfmqtfoxF4OyFlyyM/oVRpYqeKZL2tTRplH5USjABi7zkvq9kBRmXiGn8EAplhQgykAFSlv1DcREYwlZwy3Rptmmjk5q8e0DFpnl/7Y0bj+oWrRxTycmWIWc2NHBnvasYAAA="
+  },
+  "fiscalizacao-obras": {
+    "w": 1200,
+    "h": 805,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZAC1CDc2RCI/E4TCwHTIw0MaXZGoAP7nbhbcBo51gVcbnQSJaW3JZJ0eRC4BN++G26PNtZLj1k9QwEiEVtX2SS7wGxOrrHbo8RiHWrsFmf7bFaGxNNMDg16Wrc8OpXc76DxY8VhAppVSG+/mejbzMQ9rHb9eB1JWUzT9dtssyttk1fOFNEMKxRe5vmn1yTiRzbMgSB9pPbtrGly/GaWTQT+UMvqzPkL4De1UThpAAA=="
+  },
+  "fornecimentos-diversos": {
+    "w": 1200,
+    "h": 805,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZAC06YtKU3xuARAGXQh59mwzAAD68Yjmzxlf+KLfYSMqAPoGk2fOMFlhf6mIYrnQBl2vubfhA/2lhQNV1EgrWav4WTvy57LaKuzcIq0pmM6w3FF9ydbTqxA0atkync9c3PdqSSC2db6wp4cmivqVqZnnojBCBW7iFnuJQR33bRILHmDdTsy6S1eIsL5f+KPDkudpDYfyZIeqH69DXPaWPqcAAA=="
+  },
+  "informatica-redes": {
+    "w": 1200,
+    "h": 805,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgC7MoAvXzOIsiIIJp5+aWKqsa+aAAD+5dn1ytfU5kiQk4abDuntRWnueSGrhDfL+pTi/03OtZa3d04ec6IVi+fs5qJoAt23G+qV27iJywA+Iv3QSurYuJxj1U0CJTIzr9smTYnQK5FM3oS5E9oz9vfXn1Dog7JaDc29ZG1BQUYVzT7nM7EyuxP6Fn9/rnYUgAAA"
+  },
+  "limpeza-saneamento": {
+    "w": 1200,
+    "h": 805,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBaga/ibAFd+h4HFa/sKTATupFMUAP7rF7qedwHm06DBdui3gaaIakt0nwJIH2NFO1qYniiIqrElKDSCi1W8A3y+UuPZkruFKgZn8+3/yiu4e8ngDvCn8N0fWotu3ncbA4fAj4wFb74we0sLTRbf2qw97wVhucjaq2t4C6B+ayOPC8ja1sLbE7fISe+g2QTxABZ5PJN0a84UqWANQAAA"
+  },
+  "logistica": {
+    "w": 730,
+    "h": 550,
+    "widths": [
+      480,
+      730
+    ],
+    "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JZQCuN1/H0C6LDoufl2go3nHUeHYOHYiHSwcL32sQAPwyS95GuObxMia5YlnQr/u3ZFyWtNKCAnPtl4P3cBMno6cXYDPNix4jY1Nzw6jbBpRQa+IJfMDftqlEjUFRtoCspNueuINVZe3WxDpm2raCKOVxqSxSWF0LsuYY/INP9cxzMrDyPsZncww5zml3Gv6NrjNmcL8+pSAgq9IcUEF2qWjqAAAA"
+  },
+  "merenda-escolar": {
+    "w": 1200,
+    "h": 805,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZAC7AdwLgYYrNmwx/u473WIy/7fAAP4zSdEbujnevTvNj9y5Te0l4He5GQlxwQUlTLktMeintalfqez4hrd0ib7iJeMZx6sWbiNeh9yWroenw4ng5zGL1VSLom5eW21a4lgSdtzxAQ1txIKKCPU6UQLC2y5OBv17xVehPZBCyseHrzGy4HPeXA5lDmOWXY+b1rkILFD6LbDRg+6yz6XBo6yD5YJ7NANLMYFwY58AAA=="
+  },
+  "mobiliario-escritorio": {
+    "w": 1200,
+    "h": 805,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgBAsF0NbIvD3mPMH+4JMAAPyIdODSoDRWEWNaY7jA3uowFAyEl4tnpb1WDXDxLiuVAEJ3AO5Dqvjp4IDvXTUnEEg00h1wUpn84AT7hAIi+dJob4HmL6mow/HM4fWzgBe+3IMOS2kD8jUcAxIqyL2d7IhgOYAAAA=="
+  },
+  "pescas": {
+    "w": 1200,
+    "h": 746,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdMoKN0AoNiQxLmI3+/0iEsAD6aAn9cZRVzm+Y/1VjPO5QveWNf+VfPYQDx9HY1pjycpdMA/yKfLBjLoHoKKKFReltpGobOaCZ39bP3ekXtiH32SE4jmENNnc9Kb64P2g5Ty+M0IAQ8K8RLsfdyx9nvvY7nb20NSpcQAA="
+  },
+  "quem-somos": {
+    "w": 1024,
+    "h": 767,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADQBACdASoYABIAPu1sq1EppiOiqAqpMB2JQBYdgYjhUzFwEpR9Obxxw3kNmQfsAAD+qeXLFcus2YcTokcSzbQtu3Pol/gpJz5dYCuJzoqyhgMjlGso7YO1uSqKrARkAlRmhqDZUxWOMeiXggDcrfkaRKZwSXx2KefGORlwaZ/CQlvjKLF6wjwso/XeG/fkvsiILiv9Qlbv+9AbnxSYnFYQk5k9/Dt1bE6D6JTlAXmXopfXyq4ICt2DHhnWkAAA"
+  },
+  "saude-material-hospitalar": {
+    "w": 1200,
+    "h": 805,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBUesYTdvv/X2c7VlpueNDAA/uf970aNi5pmR1/yzjr7naWIt15efFvDaCC8TfyoAOecEPWjFthHVm73ob1g+dib5TjIjHWxh2FFQwrohysQOvrkut3bh8mWn8KqrnmdiA03EMF0adzxVc9XgYyHNa9waQIn5PhtxzsTvnyL2H8efoPCt68bynt9QAAA"
+  }
+}

@@ -1,34 +1,37 @@
-import { useTranslation } from 'react-i18next';
-import { PORTFOLIO_FILE } from '../config.js';
+/**
+ * src/components/CtaBand.jsx
+ * Chamada final comum às páginas: na cor escura da página, com WhatsApp e e-mail.
+ */
+import { PORTFOLIO_FILE, buildMailtoUrl, buildWhatsAppUrl } from '../content/company.js';
+import Reveal from './Reveal.jsx';
 
-export default function CtaBand() {
-  const { t } = useTranslation();
-
+export default function CtaBand({ copy, title, text }) {
+  const { cta } = copy;
   return (
-    <section className="cta-section" aria-label={t('cta.label')}>
-      <div className="container cta-inner reveal">
-        <div>
-          <span className="section-label section-label-light">{t('cta.label')}</span>
-          <h2>
-            {t('cta.titleA')}
-            <em>{t('cta.titleEm')}</em>
-            {t('cta.titleB')}
-          </h2>
-          <p>{t('cta.text')}</p>
-        </div>
-        <div className="cta-actions">
-          <a href="#contacto" className="btn btn-gold btn-lg">
-            {t('cta.primary')}
+    <section className="cb">
+      <Reveal className="container cb-inner">
+        <h2 className="cb-title">{title ?? cta.title}</h2>
+        <p className="cb-text">{text ?? cta.text}</p>
+        <div className="cb-actions">
+          <a
+            href={buildWhatsAppUrl(copy.whatsapp.defaultMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="x-btn x-btn-primary"
+          >
+            {cta.whatsappCta}
           </a>
           <a
-            href={PORTFOLIO_FILE}
-            className="btn btn-ghost btn-lg"
-            download={PORTFOLIO_FILE.split('/').pop()}
+            href={buildMailtoUrl(copy.contactPage.emailSubject, copy.contactPage.emailBody)}
+            className="x-btn x-btn-line"
           >
-            {t('cta.secondary')}
+            {cta.emailCta}
+          </a>
+          <a href={PORTFOLIO_FILE} download className="x-link">
+            {cta.portfolioCta} ↓
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

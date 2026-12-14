@@ -11,6 +11,7 @@ export default [
   js.configs.recommended,
   {
     files: ['**/*.{js,jsx}'],
+    ignores: ['scripts/**'],
     plugins: {
       react,
       'react-hooks': reactHooks,
@@ -30,7 +31,7 @@ export default [
     },
     settings: {
       react: {
-        version: '18.3',
+        version: '19.3',
       },
     },
     rules: {
@@ -39,6 +40,20 @@ export default [
       ...reactHooks.configs.recommended.rules,
       'react/prop-types': 'off',
       'react/react-in-jsx-scope': 'off',
+      'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    files: ['scripts/**/*.{js,mjs}'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        ...globals.node,
+        ...globals.es2024,
+      },
+    },
+    rules: {
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
     },
   },

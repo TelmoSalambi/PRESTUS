@@ -1,0 +1,332 @@
+/**
+ * src/content/en.js
+ * Site copy in English. Same structure as pt.js.
+ * Writing rules: short sentences, verifiable facts, sentence case.
+ */
+import { COMPANY } from './company.js';
+
+export default {
+  lang: 'en',
+  locale: 'en_US',
+  skipLink: 'Skip to content',
+  backToTop: 'Back to top',
+
+  routes: {
+    home: '/en',
+    company: '/en/company',
+    services: '/en/services',
+    procurement: '/en/public-procurement',
+    contact: '/en/contact',
+  },
+
+  nav: {
+    home: 'Home',
+    company: 'Company',
+    services: 'Services',
+    procurement: 'Public procurement',
+    contact: 'Contact',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    navDesktop: 'Main navigation',
+    navMobile: 'Navigation',
+    logoAlt: 'PRESTUS — Home',
+    switchLangLabel: 'Language',
+    cta: 'Request a proposal',
+    areasMenu: 'Areas of work',
+    allAreas: 'See all 10 areas',
+  },
+
+  seo: {
+    siteName: 'PRESTUS',
+    defaultTitle: 'PRESTUS | Construction, supervision and supply in Angola',
+    defaultDescription:
+      'Angolan company for civil construction, works supervision and supply. IRCOP Class 6 licences and registered State supplier (SNCP No. 671/2025).',
+    pages: {
+      home: {
+        title: 'PRESTUS | Construction, supervision and supply in Angola',
+        description:
+          'We build, supervise and supply for the State and for companies in Angola. IRCOP Class 6 licences, State supplier SNCP No. 671/2025. Lubango and Luanda.',
+      },
+      company: {
+        title: 'Company | PRESTUS',
+        description:
+          'PRESTUS was founded in 2022, with headquarters in Lubango and a branch in Luanda. Who we are, how we work and where we are.',
+      },
+      services: {
+        title: 'Services | PRESTUS — 10 areas of work',
+        description:
+          'Civil construction, works supervision, healthcare, school meals, cleaning, IT, furniture, logistics, fisheries and general supply.',
+      },
+      procurement: {
+        title: 'Public procurement and credentials | PRESTUS',
+        description:
+          'IRCOP Class 6 licences, SNCP registration No. 671/2025, tax ID and business codes. Everything a tender panel needs to check.',
+      },
+      contact: {
+        title: 'Contact | PRESTUS — Lubango and Luanda',
+        description:
+          'Phones, WhatsApp, email and addresses of PRESTUS in Lubango (Huíla) and Luanda (Belas). Proposals answered within 24 to 48 business hours.',
+      },
+      notFound: {
+        title: 'Page not found | PRESTUS',
+        description: 'This page does not exist.',
+      },
+    },
+  },
+
+  home: {
+    hero: {
+      kicker: 'Trade and services · Angola',
+      titleLine1: 'Commitment',
+      titleLine2: 'and Delivery',
+      subtitle: 'We build, supervise and supply for the State and for companies in Angola.',
+      highlights: ['Works and supervision', 'Healthcare and IT', 'Supply to the State'],
+      ctaPrimary: 'Request a proposal',
+      phoneLabel: 'Call PRESTUS',
+      imageAlt: 'Two PRESTUS team members wearing the company shirt',
+    },
+    statement: {
+      text: 'An Angolan company with Class 6 licences, State supplier registration and a team in Lubango and Luanda.',
+      link: 'About the company',
+    },
+    numbers: [
+      { value: 'Class 6', label: 'IRCOP licences for construction and for works supervision' },
+      { value: '750 M', label: 'kwanzas per project, the limit of our construction licence' },
+      { value: '671', label: 'registration number with the National Public Procurement Service' },
+      { value: '24–48 h', label: 'business hours to answer a proposal request' },
+    ],
+    areas: {
+      label: 'Services',
+      title: 'Ten areas. One accountable company.',
+      text: 'Each area has its own page with what we do, the documents that qualify us and a direct contact.',
+      viewAll: 'See all areas',
+    },
+    procurement: {
+      label: 'Public procurement',
+      title: 'Ready to bid.',
+      text: 'Licences, SNCP registration and tax status up to date. We send the full dossier for any tender.',
+      cta: 'See credentials',
+    },
+  },
+
+  process: {
+    label: 'How we work',
+    title: 'From request to delivery, in four steps.',
+    steps: [
+      {
+        step: '01',
+        title: 'We read the request',
+        text: 'We review the specifications, quantities, deadlines and legal requirements.',
+      },
+      {
+        step: '02',
+        title: 'We send the proposal',
+        text: 'Within 24 to 48 business hours, with team, materials, timeline and price.',
+      },
+      {
+        step: '03',
+        title: 'We execute and control',
+        text: 'On-site or delivery follow-up, testing, safety and progress reports.',
+      },
+      {
+        step: '04',
+        title: 'We hand over with paperwork',
+        text: 'Acceptance of the works or supply, warranties, certificates and tax documents.',
+      },
+    ],
+  },
+
+  cta: {
+    title: 'Do you have a project, a tender or an order?',
+    text: 'Send us the requirements or the specifications. We reply within 24 to 48 business hours.',
+    whatsappCta: 'Chat on WhatsApp',
+    emailCta: 'Send an email',
+    portfolioCta: 'Portfolio (PDF)',
+  },
+
+  companyPage: {
+    label: 'Company',
+    title: 'An Angolan company built to deliver.',
+    intro:
+      'PRESTUS — Comércio & Prestação de Serviços (SU), LDA was incorporated on 30 September 2022. We work for public institutions and private companies, from Lubango to Luanda.',
+    storyTitle: 'Who we are',
+    story: [
+      'We started in Lubango with a simple idea: do what the contract says, on time, with the paperwork in order.',
+      'Today we hold Class 6 licences to build and to supervise works, we are a registered State supplier, and we supply hospital equipment, IT, furniture, school meals and logistics.',
+    ],
+    factsTitle: 'Company details',
+    facts: [
+      { label: 'Legal name', value: COMPANY.legalName },
+      { label: 'Incorporated', value: '30 September 2022' },
+      { label: 'Management', value: COMPANY.manager },
+      { label: 'Tax ID (NIF)', value: COMPANY.nif },
+      { label: 'Size', value: 'Certified small enterprise (MPME)' },
+    ],
+    principlesTitle: 'What guides us',
+    principles: [
+      {
+        title: 'Mission',
+        text: 'Serve the State and companies with sound work, clear prices and respect for Angolan law.',
+      },
+      {
+        title: 'Vision',
+        text: 'Be the company a tender panel or a private client picks because they know it will deliver.',
+      },
+      {
+        title: 'Values',
+        text: 'Integrity, meeting deadlines, safety at work and responsibility towards communities.',
+      },
+    ],
+    presenceTitle: 'Where we are',
+    presenceText: 'Headquarters in the South and a branch in the Centre-North, so we reach any site quickly.',
+  },
+
+  servicesPage: {
+    label: 'Services',
+    title: 'Ten areas of work.',
+    subtitle:
+      'From construction to supply, each area has the documents that qualify it and a person in charge. Pick one to see the details.',
+    licensingTitle: 'Qualification',
+    landing: {
+      areaOf: 'Area',
+      proofLabel: 'Licences and capacity',
+      frameworkEyebrow: 'Scope',
+      frameworkTitle: 'What this area covers',
+      scopeEyebrow: 'Services',
+      scopeTitle: 'What we do',
+      processEyebrow: 'How we work',
+      processTitle: 'From request to delivery, in four steps.',
+      needsEyebrow: 'Getting started',
+      needsTitle: 'What we need from you',
+      needsText:
+        'With these we prepare a concrete proposal. If you do not have them all yet, talk to us anyway.',
+      faqEyebrow: 'Questions',
+      faqTitle: 'Questions about this area',
+      finalEyebrow: 'Request a proposal',
+      finalText: 'Send us the requirements or the specifications. We reply within 24 to 48 business hours.',
+      prev: 'Previous area',
+      next: 'Next area',
+      allAreas: 'All areas',
+    },
+  },
+
+  procurementPage: {
+    label: 'Public procurement',
+    title: 'Qualified to contract with the State.',
+    subtitle:
+      'The registrations, licences and tax status a tender panel needs to verify. We only ask one thing: always confirm with the issuing bodies.',
+    licencesTitle: 'Licences and registrations',
+    licences: [
+      {
+        title: 'Civil construction and public works',
+        number: `No. ${COMPANY.licenses.construction.code}`,
+        detail: 'IRCOP · Class 6 · up to 750,000,000.00 AKZ',
+        validity: 'Valid until Jan 2029',
+        text: 'Buildings, roads, bridges, electrical and plumbing installations.',
+      },
+      {
+        title: 'Public works supervision',
+        number: `No. ${COMPANY.licenses.supervision.code}`,
+        detail: 'IRCOP · Class 6 · up to 250,000,000.00 AKZ',
+        validity: 'Valid until Feb 2027',
+        text: 'Technical supervision and quality control of buildings and roads.',
+      },
+      {
+        title: 'State supplier',
+        number: `No. ${COMPANY.licenses.sncp.code}`,
+        detail: 'National Public Procurement Service · Ministry of Finance',
+        validity: 'Active registration',
+        text: 'Open, restricted and negotiated procedures across the country.',
+      },
+      {
+        title: 'Business activities',
+        number: 'CAE 82900 and 46493',
+        detail: 'Business support services · wholesale of pharmaceutical products',
+        validity: 'Licensed',
+        text: 'Services and distribution of pharmaceutical and hospital supplies.',
+      },
+    ],
+    complianceTitle: 'Tax and social security status',
+    compliance: [
+      { title: 'AGT', text: 'Tax obligations settled.' },
+      { title: 'INSS', text: 'Social security contributions up to date.' },
+      { title: `NIF ${COMPANY.nif}`, text: 'Certified small enterprise (MPME).' },
+    ],
+    dossierTitle: 'Need the dossier for a tender?',
+    dossierText:
+      'We send copies of all the documents above, ready to attach to your file. Or download the company portfolio now.',
+  },
+
+  contactPage: {
+    label: 'Contact',
+    title: 'Talk to us.',
+    subtitle: 'WhatsApp is the fastest. For formal requests and tender documents, use email.',
+    phonesTitle: 'Phones',
+    emailTitle: 'Email',
+    officesTitle: 'Addresses',
+    operationalLabel: 'Operational headquarters',
+    commercialLabel: 'Commercial office',
+    branchTitle: 'Luanda branch',
+    hqTitle: 'Lubango, Huíla',
+    whatsappCta: 'Open WhatsApp',
+    emailCta: 'Write an email',
+    emailSubject: 'Proposal request — PRESTUS',
+    emailBody:
+      'Hello,\n\nI would like to request a proposal for:\n- Area or project:\n- Organisation or company:\n- Location:\n- Target timeline:\n\nKind regards,',
+    mapCaption: 'Lubango, Huíla — Angola',
+    mapOpen: 'View on map',
+    faqTitle: 'Questions',
+    faq: [
+      {
+        q: 'Up to what value can PRESTUS carry out a project?',
+        a: 'Our civil construction and public works licence is Class 6 (No. 1637/CCOP/IRCOP/SC/2026), issued by IRCOP. It allows projects up to 750,000,000.00 AKZ.',
+      },
+      {
+        q: 'Can PRESTUS bid in public tenders?',
+        a: 'Yes. We are registered with the National Public Procurement Service under No. 671/SNCP/2025 and can bid for works, supervision and supply for direct and indirect State administration.',
+      },
+      {
+        q: 'Do you supervise works built by other companies?',
+        a: 'Yes. We hold a Class 6 supervision licence (No. 99/FO/IRCOP/SC/2024) for buildings and roads up to 250,000,000.00 AKZ. We issue reports and check compliance with the specifications.',
+      },
+      {
+        q: 'How long does a proposal take?',
+        a: 'We reply within 24 to 48 business hours after receiving the requirements or specifications. If a site visit is needed, we tell you at first contact.',
+      },
+      {
+        q: 'Where are your offices?',
+        a: 'Our operational headquarters are in Bairro Dr. António Agostinho Neto, Lubango (Huíla), and the commercial office is on Rua Deolinda Rodrigues, Napoleão Building. In Luanda, the branch is at Gabela Building, Kifica — Belas.',
+      },
+    ],
+  },
+
+  notFoundPage: {
+    code: '404',
+    title: 'This page does not exist.',
+    text: 'The address may be wrong or the page has moved.',
+    ctaHome: 'Go to home',
+    ctaServices: 'See services',
+  },
+
+  footer: {
+    description: 'Construction, supervision and supply in Angola since 2022.',
+    navTitle: 'Site',
+    areasTitle: 'Areas',
+    contactTitle: 'Contact',
+    downloadPortfolio: 'Portfolio (PDF)',
+    copyright: 'PRESTUS — Comércio & Prestação de Serviços (SU), LDA.',
+    tagline: 'Commitment and Delivery',
+  },
+
+  whatsapp: {
+    ariaLabel: 'Chat with PRESTUS on WhatsApp',
+    defaultMessage: 'Hello PRESTUS! I would like to request a proposal.',
+    serviceMessage: (serviceTitle) => `Hello PRESTUS! I would like to request a proposal for ${serviceTitle}.`,
+  },
+
+  email: {
+    serviceSubject: (serviceTitle) => `Proposal request: ${serviceTitle} — PRESTUS`,
+    serviceBody: (serviceTitle) =>
+      `Hello,\n\nI would like to request a proposal for ${serviceTitle}.\n\nOrganisation or company:\nLocation:\nDescription or specifications attached:\n\nKind regards,`,
+  },
+};

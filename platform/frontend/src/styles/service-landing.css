@@ -1,0 +1,1031 @@
+/* =============================================================================
+   Landing pages das áreas (src/pages/ServiceLanding.jsx)
+   Cada página recebe --t-deep / --t-accent / --t-glow / --t-ink do seu tema.
+   ========================================================================== */
+
+.lp {
+  --t-surface: color-mix(in oklab, var(--t-accent) 6%, #fff);
+  --t-line: color-mix(in oklab, var(--t-accent) 22%, #e7e9ee);
+  --t-soft: color-mix(in oklab, var(--t-accent) 14%, #fff);
+  color: #11131a;
+  background: #fff;
+  overflow: clip;
+}
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--t-accent) 70%, #111);
+}
+
+.lp-eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--t-accent), var(--t-glow));
+}
+
+.lp-h2 {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lp-lead,
+.lp-body {
+  margin-top: 1.25rem;
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: #4a4f5c;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+/* ---------- Botões ---------- */
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2.25rem;
+}
+
+.lp-actions-center {
+  justify-content: center;
+}
+
+.lp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.4rem;
+  padding: 0 1.7rem;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 1rem;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out);
+}
+
+.lp-btn svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.lp-btn-primary {
+  color: var(--t-ink);
+  background: linear-gradient(
+    120deg,
+    var(--t-accent),
+    color-mix(in oklab, var(--t-accent) 60%, var(--t-glow))
+  );
+  box-shadow: 0 12px 34px -10px color-mix(in oklab, var(--t-accent) 70%, transparent);
+}
+
+.lp-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out);
+}
+
+.lp-btn-glass {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+@media (hover: hover) {
+  .lp-btn:hover {
+    transform: translateY(-2px);
+  }
+  .lp-btn-primary:hover {
+    box-shadow: 0 18px 44px -10px color-mix(in oklab, var(--t-accent) 85%, transparent);
+  }
+  .lp-btn-primary:hover::after {
+    transform: translateX(120%);
+  }
+  .lp-btn:hover svg {
+    transform: translateX(4px);
+  }
+  .lp-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.lp-btn:focus-visible {
+  outline: 3px solid var(--t-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- 1. Banner ---------- */
+.lp-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(620px, 92svh, 900px);
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background: var(--t-deep);
+  overflow: hidden;
+}
+
+.lp-hero-media,
+.lp-hero-media picture {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+
+.lp-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  /* Tom da área por cima da foto: dá unidade de cor e esconde a fotografia pequena */
+  filter: saturate(0.85) contrast(1.05);
+  transform: scale(1.06);
+}
+
+.lp-hero-tint {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      var(--t-deep) 0%,
+      color-mix(in oklab, var(--t-deep) 88%, transparent) 38%,
+      color-mix(in oklab, var(--t-deep) 35%, transparent) 70%,
+      color-mix(in oklab, var(--t-deep) 55%, transparent) 100%
+    ),
+    linear-gradient(0deg, var(--t-deep) 0%, transparent 45%),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--t-deep) 70%, transparent) 0%,
+      transparent 25%
+    ),
+    color-mix(in oklab, var(--t-glow) 22%, transparent);
+  mix-blend-mode: normal;
+}
+
+.lp-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lp-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+}
+
+.lp-orb-a {
+  width: 46vw;
+  height: 46vw;
+  left: -12vw;
+  bottom: -22vw;
+  background: var(--t-accent);
+  opacity: 0.32;
+}
+
+.lp-orb-b {
+  width: 34vw;
+  height: 34vw;
+  right: -8vw;
+  top: -10vw;
+  background: var(--t-glow);
+  opacity: 0.3;
+}
+
+.lp-hero-index {
+  position: absolute;
+  right: clamp(1rem, 4vw, 4rem);
+  bottom: clamp(-2rem, -2vw, -1rem);
+  z-index: -1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(10rem, 26vw, 24rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--t-accent) 55%, transparent);
+  user-select: none;
+}
+
+.lp-hero-inner {
+  position: relative;
+  padding-top: calc(var(--header-height) + 2rem);
+  padding-bottom: 3rem;
+}
+
+.lp-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lp-crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lp-crumbs a:hover {
+  color: #fff;
+}
+
+.lp-crumbs [aria-current] {
+  color: var(--t-accent);
+}
+
+.lp-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+}
+
+.lp-kicker-line {
+  width: 2.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--t-accent), var(--t-glow));
+}
+
+.lp-title {
+  margin-top: 1.1rem;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 1.6rem + 4.6vw, 5.9rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  background: linear-gradient(
+    100deg,
+    #fff 30%,
+    color-mix(in oklab, var(--t-accent) 55%, #fff) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-headline {
+  margin-top: 1.5rem;
+  max-width: 54ch;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  text-wrap: pretty;
+}
+
+.lp-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  width: 1.5rem;
+  height: 2.4rem;
+  margin-left: -0.75rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+}
+
+.lp-scroll-cue::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.45rem;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--t-accent);
+}
+
+/* ---------- 2. Credenciais ---------- */
+.lp-facts {
+  position: relative;
+  background: var(--t-deep);
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lp-fact {
+  padding: 2rem 1.5rem 2.25rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lp-fact:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.lp-fact dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lp-fact dd {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem);
+  font-weight: 700;
+  color: var(--t-accent);
+}
+
+/* ---------- Secções ---------- */
+.lp-section {
+  position: relative;
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+.lp-head {
+  max-width: 760px;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.lp-tinted {
+  background: var(--t-surface);
+}
+
+.lp-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+/* ---------- 3. Cartões ---------- */
+.lp-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  counter-reset: none;
+}
+
+.lp-card {
+  position: relative;
+  padding: 2rem 1.75rem 2.25rem;
+  border: 1px solid var(--t-line);
+  border-radius: 20px;
+  background: #fff;
+  transition:
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out);
+}
+
+.lp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 80% at 0% 0%, var(--t-soft), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out);
+}
+
+.lp-card > * {
+  position: relative;
+}
+
+.lp-card-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--t-ink);
+  background: linear-gradient(135deg, var(--t-accent), var(--t-glow));
+}
+
+.lp-card p {
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #20232c;
+}
+
+@media (hover: hover) {
+  .lp-card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in oklab, var(--t-accent) 55%, transparent);
+    box-shadow: 0 24px 50px -24px color-mix(in oklab, var(--t-glow) 55%, transparent);
+  }
+  .lp-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ---------- 4. Bloco escuro ---------- */
+.lp-dark {
+  color: #fff;
+  background:
+    radial-gradient(
+      60% 80% at 100% 0%,
+      color-mix(in oklab, var(--t-glow) 35%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 70% at 0% 100%,
+      color-mix(in oklab, var(--t-accent) 22%, transparent),
+      transparent 70%
+    ),
+    var(--t-deep);
+}
+
+.lp-dark .lp-eyebrow {
+  color: var(--t-accent);
+}
+
+.lp-dark .lp-body {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.lp-glass {
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.lp-glass h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--t-accent);
+}
+
+.lp-glass p {
+  margin-top: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- 5. Passos ---------- */
+.lp-steps {
+  position: relative;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.lp-steps-line {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.4rem;
+  right: 1.4rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--t-accent), var(--t-glow));
+  transform-origin: left center;
+}
+
+.lp-step {
+  position: relative;
+}
+
+.lp-step-dot {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--t-ink);
+  background: var(--t-accent);
+  box-shadow:
+    0 0 0 8px #fff,
+    0 0 0 9px var(--t-line);
+}
+
+.lp-step h3 {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.lp-step p {
+  margin-top: 0.7rem;
+  color: #545a68;
+  line-height: 1.6;
+}
+
+/* ---------- 6. Requisitos + FAQ ---------- */
+.lp-checks {
+  list-style: none;
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.lp-checks li {
+  position: relative;
+  padding: 1rem 1.25rem 1rem 3.25rem;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--t-line);
+  line-height: 1.5;
+}
+
+.lp-checks li::before {
+  content: '';
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: -0.65rem;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")
+      center / 0.75rem no-repeat,
+    var(--t-accent);
+}
+
+.lp-faq {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lp-faq details {
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--t-line);
+  transition:
+    border-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.lp-faq details[open] {
+  border-color: color-mix(in oklab, var(--t-accent) 60%, transparent);
+  box-shadow: 0 16px 40px -28px color-mix(in oklab, var(--t-glow) 70%, transparent);
+}
+
+.lp-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lp-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq summary:focus-visible {
+  outline: 3px solid var(--t-accent);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+
+.lp-faq-sign {
+  position: relative;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--t-soft);
+  transition:
+    transform 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out);
+}
+
+.lp-faq-sign::before,
+.lp-faq-sign::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.7rem;
+  height: 2px;
+  margin: -1px 0 0 -0.35rem;
+  background: #222;
+}
+
+.lp-faq-sign::after {
+  transform: rotate(90deg);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.lp-faq details[open] .lp-faq-sign {
+  background: var(--t-accent);
+  transform: rotate(180deg);
+}
+
+.lp-faq details[open] .lp-faq-sign::after {
+  transform: rotate(0deg);
+}
+
+.lp-faq details p {
+  padding: 0 1.35rem 1.3rem;
+  line-height: 1.65;
+  color: #4a4f5c;
+}
+
+/* ---------- 7. CTA ---------- */
+.lp-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(5.5rem, 12vw, 10rem);
+  text-align: center;
+  color: #fff;
+  background: var(--t-deep);
+}
+
+.lp-cta-inner {
+  max-width: 900px;
+}
+
+.lp-cta .lp-eyebrow {
+  color: var(--t-accent);
+}
+
+.lp-cta-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.lp-cta p {
+  margin: 1.25rem auto 0;
+  max-width: 52ch;
+  font-size: var(--text-lg);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- 8. Área seguinte ---------- */
+.lp-next-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: var(--n-deep);
+}
+
+.lp-next-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--n-accent), var(--n-glow));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.lp-next-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.lp-next-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--n-accent);
+  transition: color 0.4s var(--ease-out);
+}
+
+.lp-next-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.3rem + 3vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.lp-next-title svg {
+  width: clamp(1.6rem, 3vw, 2.6rem);
+  height: auto;
+  transition: transform 0.5s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lp-next-link:hover::before {
+    transform: scaleX(1);
+  }
+  .lp-next-link:hover .lp-next-label {
+    color: rgba(0, 0, 0, 0.65);
+  }
+  .lp-next-link:hover .lp-next-title {
+    color: #0b0b0f;
+  }
+  .lp-next-link:hover .lp-next-title svg {
+    transform: translateX(10px);
+  }
+}
+
+.lp-next-link:focus-visible {
+  outline: 3px solid var(--n-accent);
+  outline-offset: -3px;
+}
+
+.lp-next-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.lp-next-row a {
+  color: #3b404c;
+  text-decoration: none;
+}
+
+.lp-next-row a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* ---------- Movimento ambiente (só sem reduced-motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-hero-img {
+    animation: lp-kenburns 22s var(--ease-out) both;
+  }
+  .lp-orb-a {
+    animation: lp-drift-a 16s ease-in-out infinite alternate;
+  }
+  .lp-orb-b {
+    animation: lp-drift-b 19s ease-in-out infinite alternate;
+  }
+  .lp-scroll-cue::after {
+    animation: lp-cue 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes lp-kenburns {
+  from {
+    transform: scale(1.16);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes lp-drift-a {
+  to {
+    transform: translate(12vw, -6vw) scale(1.15);
+  }
+}
+
+@keyframes lp-drift-b {
+  to {
+    transform: translate(-10vw, 8vw) scale(0.9);
+  }
+}
+
+@keyframes lp-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1024px) {
+  .lp-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lp-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 3rem;
+  }
+  .lp-steps-line {
+    display: none;
+  }
+  .lp-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lp-fact:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .lp-fact:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 760px) {
+  .lp-hero {
+    min-height: 100svh;
+  }
+  .lp-hero-tint {
+    background:
+      linear-gradient(
+        0deg,
+        var(--t-deep) 8%,
+        color-mix(in oklab, var(--t-deep) 70%, transparent) 55%,
+        color-mix(in oklab, var(--t-deep) 55%, transparent) 100%
+      ),
+      color-mix(in oklab, var(--t-glow) 20%, transparent);
+  }
+  .lp-hero-index {
+    top: calc(var(--header-height) + 1rem);
+    bottom: auto;
+    font-size: 9rem;
+  }
+  .lp-scroll-cue {
+    display: none;
+  }
+  .lp-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .lp-split,
+  .lp-cards,
+  .lp-steps {
+    grid-template-columns: 1fr;
+  }
+  .lp-fact {
+    padding: 1.5rem 1rem 1.5rem 0;
+  }
+  .lp-fact:nth-child(even) {
+    padding-left: 1rem;
+  }
+  .lp-next-row {
+    flex-direction: column;
+  }
+}
+
+/* ---------- Moldura do site com a cor da área ---------- */
+.has-theme .header-cta {
+  background: var(--t-accent);
+  color: var(--t-ink);
+}
+
+.has-theme .header-cta:hover {
+  background: color-mix(in oklab, var(--t-accent) 80%, #fff);
+}
+
+.has-theme .fab-backtop {
+  background-color: var(--t-deep);
+  border-color: color-mix(in oklab, var(--t-accent) 50%, transparent);
+}
+
+.has-theme .site-footer {
+  background-color: color-mix(in oklab, var(--t-deep) 80%, #000);
+  border-top-color: var(--t-accent);
+}
+
+/* ---------- Banner da página inicial (estilo das áreas, foto da equipa) ---------- */
+/* Computador: as pessoas estão à direita da foto; o lado esquerdo é liso e leva o texto. */
+.hm-hero {
+  /* Altura próxima da proporção da foto (3,2:1) para as pessoas não ficarem atrás do texto */
+  min-height: clamp(600px, 44vw, 820px);
+}
+
+.hm-hero .hm-hero-img {
+  object-position: right center;
+}
+
+/* Cor só do lado do texto: as pessoas ficam nítidas, com a cor original */
+.hm-hero .hm-hero-tint {
+  background:
+    linear-gradient(
+      90deg,
+      var(--t-deep) 0%,
+      color-mix(in oklab, var(--t-deep) 80%, transparent) 30%,
+      transparent 52%
+    ),
+    linear-gradient(0deg, color-mix(in oklab, var(--t-deep) 60%, transparent) 0%, transparent 25%),
+    linear-gradient(180deg, color-mix(in oklab, var(--t-deep) 55%, transparent) 0%, transparent 20%);
+}
+
+.hm-hero .lp-hero-img {
+  filter: none;
+}
+
+.hm-hero .lp-title {
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.8rem);
+}
+
+.hm-hero .lp-headline {
+  max-width: 40ch;
+}
+
+/* Telemóvel: foto vertical com as pessoas em baixo; o texto fica em cima, dentro do banner. */
+@media (max-width: 860px) {
+  .hm-hero {
+    align-items: flex-start;
+    min-height: 0;
+    height: calc(125vw + var(--header-height));
+  }
+  .hm-hero .hm-hero-img {
+    object-position: center bottom;
+  }
+  .hm-hero .hm-hero-tint {
+    background:
+      linear-gradient(
+        180deg,
+        var(--t-deep) 0%,
+        color-mix(in oklab, var(--t-deep) 75%, transparent) 40%,
+        transparent 60%
+      ),
+      linear-gradient(0deg, color-mix(in oklab, var(--t-deep) 70%, transparent) 0%, transparent 18%);
+  }
+  /* O texto ocupa o banner todo: título em cima, botões em baixo (sobre a faixa escura) */
+  .hm-hero .lp-hero-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--header-height) + 1.5rem);
+    padding-bottom: 1.25rem;
+  }
+  .hm-hero .lp-kicker {
+    display: none;
+  }
+  .hm-hero .lp-title {
+    margin-top: 0;
+    font-size: clamp(2.2rem, 9.5vw, 3.4rem);
+  }
+  .hm-hero .lp-headline {
+    margin-top: 0.9rem;
+    font-size: 1rem;
+  }
+  .hm-hero .lp-actions {
+    margin-top: auto;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+  .hm-hero .lp-btn {
+    width: auto;
+    flex: 1;
+    min-height: 3rem;
+    padding: 0 1rem;
+    font-size: 0.95rem;
+  }
+}

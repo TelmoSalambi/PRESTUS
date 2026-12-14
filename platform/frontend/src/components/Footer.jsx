@@ -1,83 +1,92 @@
-import { useTranslation } from 'react-i18next';
-import { PORTFOLIO_FILE } from '../config.js';
+/**
+ * src/components/Footer.jsx
+ * Rodapé simples: marca, páginas, as 10 áreas (com a cor de cada uma) e contacto.
+ */
+import { Link } from 'react-router';
+import { COMPANY, PORTFOLIO_FILE, buildWhatsAppUrl } from '../content/company.js';
+import { getRoutePath } from '../content/i18n.js';
+import { getServiceTheme } from '../content/serviceThemes.js';
+import { SERVICES } from '../content/services.js';
 
-export default function Footer() {
-  const { t } = useTranslation();
-  const footerServices = t('footer.services', { returnObjects: true }) || [];
-  const contactEmail = t('contact.info.email', 'prestuslda1@gmail.com');
-  const currentYear = new Date().getFullYear();
+const PAGE_KEYS = ['home', 'company', 'services', 'procurement', 'contact'];
+
+export default function Footer({ copy, lang }) {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="main-footer">
-      <div className="container footer-grid">
-        {/* Col 1: About */}
-        <div className="footer-col reveal">
-          <img src="/Logo.png" alt="PRESTUS Logo" className="footer-logo" />
-          <p className="footer-desc">{t('footer.description')}</p>
-          <div className="footer-tax-info">
-            <p>{t('topbar.nif')}</p>
+    <footer className="ft">
+      <div className="container">
+        <div className="ft-grid">
+          <div className="ft-brand">
+            <img
+              src="/brand/logo-white.webp"
+              alt="PRESTUS"
+              className="ft-logo"
+              width="395"
+              height="160"
+              loading="lazy"
+            />
+            <p>{copy.footer.description}</p>
+          </div>
+
+          <div>
+            <h2 className="ft-heading">{copy.footer.navTitle}</h2>
+            <ul className="ft-list">
+              {PAGE_KEYS.map((key) => (
+                <li key={key}>
+                  <Link to={copy.routes[key]}>{copy.nav[key]}</Link>
+                </li>
+              ))}
+              <li>
+                <a href={PORTFOLIO_FILE} download>
+                  {copy.footer.downloadPortfolio}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="ft-heading">{copy.footer.areasTitle}</h2>
+            <ul className="ft-list ft-areas">
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to={getRoutePath('serviceDetail', lang, service.id)}
+                    style={{ '--dot': getServiceTheme(service.id).accent }}
+                  >
+                    {service[lang].shortTitle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="ft-heading">{copy.footer.contactTitle}</h2>
+            <ul className="ft-list">
+              <li>
+                <a
+                  href={buildWhatsAppUrl(copy.whatsapp.defaultMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {COMPANY.phones[0].display}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              </li>
+              <li className="ft-muted">Lubango · Luanda</li>
+            </ul>
           </div>
         </div>
 
-        {/* Col 2: Services */}
-        <div className="footer-col reveal">
-          <h4>{t('footer.servicesTitle')}</h4>
-          <ul>
-            {footerServices.map((serviceName, idx) => (
-              <li key={idx}>
-                <a href="#servicos">{serviceName}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Col 3: Quick Links */}
-        <div className="footer-col reveal">
-          <h4>{t('footer.linksTitle')}</h4>
-          <ul>
-            <li>
-              <a href="#inicio">{t('nav.home')}</a>
-            </li>
-            <li>
-              <a href="#sobre">{t('nav.about')}</a>
-            </li>
-            <li>
-              <a href="#servicos">{t('nav.services')}</a>
-            </li>
-            <li>
-              <a href="#credenciais">{t('nav.credentials')}</a>
-            </li>
-            <li>
-              <a href="#faq">{t('nav.faq')}</a>
-            </li>
-            <li>
-              <a href="#contacto">{t('nav.contact')}</a>
-            </li>
-            <li>
-              <a href={PORTFOLIO_FILE} download={PORTFOLIO_FILE.split('/').pop()}>
-                {t('footer.downloadPortfolio')}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        {/* Col 4: Address */}
-        <div className="footer-col reveal">
-          <h4>{t('footer.officesTitle')}</h4>
-          <p>{t('footer.officeHuila')}</p>
-          <p>{t('footer.officeLuanda')}</p>
+        <div className="ft-bottom">
           <p>
-            {t('footer.emailLabel')} <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            © {year} {copy.footer.copyright} NIF {COMPANY.nif}
           </p>
+          <p>{copy.footer.tagline}</p>
         </div>
-      </div>
-
-      <div className="container footer-bottom">
-        <p className="copyright">
-          &copy; {currentYear}
-          {t('footer.copyright')}
-        </p>
-        <p className="developer-credit">{t('footer.tagline')}</p>
       </div>
     </footer>
   );
