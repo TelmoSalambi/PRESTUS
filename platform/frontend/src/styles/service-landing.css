@@ -144,7 +144,7 @@
   isolation: isolate;
   min-height: clamp(620px, 92svh, 900px);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   color: #fff;
   background: var(--t-deep);
   overflow: hidden;
@@ -239,8 +239,8 @@
 
 .lp-hero-inner {
   position: relative;
-  padding-top: calc(var(--header-height) + 3rem);
-  padding-bottom: clamp(4rem, 9vh, 7rem);
+  padding-top: calc(var(--header-height) + 2rem);
+  padding-bottom: 3rem;
 }
 
 .lp-crumbs {
