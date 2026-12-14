@@ -101,12 +101,22 @@ Verificado no browser (desktop + 375 px, PT e EN). Build/lint/format verdes, 37 
 - "E-mail corporativo" → "E-mail" (o endereço é @gmail.com).
 - README reescrito para a arquitectura actual.
 
-### Continua pendente (precisa do dono)
-- Decisão Stitch vs Navy & Gold (ficou Navy & Gold).
-- Rever textos novos em `src/content/serviceLanding.js`.
-- Confirmar: nome do gerente e NISS públicos; alvará de fiscalização cobre "pontes" (FAQ) ou "monumentos"
-  (Credenciais)?; criar e-mail `@prestus.ao`; foto `logistica` com marca "ANGOLA CARGO".
-- Limpeza de ficheiros na raiz (`converter_webp.py`, `Logo.png`, `prestus-redesign-multipagina.md`, `.agents/`,
-  `platform/frontend/vercel.json` duplicado) — não apaguei sem confirmação.
-- 404 estática só em PT (limitação da Vercel; a versão EN aparece após carregar o JS).
-- Quando aprovado: abrir PR `redesign-multipagina` → `main` (o `main` é o que está em produção).
+### Decisões tomadas (14/12, com autorização do dono para decidir)
+- **Visual: fica Navy & Gold** e rotas `/servicos` / `/en/services`. O plano Stitch de 13/12 fica arquivado.
+- **NISS retirado** de todas as páginas (Empresa, Credenciais, Contactos). O NIF fica, porque é o que a
+  contratação pública pede. O nome do gerente fica (consta do registo comercial).
+- **Alvará de fiscalização**: texto unificado para "edifícios e vias" (igual à ficha da área), sem
+  "pontes" nem "monumentos", até haver a cópia do alvará para confirmar.
+- **Foto de logística** recortada: sem a marca "ANGOLA CARGO" nem a matrícula.
+- **Limpeza**: apagados `converter_webp.py`, `Logo.png` (raiz), `prestus-redesign-multipagina.md`, ramo local
+  `master` (sem commits próprios). `.agents/` saiu do git e ficou no `.gitignore` (continua no disco).
+- **Mantidos os dois `vercel.json`**: a pré-visualização da Vercel está protegida por login e não deu para
+  confirmar qual deles a Vercel usa. Apagar o errado partiria o deploy.
+
+### Ainda pendente (não se resolve com código)
+- **Fotos geradas por IA**: 6 imagens têm a estrela ✦ de imagem gerada por IA no canto (construção,
+  fiscalização, fornecimentos, informática, limpeza, pescas) e a de logística também. Não foi removida de
+  propósito: as imagens não são de obras reais da PRESTUS. Substituir por fotos reais.
+- **E-mail `@prestus.ao`**: o domínio ainda não resolve (NXDOMAIN). Registar o domínio e criar o e-mail.
+- O PDF `PRESTUS_Portfolio_2026.pdf` pode conter o NISS: rever o PDF.
+- Merge do PR #1 para `main` (produção) depois de ver a pré-visualização da Vercel.

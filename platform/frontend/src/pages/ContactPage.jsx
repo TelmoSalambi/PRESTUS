@@ -84,9 +84,7 @@ export default function ContactPage() {
 
             <div className="contact-block">
               <h2>{page.nifTitle}</h2>
-              <p className="mono">
-                NIF: {COMPANY.nif} · NISS: {COMPANY.niss}
-              </p>
+              <p className="mono">NIF: {COMPANY.nif}</p>
             </div>
           </div>
 

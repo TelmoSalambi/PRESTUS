@@ -12,7 +12,6 @@ export const COMPANY = {
   foundedAt: '2022-09-30',
   manager: 'Manuel Lutamba Tchiveio Tchimbanda',
   nif: '5001180177',
-  niss: '005721693',
   email: 'prestuslda1@gmail.com',
   whatsappNumber: '244923677253',
   phones: [

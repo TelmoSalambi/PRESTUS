@@ -79,7 +79,7 @@ export default {
       credentials: {
         title: 'Credentials & Licenses | PRESTUS',
         description:
-          'Inspect PRESTUS IRCOP licenses, SNCP registration, commercial CAEs, Tax ID, NISS and download the official Corporate Portfolio PDF.',
+          'Inspect PRESTUS IRCOP licenses, SNCP registration, commercial CAEs, Tax ID and download the official Corporate Portfolio PDF.',
       },
       faq: {
         title: 'Frequently Asked Questions | PRESTUS',
@@ -186,7 +186,6 @@ export default {
       { label: 'Incorporation Date', value: 'September 30, 2022' },
       { label: 'Managing Director', value: COMPANY.manager },
       { label: 'Tax ID (NIF)', value: COMPANY.nif },
-      { label: 'Social Security (NISS)', value: COMPANY.niss },
       { label: 'MSME Status', value: 'Certified Small Enterprise (MPME)' },
     ],
     valuesLabel: 'Institutional Pillars',
@@ -296,7 +295,7 @@ export default {
       {
         code: 'AGT & INSS',
         title: 'Tax & Social Security Regularity',
-        text: 'Active Tax Compliance Certificate with AGT and regularized contributory status with the National Social Security Institute (NISS 005721693).',
+        text: 'Active Tax Compliance Certificate with AGT and regularized contributory status with the National Social Security Institute.',
       },
       {
         code: '24H – 48H BUSINESS',
@@ -324,7 +323,7 @@ export default {
         title: 'Public Works Supervision License',
         code: `No. ${COMPANY.licenses.supervision.code}`,
         meta: 'Class 6 · IRCOP · Up to 250,000,000.00 AKZ · Valid until Feb/2027',
-        text: 'Authorization for technical supervision, quality auditing and oversight of buildings, monuments and public roads.',
+        text: 'Authorization for technical supervision, quality auditing and oversight of buildings and public roads.',
       },
       {
         title: 'State Certified Supplier Certificate',
@@ -340,7 +339,7 @@ export default {
       },
       {
         title: 'Tax & Social Security Compliance',
-        code: `Tax ID ${COMPANY.nif} · NISS ${COMPANY.niss}`,
+        code: `Tax ID ${COMPANY.nif}`,
         meta: 'AGT & INSS Regularized · MSME Certificate',
         text: 'Regularized social security standing with INSS and active tax compliance certification issued by AGT.',
       },
@@ -368,7 +367,7 @@ export default {
       },
       {
         q: 'How does the Technical Supervision of Public Works work?',
-        a: 'We hold a Class 6 Supervision License (No. 99/FO/IRCOP/SC/2024), authorizing technical quality auditing and control in buildings, bridges and roads up to 250,000,000.00 AKZ. Our team issues expert reports and ensures strict compliance with tender specifications.',
+        a: 'We hold a Class 6 Supervision License (No. 99/FO/IRCOP/SC/2024), authorizing technical quality auditing and control in buildings and roads up to 250,000,000.00 AKZ. Our team issues expert reports and ensures strict compliance with tender specifications.',
       },
       {
         q: 'What is the average response time for Technical Proposals and Corporate Quotations?',

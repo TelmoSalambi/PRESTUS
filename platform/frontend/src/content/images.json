@@ -30,10 +30,10 @@
     "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBaga/ibAFd+h4HFa/sKTATupFMUAP7rF7qedwHm06DBdui3gaaIakt0nwJIH2NFO1qYniiIqrElKDSCi1W8A3y+UuPZkruFKgZn8+3/yiu4e8ngDvCn8N0fWotu3ncbA4fAj4wFb74we0sLTRbf2qw97wVhucjaq2t4C6B+ayOPC8ja1sLbE7fISe+g2QTxABZ5PJN0a84UqWANQAAA"
   },
   "logistica": {
-    "w": 1200,
-    "h": 805,
-    "widths": [480, 800, 1200],
-    "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC+SYvqupuNqqJlxqZkxsCAAP7VDlZYrUOmPDyVKI7UIyXOZXDvGlc5/9v+QbvLFS3fst3EqH7swYknQCmpAnSVpwqOoxN/B+Dpo/jjEQA2mKv0OXyd8J+lGAFgk7pfCfBDO2t/2sfnCx0nP7ZKG2MyinuNkE1+w3VJ/qHiPKdl+ZWY37u1K5Ur1MRrVWpEx2Y8QMBTKTcHHgAAAA=="
+    "w": 730,
+    "h": 550,
+    "widths": [480, 730],
+    "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JZQCuN1/H0C6LDoufl2go3nHUeHYOHYiHSwcL32sQAPwyS95GuObxMia5YlnQr/u3ZFyWtNKCAnPtl4P3cBMno6cXYDPNix4jY1Nzw6jbBpRQa+IJfMDftqlEjUFRtoCspNueuINVZe3WxDpm2raCKOVxqSxSWF0LsuYY/INP9cxzMrDyPsZncww5zml3Gv6NrjNmcL8+pSAgq9IcUEF2qWjqAAAA"
   },
   "merenda-escolar": {
     "w": 1200,

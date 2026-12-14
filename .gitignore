@@ -35,3 +35,6 @@ extracted_pdf_content.txt
 .previews/
 /IMG/
 
+
+# Kit de agentes local (ferramentas, não faz parte do site)
+.agents/

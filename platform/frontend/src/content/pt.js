@@ -79,7 +79,7 @@ export default {
       credentials: {
         title: 'Credenciais e Alvarás | PRESTUS',
         description:
-          'Consulte os alvarás IRCOP, registo SNCP, CAEs comerciais, NIF, NISS e descarregue o Portfólio Corporativo da PRESTUS em PDF.',
+          'Consulte os alvarás IRCOP, registo SNCP, CAEs comerciais, NIF e descarregue o Portfólio Corporativo da PRESTUS em PDF.',
       },
       faq: {
         title: 'Perguntas Frequentes | PRESTUS',
@@ -187,7 +187,6 @@ export default {
       { label: 'Data de Constituição', value: '30 de Setembro de 2022' },
       { label: 'Gerência', value: COMPANY.manager },
       { label: 'NIF', value: COMPANY.nif },
-      { label: 'NISS (Segurança Social)', value: COMPANY.niss },
       { label: 'Classificação MPME', value: 'Empresa de Pequena Dimensão Certificada' },
     ],
     valuesLabel: 'Pilares Institucionais',
@@ -297,7 +296,7 @@ export default {
       {
         code: 'AGT & INSS',
         title: 'Regularidade Tributária e Contributiva',
-        text: 'Certidão de Conformidade Tributária ativa perante a AGT e situação regularizada perante o Instituto Nacional de Segurança Social (NISS 005721693).',
+        text: 'Certidão de Conformidade Tributária ativa perante a AGT e situação regularizada perante o Instituto Nacional de Segurança Social.',
       },
       {
         code: '24H – 48H ÚTEIS',
@@ -325,7 +324,7 @@ export default {
         title: 'Alvará de Fiscalização de Obras Públicas',
         code: `Nº ${COMPANY.licenses.supervision.code}`,
         meta: '6.ª Classe · IRCOP · Até 250.000.000,00 AKZ · Válido até Fev/2027',
-        text: 'Autorização para supervisão técnica, auditoria de qualidade e fiscalização de edifícios, monumentos e vias públicas.',
+        text: 'Autorização para supervisão técnica, auditoria de qualidade e fiscalização de edifícios e vias públicas.',
       },
       {
         title: 'Certificado de Fornecedor do Estado',
@@ -341,7 +340,7 @@ export default {
       },
       {
         title: 'Conformidade Fiscal e Segurança Social',
-        code: `NIF ${COMPANY.nif} · NISS ${COMPANY.niss}`,
+        code: `NIF ${COMPANY.nif}`,
         meta: 'AGT & INSS Regularizados · Certificado MPME',
         text: 'Situação contributiva perante o INSS e obrigações tributárias junto da AGT plenamente regularizadas.',
       },
@@ -369,7 +368,7 @@ export default {
       },
       {
         q: 'Como funciona a Fiscalização Técnica de Obras Públicas?',
-        a: 'Detemos o Alvará de Fiscalização de 6.ª Classe (Nº 99/FO/IRCOP/SC/2024), autorizando auditoria e controlo de qualidade técnico em edifícios, pontes e vias até 250.000.000,00 AKZ. A nossa equipa emite relatórios periciais e garante o cumprimento escrupuloso do caderno de encargos.',
+        a: 'Detemos o Alvará de Fiscalização de 6.ª Classe (Nº 99/FO/IRCOP/SC/2024), autorizando auditoria e controlo de qualidade técnico em edifícios e vias até 250.000.000,00 AKZ. A nossa equipa emite relatórios periciais e garante o cumprimento escrupuloso do caderno de encargos.',
       },
       {
         q: 'Qual é o prazo médio de resposta para Propostas Técnicas e Cotações Corporativas?',
