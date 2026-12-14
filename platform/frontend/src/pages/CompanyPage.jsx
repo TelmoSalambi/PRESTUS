@@ -51,7 +51,7 @@ export default function CompanyPage() {
       <section className="section section-subtle">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">{page.valuesTitle}</span>
+            <span className="eyebrow">{page.valuesLabel}</span>
             <h2>{page.valuesTitle}</h2>
           </div>
 

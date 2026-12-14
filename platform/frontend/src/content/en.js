@@ -189,7 +189,8 @@ export default {
       { label: 'Social Security (NISS)', value: COMPANY.niss },
       { label: 'MSME Status', value: 'Certified Small Enterprise (MPME)' },
     ],
-    valuesTitle: 'Institutional Pillars',
+    valuesLabel: 'Institutional Pillars',
+    valuesTitle: 'The principles behind every contract',
     values: [
       {
         number: '01',
@@ -384,13 +385,13 @@ export default {
     label: 'Institutional Channels',
     title: 'Speak with Our Commercial Team',
     subtitle:
-      'Reach us directly on WhatsApp for immediate coordination or by corporate email for formal RFQs and tender documentation.',
+      'Reach us directly on WhatsApp for immediate coordination or by email for formal RFQs and tender documentation.',
     hqTitle: 'Headquarters — Lubango, Huíla Province',
     operationalLabel: 'Operational HQ',
     commercialLabel: 'Commercial Address',
     branchTitle: 'Branch Office — Luanda',
     phonesTitle: 'Phone & WhatsApp',
-    emailTitle: 'Corporate Email',
+    emailTitle: 'Email',
     nifTitle: 'Tax ID & Registry',
     whatsappCta: 'Start WhatsApp Conversation',
     emailCta: 'Send Formal Email Request',

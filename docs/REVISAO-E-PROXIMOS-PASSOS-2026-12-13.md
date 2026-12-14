@@ -92,6 +92,21 @@ As landing pages não dependem dessa escolha; se o dono preferir o plano Stitch,
 
 Verificado no browser (desktop + 375 px, PT e EN). Build/lint/format verdes, 37 páginas.
 
-### Continua pendente
-Push do ramo (credenciais GitHub), decisão Stitch vs Navy & Gold, `npm audit fix`, divisão do bundle,
-estado activo do menu nas páginas de área, `/en/404` estático, pontos de conteúdo da lista acima.
+### Mais tarde no mesmo dia (14/12)
+- Ramo enviado para o GitHub (`origin/redesign-multipagina`) — a conta já estava autenticada.
+- `npm audit fix`: 0 vulnerabilidades (vite 8.4.2).
+- JS dividido em chunks (`react`, `motion`, `vendor`, app) em `vite.config.js`; sem aviso de tamanho.
+- Menu: "Serviços" fica activo nas páginas de área.
+- Empresa: eyebrow e título já não repetem "Pilares Institucionais".
+- "E-mail corporativo" → "E-mail" (o endereço é @gmail.com).
+- README reescrito para a arquitectura actual.
+
+### Continua pendente (precisa do dono)
+- Decisão Stitch vs Navy & Gold (ficou Navy & Gold).
+- Rever textos novos em `src/content/serviceLanding.js`.
+- Confirmar: nome do gerente e NISS públicos; alvará de fiscalização cobre "pontes" (FAQ) ou "monumentos"
+  (Credenciais)?; criar e-mail `@prestus.ao`; foto `logistica` com marca "ANGOLA CARGO".
+- Limpeza de ficheiros na raiz (`converter_webp.py`, `Logo.png`, `prestus-redesign-multipagina.md`, `.agents/`,
+  `platform/frontend/vercel.json` duplicado) — não apaguei sem confirmação.
+- 404 estática só em PT (limitação da Vercel; a versão EN aparece após carregar o JS).
+- Quando aprovado: abrir PR `redesign-multipagina` → `main` (o `main` é o que está em produção).

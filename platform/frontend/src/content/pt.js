@@ -190,7 +190,8 @@ export default {
       { label: 'NISS (Segurança Social)', value: COMPANY.niss },
       { label: 'Classificação MPME', value: 'Empresa de Pequena Dimensão Certificada' },
     ],
-    valuesTitle: 'Pilares Institucionais',
+    valuesLabel: 'Pilares Institucionais',
+    valuesTitle: 'Os princípios que orientam cada contrato',
     values: [
       {
         number: '01',
@@ -385,13 +386,13 @@ export default {
     label: 'Canais Institucionais',
     title: 'Fale com a Nossa Equipa Comercial',
     subtitle:
-      'Atendimento direto via WhatsApp para agilidade imediata ou por e-mail corporativo para pedidos formais e envio de cadernos de encargos.',
+      'Atendimento direto via WhatsApp para agilidade imediata ou por e-mail para pedidos formais e envio de cadernos de encargos.',
     hqTitle: 'Sede — Lubango, Província da Huíla',
     operationalLabel: 'Sede Operacional',
     commercialLabel: 'Endereço Comercial',
     branchTitle: 'Sucursal — Luanda',
     phonesTitle: 'Telefones & WhatsApp',
-    emailTitle: 'E-mail Corporativo',
+    emailTitle: 'E-mail',
     nifTitle: 'NIF & Registo Fiscal',
     whatsappCta: 'Iniciar Conversa no WhatsApp',
     emailCta: 'Enviar Pedido Formal por E-mail',

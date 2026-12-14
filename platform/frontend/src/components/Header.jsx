@@ -52,7 +52,7 @@ export default function Header({ copy, lang, alternate }) {
               <NavLink
                 key={key}
                 to={copy.routes[key]}
-                end={key === 'home' || key === 'services'}
+                end={key === 'home'}
                 className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
               >
                 {copy.nav[key]}
