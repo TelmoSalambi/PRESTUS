@@ -18,7 +18,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'assets-src');
 const PUB = path.join(ROOT, 'public');
-const WIDTHS = [480, 800, 1200, 1920];
+const WIDTHS = [480, 800, 1200, 1920, 2560];
 const NAVY = '#07213C';
 
 async function ensure(dir) {
@@ -37,7 +37,7 @@ async function photos() {
     const input = path.join(SRC, 'img', file);
     const meta = await sharp(input).metadata();
     const widths = WIDTHS.filter((w) => w < meta.width);
-    widths.push(Math.min(meta.width, 1920));
+    widths.push(Math.min(meta.width, 2560));
     const unique = [...new Set(widths)].sort((a, b) => a - b);
     for (const w of unique) {
       const base = sharp(input).resize({ width: w, withoutEnlargement: true });
