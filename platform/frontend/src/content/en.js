@@ -37,12 +37,8 @@ export default {
     logoAlt: 'PRESTUS — Home',
     switchLangLabel: 'Mudar idioma para Português',
     cta: 'Request Proposal',
-  },
-
-  topbar: {
-    badge: `State Certified Supplier — SNCP No. ${COMPANY.licenses.sncp.code}`,
-    nif: `Tax ID: ${COMPANY.nif}`,
-    location: 'Lubango (HQ) · Luanda (Branch)',
+    areasMenu: 'Areas of expertise',
+    allAreas: 'View all areas',
   },
 
   seo: {
@@ -100,6 +96,7 @@ export default {
 
   home: {
     hero: {
+      kicker: 'Trade & Service Provision · Angola',
       titleLine1: 'Commitment',
       titleLine2: 'and Delivery',
       subtitle: 'Trade, civil construction and service provision in Angola',

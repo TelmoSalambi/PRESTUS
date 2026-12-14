@@ -67,7 +67,6 @@
   /* Layout */
   --container-max: 1280px;
   --gutter: clamp(1.25rem, 3vw, 2.5rem);
-  --topbar-height: 38px;
   --header-height: 76px;
 
   /* Geometry (sharp architectural precision) */

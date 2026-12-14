@@ -37,12 +37,8 @@ export default {
     logoAlt: 'PRESTUS — Página inicial',
     switchLangLabel: 'Mudar idioma para Inglês',
     cta: 'Solicitar Proposta',
-  },
-
-  topbar: {
-    badge: `Fornecedor do Estado — SNCP nº ${COMPANY.licenses.sncp.code}`,
-    nif: `NIF: ${COMPANY.nif}`,
-    location: 'Lubango (Sede) · Luanda (Sucursal)',
+    areasMenu: 'Áreas de atuação',
+    allAreas: 'Ver todas as áreas',
   },
 
   seo: {
@@ -101,6 +97,7 @@ export default {
 
   home: {
     hero: {
+      kicker: 'Comércio & Prestação de Serviços · Angola',
       titleLine1: 'Compromisso',
       titleLine2: 'e Realização',
       subtitle: 'Comércio, construção civil e prestação de serviços em Angola',

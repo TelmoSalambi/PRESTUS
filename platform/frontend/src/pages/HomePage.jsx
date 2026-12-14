@@ -56,6 +56,7 @@ export default function HomePage() {
       <section className="banner-hero">
         <BannerPicture alt={hero.imageAlt} />
         <div className="container banner-hero-inner">
+          <p className="banner-hero-kicker">{hero.kicker}</p>
           <h1 className="banner-hero-title">
             {hero.titleLine1}
             <span className="banner-hero-accent">{hero.titleLine2}</span>
