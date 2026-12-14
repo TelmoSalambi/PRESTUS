@@ -42,20 +42,23 @@ export default function FaqPage() {
                     </button>
                   </h2>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <m.div
-                        id={panelId}
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                        style={{ overflow: 'hidden' }}
-                      >
-                        <p className="faq-answer">{item.a}</p>
-                      </m.div>
-                    )}
-                  </AnimatePresence>
+                  <div id={panelId} hidden={!isOpen}>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <m.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                          style={{ overflow: 'hidden' }}
+                        >
+                          <p className="faq-answer">{item.a}</p>
+                        </m.div>
+                      )}
+                    </AnimatePresence>
+                    {/* Fechada: a resposta continua no HTML (SEO / JSON-LD), escondida por `hidden`. */}
+                    {!isOpen && <p className="faq-answer">{item.a}</p>}
+                  </div>
                 </article>
               );
             })}

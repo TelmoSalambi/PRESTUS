@@ -458,7 +458,8 @@
 
 @media (max-width: 1080px) {
   .desktop-nav,
-  .header-cta {
+  .header-actions .header-cta {
+    /* especificidade acima de .btn (components.css carrega depois) */
     display: none;
   }
 

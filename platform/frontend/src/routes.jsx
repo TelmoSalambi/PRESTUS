@@ -76,7 +76,14 @@ export const routes = [
       ...buildLocaleChildren('pt'),
       {
         path: 'en',
-        children: buildLocaleChildren('en'),
+        children: [
+          ...buildLocaleChildren('en'),
+          {
+            path: '*',
+            Component: NotFoundPage,
+            handle: { key: 'notFound', lang: 'en', serviceId: null },
+          },
+        ],
       },
       {
         path: '404',

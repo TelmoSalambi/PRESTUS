@@ -67,3 +67,31 @@ idênticas; imagens AVIF/WebP responsivas com LQIP; skip link, foco visível, `p
 headers de segurança; sem rewrite catch-all.
 
 Nota: não foi possível ver o site no browser nesta sessão (extensão do Chrome desligada) — fazer verificação visual amanhã.
+
+---
+
+## Sessão de 14/12/2026 — feito
+
+Decisão tomada sem o dono (sessão autónoma): **mantém-se o código actual** (Navy & Gold, `/servicos`).
+As landing pages não dependem dessa escolha; se o dono preferir o plano Stitch, muda-se só tokens/rotas.
+
+- **Landing page por área** (`ServiceDetailView` em `src/pages/ServicesPage.jsx`, estilos `.svc-*` em `pages.css`):
+  hero com foto e kicker `Área 02 / 10`, faixa de prova (alvará/valor/validade/SNCP), enquadramento + âmbito,
+  4 passos da metodologia, "o que precisamos de si", FAQ da área (`<details>`, todas as respostas no HTML),
+  CTA final com WhatsApp pré-preenchido, navegação anterior/seguinte.
+- Conteúdo novo em `src/content/serviceLanding.js` (PT/EN). **Só usa factos já publicados no site** —
+  o dono deve rever os textos, sobretudo as respostas das FAQ e os "requisitos" por área.
+- JSON-LD `FAQPage` em cada página de área (`src/seo/meta.js`, função `buildFaqSchema`).
+- Corrigido: FAQ geral agora tem as 5 respostas no HTML (fechadas com `hidden`).
+- Corrigido: rota `/en/*` desconhecida mostra a 404 em inglês na navegação no cliente.
+  (O `404.html` estático servido pela Vercel continua em PT — falta gerar `/en/404`.)
+- Corrigido: header em telemóvel transbordava (botão "Solicitar Proposta" não escondia por causa da ordem
+  do CSS; o menu ficava fora do ecrã em todas as páginas).
+- Corrigido: eyebrow da faixa CTA era azul-escuro sobre azul-escuro (invisível) em todas as páginas.
+- Filtros de serviços com `aria-pressed`; setas `->` trocadas por `→` na lista de serviços.
+
+Verificado no browser (desktop + 375 px, PT e EN). Build/lint/format verdes, 37 páginas.
+
+### Continua pendente
+Push do ramo (credenciais GitHub), decisão Stitch vs Navy & Gold, `npm audit fix`, divisão do bundle,
+estado activo do menu nas páginas de área, `/en/404` estático, pontos de conteúdo da lista acima.

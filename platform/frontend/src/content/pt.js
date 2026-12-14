@@ -223,6 +223,29 @@ export default {
     deliverablesTitle: 'Âmbito e Entregáveis Principais',
     licensingTitle: 'Enquadramento Legal e Capacidade',
     relatedTitle: 'Outras Áreas Relacionadas',
+    landing: {
+      areaOf: 'Área',
+      proofLabel: 'Habilitação e capacidade',
+      frameworkEyebrow: 'Enquadramento',
+      frameworkTitle: 'O que esta área cobre',
+      scopeEyebrow: 'Âmbito',
+      scopeTitle: 'O que fazemos',
+      processEyebrow: 'Como trabalhamos',
+      processTitle: 'Quatro passos, do pedido à entrega',
+      processLink: 'Ver a metodologia completa',
+      needsEyebrow: 'Para começar',
+      needsTitle: 'O que precisamos de si',
+      needsText:
+        'Com estes elementos preparamos uma proposta concreta. Se ainda não os tiver todos, fale connosco na mesma: ajudamos a defini-los.',
+      faqEyebrow: 'Perguntas frequentes',
+      faqTitle: 'Dúvidas sobre esta área',
+      finalEyebrow: 'Pedido de proposta',
+      finalText:
+        'Envie os requisitos ou o caderno de encargos. Respondemos em 24 a 48 horas úteis.',
+      prev: 'Área anterior',
+      next: 'Área seguinte',
+      allAreas: 'Todas as áreas',
+    },
   },
 
   methodologyPage: {

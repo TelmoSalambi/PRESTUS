@@ -222,6 +222,29 @@ export default {
     deliverablesTitle: 'Core Scope & Deliverables',
     licensingTitle: 'Regulatory Framework & Capacity',
     relatedTitle: 'Related Areas of Expertise',
+    landing: {
+      areaOf: 'Area',
+      proofLabel: 'Licensing and capacity',
+      frameworkEyebrow: 'Framework',
+      frameworkTitle: 'What this area covers',
+      scopeEyebrow: 'Scope',
+      scopeTitle: 'What we do',
+      processEyebrow: 'How we work',
+      processTitle: 'Four steps, from request to delivery',
+      processLink: 'See the full methodology',
+      needsEyebrow: 'To get started',
+      needsTitle: 'What we need from you',
+      needsText:
+        'With these details we prepare a concrete proposal. If you do not have them all yet, contact us anyway: we will help you define them.',
+      faqEyebrow: 'Frequently asked questions',
+      faqTitle: 'Questions about this area',
+      finalEyebrow: 'Request a proposal',
+      finalText:
+        'Send your requirements or tender specifications. We reply within 24 to 48 business hours.',
+      prev: 'Previous area',
+      next: 'Next area',
+      allAreas: 'All areas',
+    },
   },
 
   methodologyPage: {

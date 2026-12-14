@@ -5,6 +5,7 @@
  */
 import { COMPANY, SITE_URL } from '../content/company.js';
 import { getAlternateRoutes, getCopy, getRoutePath } from '../content/i18n.js';
+import { getServiceLanding } from '../content/serviceLanding.js';
 import { SERVICES } from '../content/services.js';
 
 function absoluteUrl(routePath) {
@@ -137,6 +138,18 @@ function buildBreadcrumbSchema(items) {
   };
 }
 
+function buildFaqSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+}
+
 export function buildSeoMeta({ key = 'home', lang = 'pt', serviceId = null }) {
   const copy = getCopy(lang);
   const routePath = getRoutePath(key, lang, serviceId);
@@ -179,6 +192,10 @@ export function buildSeoMeta({ key = 'home', lang = 'pt', serviceId = null }) {
         url: canonical,
       },
     );
+    const landing = getServiceLanding(service.id, lang);
+    if (landing) {
+      jsonLd.push(buildFaqSchema(landing.faq));
+    }
   } else {
     const pageSeo = copy.seo.pages[key] || copy.seo.pages.home;
     title = pageSeo.title;
@@ -203,18 +220,7 @@ export function buildSeoMeta({ key = 'home', lang = 'pt', serviceId = null }) {
       );
 
       if (key === 'faq') {
-        jsonLd.push({
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: copy.faqPage.items.map((item) => ({
-            '@type': 'Question',
-            name: item.q,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.a,
-            },
-          })),
-        });
+        jsonLd.push(buildFaqSchema(copy.faqPage.items));
       }
     }
   }
