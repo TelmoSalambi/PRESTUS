@@ -1076,3 +1076,205 @@
     justify-self: center;
   }
 }
+
+/* ---- Banner da página inicial (foto da equipa, texto por cima) ----
+   A foto tem o lado esquerdo liso para receber o texto e as pessoas à direita.
+   Desktop: foto de fundo com object-position à direita.
+   Tablet/telemóvel: texto em cima, foto recortada nas pessoas em baixo. */
+.banner-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--banner-navy);
+  color: var(--surface-white);
+  min-height: clamp(480px, 34vw, 640px);
+  display: flex;
+  align-items: center;
+}
+
+.banner-hero-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.banner-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.banner-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-block: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.banner-hero-title,
+.banner-hero-subtitle,
+.banner-hero-highlights,
+.banner-hero-actions {
+  max-width: min(560px, 46vw);
+}
+
+.banner-hero-title {
+  font-size: clamp(2.6rem, 1.6rem + 2.9vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--surface-white);
+}
+
+.banner-hero-accent {
+  display: block;
+  color: var(--sky-400);
+}
+
+.banner-hero-subtitle {
+  margin-top: var(--space-5);
+  font-size: var(--text-lg);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.banner-hero-highlights {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.banner-hero-highlights li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.banner-hero-highlights li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--sky-400);
+  flex-shrink: 0;
+}
+
+.banner-hero-actions {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.banner-hero-phone {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--surface-white);
+  white-space: nowrap;
+}
+
+.banner-hero-phone:hover {
+  color: var(--sky-400);
+}
+
+/* Tablet: mesma imagem larga, recentrada para as pessoas não ficarem atrás do texto */
+@media (max-width: 1180px) {
+  .banner-hero {
+    min-height: 440px;
+  }
+
+  .banner-hero-media img {
+    object-position: 70% center;
+  }
+
+  .banner-hero-title,
+  .banner-hero-subtitle,
+  .banner-hero-highlights,
+  .banner-hero-actions {
+    max-width: 44vw;
+  }
+
+  .banner-hero-title {
+    font-size: clamp(2.2rem, 1rem + 3.4vw, 3.2rem);
+  }
+
+  .banner-hero-highlights {
+    flex-direction: column;
+  }
+}
+
+/* Telemóvel: banner vertical do dono (1080×1350). O texto fica dentro do banner,
+   na zona azul de cima; botão e telefone na barra escura de baixo. Medidas em vw
+   para acompanhar a proporção da imagem. */
+@media (max-width: 860px) {
+  .banner-hero {
+    display: block;
+    min-height: 0;
+    aspect-ratio: 1080 / 1350;
+  }
+
+  .banner-hero-media img {
+    object-position: center bottom;
+  }
+
+  .banner-hero-inner {
+    position: absolute;
+    inset: 0;
+    padding: 6vw 7.4vw 0;
+  }
+
+  .banner-hero-title,
+  .banner-hero-subtitle,
+  .banner-hero-highlights,
+  .banner-hero-actions {
+    max-width: none;
+  }
+
+  .banner-hero-title {
+    font-size: 9.6vw;
+    line-height: 1.02;
+  }
+
+  .banner-hero-subtitle {
+    margin-top: 2.6vw;
+    font-size: 4vw;
+    line-height: 1.4;
+  }
+
+  .banner-hero-highlights {
+    margin-top: 2.6vw;
+    gap: 1.1vw;
+    font-size: 3.5vw;
+  }
+
+  .banner-hero-highlights li::before {
+    width: 1.4vw;
+    height: 1.4vw;
+  }
+
+  .banner-hero-actions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 11.1%;
+    margin: 0;
+    justify-content: center;
+    gap: 5vw;
+  }
+
+  .banner-hero-actions .btn {
+    font-size: 4vw;
+    padding: 2.4vw 4.6vw;
+  }
+
+  .banner-hero-phone {
+    font-size: 4.6vw;
+  }
+}

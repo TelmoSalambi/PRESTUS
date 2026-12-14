@@ -100,37 +100,17 @@ export default {
 
   home: {
     hero: {
-      kicker: 'PRESTUS — TRADE & SERVICE PROVISION (SU), LDA',
-      titleLine1: 'Commitment and Delivery',
-      titleLine2: 'Across Every Project',
-      subtitle:
-        'Engineering, technical supervision, healthcare, technology and strategic procurement for Angola’s public and private sectors, backed by verifiable legal compliance.',
-      ctaPrimary: 'Chat on WhatsApp',
-      ctaEmail: 'Send Formal Email',
-      ctaExplore: 'Explore Areas of Expertise',
-      authorityPanelTitle: 'Verifiable Legal Capacity',
-      authorityItems: [
-        {
-          code: 'IRCOP 1637/CCOP/2026',
-          label: 'Civil Construction · Class 6',
-          value: 'Up to 750M AKZ',
-        },
-        {
-          code: 'IRCOP 99/FO/2024',
-          label: 'Works Supervision · Class 6',
-          value: 'Up to 250M AKZ',
-        },
-        {
-          code: 'SNCP No. 671/2025',
-          label: 'State Certified Supplier',
-          value: 'Ministry of Finance',
-        },
-        {
-          code: `Tax ID ${COMPANY.nif}`,
-          label: 'Tax & Social Compliance',
-          value: 'AGT & INSS Regularized',
-        },
+      titleLine1: 'Commitment',
+      titleLine2: 'and Delivery',
+      subtitle: 'Trade, civil construction and service provision in Angola',
+      highlights: [
+        'Works and Supervision',
+        'Hospital and IT Supplies',
+        'Networks and Technical Support',
       ],
+      ctaPrimary: 'Contact us',
+      phoneLabel: 'Call PRESTUS',
+      imageAlt: 'Two PRESTUS team members wearing the company shirt',
     },
     trustStrip: [
       { value: 'Class 6', label: 'Construction & Supervision Licenses (IRCOP)' },

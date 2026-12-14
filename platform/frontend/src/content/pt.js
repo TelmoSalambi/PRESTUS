@@ -101,37 +101,17 @@ export default {
 
   home: {
     hero: {
-      kicker: 'PRESTUS — COMÉRCIO & PRESTAÇÃO DE SERVIÇOS (SU), LDA',
-      titleLine1: 'Compromisso e Realização',
-      titleLine2: 'em Cada Projeto Nacional',
-      subtitle:
-        'Engenharia, fiscalização técnica, saúde, tecnologia e aprovisionamento estratégico para o setor público e empresarial em Angola, com idoneidade documental comprovada.',
-      ctaPrimary: 'Falar no WhatsApp',
-      ctaEmail: 'Enviar Pedido Formal',
-      ctaExplore: 'Explorar Áreas de Atuação',
-      authorityPanelTitle: 'Capacidade Legal Verificável',
-      authorityItems: [
-        {
-          code: 'IRCOP 1637/CCOP/2026',
-          label: 'Construção Civil · 6.ª Classe',
-          value: 'Até 750M AKZ',
-        },
-        {
-          code: 'IRCOP 99/FO/2024',
-          label: 'Fiscalização de Obras · 6.ª Classe',
-          value: 'Até 250M AKZ',
-        },
-        {
-          code: 'SNCP Nº 671/2025',
-          label: 'Fornecedor Certificado do Estado',
-          value: 'Ministério das Finanças',
-        },
-        {
-          code: `NIF ${COMPANY.nif}`,
-          label: 'Conformidade Fiscal & Social',
-          value: 'AGT & INSS Regularizados',
-        },
+      titleLine1: 'Compromisso',
+      titleLine2: 'e Realização',
+      subtitle: 'Comércio, construção civil e prestação de serviços em Angola',
+      highlights: [
+        'Obras e Fiscalização',
+        'Material Hospitalar e Informático',
+        'Redes e Assistência Técnica',
       ],
+      ctaPrimary: 'Fale connosco',
+      phoneLabel: 'Ligar para a PRESTUS',
+      imageAlt: 'Dois membros da equipa PRESTUS com a camisa da empresa',
     },
     trustStrip: [
       { value: '6.ª Classe', label: 'Alvarás de Construção e Fiscalização (IRCOP)' },

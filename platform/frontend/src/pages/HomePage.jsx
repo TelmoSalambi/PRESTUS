@@ -2,9 +2,50 @@ import { m } from 'motion/react';
 import { Link, useOutletContext } from 'react-router';
 import CtaBand from '../components/CtaBand.jsx';
 import Picture from '../components/Picture.jsx';
-import { buildMailtoUrl, buildWhatsAppUrl } from '../content/company.js';
+import imagesManifest from '../content/images.json';
+import { COMPANY } from '../content/company.js';
 import { getRoutePath } from '../content/i18n.js';
 import { SERVICE_PILLARS, SERVICES } from '../content/services.js';
+
+// Até este ponto de quebra usa-se o banner vertical (desenho do dono para telemóvel).
+const BANNER_MOBILE_QUERY = '(max-width: 860px)';
+
+function srcSet(slug, format) {
+  return imagesManifest[slug].widths.map((w) => `/img/${slug}-${w}.${format} ${w}w`).join(', ');
+}
+
+/** Banner com direção de arte: imagem larga no computador, imagem vertical no telemóvel. */
+function BannerPicture({ alt }) {
+  const desktop = imagesManifest['banner-equipa'];
+  return (
+    <picture className="banner-hero-media">
+      <source
+        media={BANNER_MOBILE_QUERY}
+        type="image/avif"
+        srcSet={srcSet('banner-equipa-mobile', 'avif')}
+        sizes="100vw"
+      />
+      <source
+        media={BANNER_MOBILE_QUERY}
+        type="image/webp"
+        srcSet={srcSet('banner-equipa-mobile', 'webp')}
+        sizes="100vw"
+      />
+      <source type="image/avif" srcSet={srcSet('banner-equipa', 'avif')} sizes="100vw" />
+      <source type="image/webp" srcSet={srcSet('banner-equipa', 'webp')} sizes="100vw" />
+      <img
+        src="/img/banner-equipa-1920.webp"
+        alt={alt}
+        width={desktop.w}
+        height={desktop.h}
+        fetchPriority="high"
+        decoding="async"
+      />
+    </picture>
+  );
+}
+
+const GENERAL_PHONE = COMPANY.phones.find((phone) => phone.id === 'general');
 
 export default function HomePage() {
   const { lang, copy } = useOutletContext();
@@ -12,55 +53,31 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <span className="hero-kicker">{hero.kicker}</span>
-            <h1 className="hero-title">
-              {hero.titleLine1}
-              <span className="hero-title-accent">{hero.titleLine2}</span>
-            </h1>
-            <p className="hero-subtitle">{hero.subtitle}</p>
-            <div className="hero-actions">
-              <a
-                href={buildWhatsAppUrl(copy.whatsapp.defaultMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-accent btn-lg"
-              >
-                {hero.ctaPrimary}
-              </a>
-              <a
-                href={buildMailtoUrl(copy.contactPage.emailSubject, copy.contactPage.emailBody)}
-                className="btn btn-outline-light btn-lg"
-              >
-                {hero.ctaEmail}
-              </a>
-              <Link to={copy.routes.services} className="hero-explore-link">
-                <span>{hero.ctaExplore}</span>
-                <span aria-hidden="true">-&gt;</span>
-              </Link>
-            </div>
+      <section className="banner-hero">
+        <BannerPicture alt={hero.imageAlt} />
+        <div className="container banner-hero-inner">
+          <h1 className="banner-hero-title">
+            {hero.titleLine1}
+            <span className="banner-hero-accent">{hero.titleLine2}</span>
+          </h1>
+          <p className="banner-hero-subtitle">{hero.subtitle}</p>
+          <ul className="banner-hero-highlights">
+            {hero.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <div className="banner-hero-actions">
+            <Link to={copy.routes.contact} className="btn btn-sky btn-lg">
+              {hero.ctaPrimary}
+            </Link>
+            <a
+              href={`tel:${GENERAL_PHONE.e164}`}
+              className="banner-hero-phone"
+              aria-label={`${hero.phoneLabel}: ${GENERAL_PHONE.display}`}
+            >
+              {GENERAL_PHONE.display}
+            </a>
           </div>
-
-          <m.aside
-            className="authority-panel"
-            aria-label={hero.authorityPanelTitle}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <p className="authority-panel-title">{hero.authorityPanelTitle}</p>
-            <ul className="authority-list">
-              {hero.authorityItems.map((item) => (
-                <li key={item.code} className="authority-item">
-                  <span className="authority-code">{item.code}</span>
-                  <span className="authority-value">{item.value}</span>
-                  <span className="authority-label">{item.label}</span>
-                </li>
-              ))}
-            </ul>
-          </m.aside>
         </div>
       </section>
 

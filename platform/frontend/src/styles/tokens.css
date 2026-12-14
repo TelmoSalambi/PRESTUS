@@ -44,6 +44,12 @@
   --border-strong: #b8c4d2;
   --border-on-dark: rgba(255, 255, 255, 0.14);
 
+  /* Azuis do banner institucional (equipa) */
+  --banner-navy: #0b1d4a;
+  --sky-400: #3ba9f0;
+  --sky-600: #1d78cf;
+  --sky-700: #1866b2;
+
   --whatsapp: #128c4e;
   --whatsapp-dark: #0e703e;
 

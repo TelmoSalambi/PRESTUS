@@ -104,6 +104,16 @@
   background-color: var(--navy-800);
 }
 
+.btn-sky {
+  background-color: var(--sky-600);
+  color: var(--surface-white);
+  font-weight: 700;
+}
+
+.btn-sky:hover {
+  background-color: var(--sky-700);
+}
+
 .btn-accent {
   background-color: var(--gold-500);
   color: var(--navy-950);

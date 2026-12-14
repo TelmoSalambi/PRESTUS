@@ -1,4 +1,16 @@
 {
+  "banner-equipa-mobile": {
+    "w": 1080,
+    "h": 1350,
+    "widths": [480, 800, 1080],
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBACdASoYAB4APt1YpU2opSOiN/qoARAbiUAVhmTAKQ6AiLS8pgPoZRNG12AA/vLALFM2s4+8xV+nu8Whup/F163ooQssq6AOJAknHES6q7IUim+IFaijE4i5Xu7kq9KuH5CsK5RlHSAxsn0ZeDqJRFLUv2oc/LvMsclQeSYsPLmMLKOgej4/KspQhkDsWAAAAA=="
+  },
+  "banner-equipa": {
+    "w": 1920,
+    "h": 600,
+    "widths": [480, 800, 1200, 1920],
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoYAAgAPu1iqU2ppaOiMAgBMB2JYgCdAGlf4jg0KKsdZAAA/v1TifoNOi/XvtwEoL4V9vPNbsPQ8YsN22YJO2X3crCXh/uhL6Uj1Qx9ZHt2kPjaOgAAAA=="
+  },
   "construcao-civil": {
     "w": 1200,
     "h": 805,
