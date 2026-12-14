@@ -1,7 +1,12 @@
-import { Link, useOutletContext } from 'react-router';
-import CtaBand from '../components/CtaBand.jsx';
-import PageHero from '../components/PageHero.jsx';
-import { PORTFOLIO_FILE, buildWhatsAppUrl } from '../content/company.js';
+/**
+ * src/pages/ProcurementPage.jsx
+ * Contratação pública e credenciais (a antiga página "Credenciais" foi integrada aqui):
+ * alvarás e registos em forma de ficha, situação fiscal e pedido do dossier.
+ */
+import { useOutletContext } from 'react-router';
+import PageIntro from '../components/PageIntro.jsx';
+import Reveal from '../components/Reveal.jsx';
+import { COMPANY, PORTFOLIO_FILE, buildWhatsAppUrl } from '../content/company.js';
 
 export default function ProcurementPage() {
   const { copy } = useOutletContext();
@@ -9,64 +14,89 @@ export default function ProcurementPage() {
 
   return (
     <>
-      <PageHero
+      <PageIntro
         copy={copy}
-        eyebrow={page.label}
+        label={page.label}
         title={page.title}
         lead={page.subtitle}
-        currentLabel={copy.nav.procurement}
+        aside={
+          <dl className="pi-facts">
+            <div>
+              <dt>SNCP</dt>
+              <dd>{COMPANY.licenses.sncp.code}</dd>
+            </div>
+            <div>
+              <dt>IRCOP</dt>
+              <dd>6.ª</dd>
+            </div>
+            <div>
+              <dt>NIF</dt>
+              <dd>{COMPANY.nif}</dd>
+            </div>
+          </dl>
+        }
       />
 
-      <section className="section">
+      <section className="x-section">
         <div className="container">
-          <div className="grid-2">
-            {page.blocks.map((block) => (
-              <article key={block.code} className="surface-card">
-                <span className="code-tag">{block.code}</span>
-                <h2 style={{ marginTop: '0.85rem', fontSize: '1.35rem' }}>{block.title}</h2>
-                <p style={{ marginTop: '0.6rem', color: 'var(--ink-700)' }}>{block.text}</p>
-              </article>
+          <Reveal className="x-head">
+            <h2 className="x-h2">{page.licencesTitle}</h2>
+          </Reveal>
+          <ol className="x-docs">
+            {page.licences.map((item, i) => (
+              <Reveal as="li" key={item.title} className="x-doc" delay={i * 0.06}>
+                <div className="x-doc-main">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+                <dl className="x-doc-meta">
+                  <div>
+                    <dt>{item.number}</dt>
+                    <dd>{item.detail}</dd>
+                  </div>
+                  <div className="x-doc-valid">{item.validity}</div>
+                </dl>
+              </Reveal>
             ))}
-          </div>
+          </ol>
+        </div>
+      </section>
 
-          <div
-            className="surface-card"
-            style={{
-              marginTop: '2.5rem',
-              backgroundColor: 'var(--navy-50)',
-              borderColor: 'var(--navy-800)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1.5rem',
-            }}
-          >
-            <div>
-              <h2>{page.ctaTitle}</h2>
-              <p style={{ marginTop: '0.4rem', color: 'var(--ink-700)' }}>{page.ctaText}</p>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-              <a
-                href={buildWhatsAppUrl(copy.whatsapp.defaultMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-whatsapp"
-              >
-                {copy.home.ctaBand.whatsappCta}
-              </a>
-              <a href={PORTFOLIO_FILE} download className="btn btn-primary">
-                {copy.home.ctaBand.portfolioCta}
-              </a>
-              <Link to={copy.routes.credentials} className="btn btn-outline">
-                {copy.nav.credentials}
-              </Link>
-            </div>
+      <section className="x-section x-soft">
+        <div className="container">
+          <Reveal className="x-head">
+            <h2 className="x-h2">{page.complianceTitle}</h2>
+          </Reveal>
+          <div className="x-cols">
+            {page.compliance.map((item, i) => (
+              <Reveal key={item.title} className="x-col x-col-light" delay={i * 0.08}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <CtaBand copy={copy} />
+      <section className="cb">
+        <Reveal className="container cb-inner">
+          <h2 className="cb-title">{page.dossierTitle}</h2>
+          <p className="cb-text">{page.dossierText}</p>
+          <div className="cb-actions">
+            <a
+              href={buildWhatsAppUrl(copy.whatsapp.defaultMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="x-btn x-btn-primary"
+            >
+              {copy.cta.whatsappCta}
+            </a>
+            <a href={PORTFOLIO_FILE} download className="x-btn x-btn-line">
+              {copy.cta.portfolioCta} ↓
+            </a>
+          </div>
+        </Reveal>
+      </section>
     </>
   );
 }

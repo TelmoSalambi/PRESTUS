@@ -1,11 +1,16 @@
+/**
+ * src/pages/HomePage.jsx
+ * Página inicial: banner da equipa → frase de apresentação → números → índice das 10
+ * áreas (cada linha na cor da área) → como trabalhamos → contratação pública → contacto.
+ */
 import { m } from 'motion/react';
 import { Link, useOutletContext } from 'react-router';
+import AreaIndex from '../components/AreaIndex.jsx';
 import CtaBand from '../components/CtaBand.jsx';
-import Picture from '../components/Picture.jsx';
+import ProcessSteps from '../components/ProcessSteps.jsx';
+import Reveal, { EASE } from '../components/Reveal.jsx';
 import imagesManifest from '../content/images.json';
 import { COMPANY } from '../content/company.js';
-import { getRoutePath } from '../content/i18n.js';
-import { SERVICE_PILLARS, SERVICES } from '../content/services.js';
 
 // Até este ponto de quebra usa-se o banner vertical (desenho do dono para telemóvel).
 const BANNER_MOBILE_QUERY = '(max-width: 860px)';
@@ -18,7 +23,7 @@ function srcSet(slug, format) {
 function BannerPicture({ alt }) {
   const desktop = imagesManifest['banner-equipa'];
   return (
-    <picture className="banner-hero-media">
+    <picture>
       <source
         media={BANNER_MOBILE_QUERY}
         type="image/avif"
@@ -38,6 +43,7 @@ function BannerPicture({ alt }) {
         alt={alt}
         width={desktop.w}
         height={desktop.h}
+        className="lp-hero-img hm-hero-img"
         fetchPriority="high"
         decoding="async"
       />
@@ -45,205 +51,126 @@ function BannerPicture({ alt }) {
   );
 }
 
+/** Entrada escalonada do banner (igual às áreas) */
+const heroParent = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } } };
+const heroChild = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+};
+
 const GENERAL_PHONE = COMPANY.phones.find((phone) => phone.id === 'general');
 
 export default function HomePage() {
-  const { lang, copy } = useOutletContext();
-  const { hero, trustStrip, companyPreview, servicesPreview, procurementBanner } = copy.home;
+  const { copy } = useOutletContext();
+  const { lang } = copy;
+  const { hero, statement, numbers, areas, procurement } = copy.home;
 
   return (
     <>
-      <section className="banner-hero">
-        <BannerPicture alt={hero.imageAlt} />
-        <div className="container banner-hero-inner">
-          <p className="banner-hero-kicker">{hero.kicker}</p>
-          <h1 className="banner-hero-title">
-            {hero.titleLine1}
-            <span className="banner-hero-accent">{hero.titleLine2}</span>
-          </h1>
-          <p className="banner-hero-subtitle">{hero.subtitle}</p>
-          <ul className="banner-hero-highlights">
-            {hero.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <div className="banner-hero-actions">
-            <Link to={copy.routes.contact} className="btn btn-sky btn-lg">
-              {hero.ctaPrimary}
-            </Link>
-            <a
-              href={`tel:${GENERAL_PHONE.e164}`}
-              className="banner-hero-phone"
-              aria-label={`${hero.phoneLabel}: ${GENERAL_PHONE.display}`}
-            >
-              {GENERAL_PHONE.display}
-            </a>
+      {/* Banner no mesmo estilo das áreas, com a foto da equipa */}
+      <div className="lp">
+        <section className="lp-hero hm-hero">
+          <div className="lp-hero-media">
+            <BannerPicture alt={hero.imageAlt} />
           </div>
-        </div>
-      </section>
+          <div className="lp-hero-tint hm-hero-tint" aria-hidden="true" />
+          <div className="lp-ambient" aria-hidden="true">
+            <span className="lp-orb lp-orb-a" />
+            <span className="lp-orb lp-orb-b" />
+          </div>
 
-      <section className="trust-strip" aria-label={copy.nav.credentials}>
-        <div className="container">
-          <ul className="trust-grid">
-            {trustStrip.map((item) => (
-              <li key={item.value} className="trust-cell">
-                <p className="trust-value">{item.value}</p>
-                <p className="trust-label">{item.label}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container split-editorial">
-          <div>
-            <span className="eyebrow">{companyPreview.label}</span>
-            <h2 style={{ marginTop: '0.75rem', fontSize: 'var(--text-3xl)' }}>
-              {companyPreview.title}
-            </h2>
-            <p style={{ marginTop: '1rem', color: 'var(--ink-700)', fontSize: 'var(--text-lg)' }}>
-              {companyPreview.text}
-            </p>
-            <ul className="check-list">
-              {companyPreview.highlights.map((highlight) => (
-                <li key={highlight}>
-                  <span className="check-icon" aria-hidden="true">
-                    <svg
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </span>
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
-            <div style={{ marginTop: '1.75rem' }}>
-              <Link to={copy.routes.company} className="btn btn-primary">
-                {companyPreview.cta}
+          <m.div className="container lp-hero-inner" variants={heroParent} initial="hidden" animate="show">
+            <m.p className="lp-kicker" variants={heroChild}>
+              <span className="lp-kicker-line" aria-hidden="true" />
+              {hero.kicker}
+            </m.p>
+            <m.h1 className="lp-title" variants={heroChild}>
+              {hero.titleLine1} {hero.titleLine2}
+            </m.h1>
+            <m.p className="lp-headline" variants={heroChild}>
+              {hero.subtitle}
+            </m.p>
+            <m.div className="lp-actions" variants={heroChild}>
+              <Link to={copy.routes.contact} className="lp-btn lp-btn-primary">
+                <span>{hero.ctaPrimary}</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </Link>
-            </div>
-          </div>
-
-          <m.div
-            className="editorial-frame"
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Picture
-              slug="quem-somos"
-              alt={companyPreview.imgAlt}
-              sizes="(max-width: 960px) 100vw, 560px"
-            />
+              <a
+                href={`tel:${GENERAL_PHONE.e164}`}
+                className="lp-btn lp-btn-glass"
+                aria-label={`${hero.phoneLabel}: ${GENERAL_PHONE.display}`}
+              >
+                {GENERAL_PHONE.display}
+              </a>
+            </m.div>
           </m.div>
-        </div>
-      </section>
 
-      <section className="section section-subtle">
+          <span className="lp-scroll-cue" aria-hidden="true" />
+        </section>
+      </div>
+
+      {/* Frase de apresentação + números */}
+      <section className="x-section">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">{servicesPreview.label}</span>
-            <h2>{servicesPreview.title}</h2>
-            <p>{servicesPreview.subtitle}</p>
-          </div>
-
-          <div className="grid-3">
-            {SERVICE_PILLARS.map((pillar, index) => {
-              const items = SERVICES.filter((service) => service.pillar === pillar.id);
-              return (
-                <m.article
-                  key={pillar.id}
-                  className="surface-card pillar-card"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.35, delay: index * 0.06 }}
-                >
-                  <span className="pillar-index">0{index + 1}</span>
-                  <h3>{pillar[lang].title}</h3>
-                  <p style={{ color: 'var(--ink-700)', fontSize: '0.95rem' }}>
-                    {pillar[lang].description}
-                  </p>
-                  <ul className="pillar-links">
-                    {items.map((service) => (
-                      <li key={service.id}>
-                        <Link
-                          to={getRoutePath('serviceDetail', lang, service.id)}
-                          className="pillar-link"
-                        >
-                          <span>{service[lang].title}</span>
-                          <span aria-hidden="true">-&gt;</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </m.article>
-              );
-            })}
-          </div>
-
-          <div style={{ marginTop: '2rem' }}>
-            <Link to={copy.routes.services} className="btn btn-primary btn-lg">
-              {servicesPreview.viewAll}
+          <Reveal as="p" className="hm-statement">
+            {statement.text}
+          </Reveal>
+          <Reveal delay={0.1}>
+            <Link to={copy.routes.company} className="x-link">
+              {statement.link} →
             </Link>
-          </div>
+          </Reveal>
+          <dl className="hm-numbers">
+            {numbers.map((item, i) => (
+              <Reveal key={item.value} className="hm-number" delay={i * 0.08}>
+                <dt>{item.value}</dt>
+                <dd>{item.label}</dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section className="section section-dark">
-        <div className="container split-editorial">
-          <div>
-            <span className="eyebrow">{procurementBanner.label}</span>
-            <h2 style={{ marginTop: '0.75rem', fontSize: 'var(--text-3xl)', color: '#fff' }}>
-              {procurementBanner.title}
-            </h2>
-            <p
-              style={{
-                marginTop: '1rem',
-                color: 'var(--ink-on-dark-muted)',
-                fontSize: 'var(--text-lg)',
-              }}
-            >
-              {procurementBanner.text}
-            </p>
-            <div className="hero-actions">
-              <Link to={copy.routes.procurement} className="btn btn-accent">
-                {procurementBanner.ctaPrimary}
-              </Link>
-              <Link to={copy.routes.credentials} className="btn btn-outline-light">
-                {procurementBanner.ctaSecondary}
-              </Link>
+      {/* Índice das áreas */}
+      <section className="x-section x-section-tight">
+        <div className="container">
+          <Reveal className="x-head x-head-split">
+            <div>
+              <p className="x-label">{areas.label}</p>
+              <h2 className="x-h2">{areas.title}</h2>
             </div>
-          </div>
+            <p className="x-lead">{areas.text}</p>
+          </Reveal>
+          <AreaIndex lang={lang} />
+        </div>
+      </section>
 
-          <div className="authority-panel">
-            <p className="authority-panel-title">{copy.methodologyPage.label}</p>
-            <ul className="authority-list">
-              {copy.methodologyPage.steps.map((item) => (
-                <li key={item.step} className="authority-item">
-                  <span className="authority-code">
-                    {lang === 'en' ? 'STAGE' : 'ETAPA'} {item.step}
-                  </span>
-                  <span className="authority-value" style={{ fontSize: '1.05rem' }}>
-                    {item.title}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div style={{ marginTop: '1.25rem' }}>
-              <Link to={copy.routes.methodology} className="btn btn-outline-light btn-sm">
-                {copy.nav.methodology}
-              </Link>
-            </div>
-          </div>
+      {/* Como trabalhamos */}
+      <section className="x-section x-soft">
+        <div className="container">
+          <Reveal className="x-head">
+            <p className="x-label">{copy.process.label}</p>
+            <h2 className="x-h2">{copy.process.title}</h2>
+          </Reveal>
+          <ProcessSteps steps={copy.process.steps} />
+        </div>
+      </section>
+
+      {/* Contratação pública */}
+      <section className="hm-proc">
+        <div className="container hm-proc-inner">
+          <Reveal>
+            <p className="x-label">{procurement.label}</p>
+            <h2 className="hm-proc-title">{procurement.title}</h2>
+          </Reveal>
+          <Reveal delay={0.1} className="hm-proc-side">
+            <p>{procurement.text}</p>
+            <Link to={copy.routes.procurement} className="x-btn x-btn-light">
+              {procurement.cta}
+            </Link>
+          </Reveal>
         </div>
       </section>
 

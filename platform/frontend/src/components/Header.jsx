@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { buildWhatsAppUrl } from '../content/company.js';
 import { getRoutePath } from '../content/i18n.js';
-import { SERVICE_PILLARS, SERVICES } from '../content/services.js';
+import { getServiceTheme } from '../content/serviceThemes.js';
+import { SERVICES } from '../content/services.js';
 
-const NAV_KEYS = ['home', 'company', 'services', 'procurement', 'credentials', 'contact'];
+const NAV_KEYS = ['home', 'company', 'services', 'procurement', 'contact'];
 
 function Chevron() {
   return (
@@ -121,28 +122,22 @@ export default function Header({ copy, lang, alternate, solid = false }) {
                     hidden={!areasOpen}
                     aria-label={copy.nav.areasMenu}
                   >
-                    <div className="nav-dropdown-grid">
-                      {SERVICE_PILLARS.map((pillar) => (
-                        <div key={pillar.id} className="nav-dropdown-group">
-                          <p className="nav-dropdown-heading">{pillar[lang].title}</p>
-                          <ul>
-                            {SERVICES.filter((s) => s.pillar === pillar.id).map((service) => (
-                              <li key={service.id}>
-                                <NavLink
-                                  to={getRoutePath('serviceDetail', lang, service.id)}
-                                  className={({ isActive }) =>
-                                    `nav-dropdown-link${isActive ? ' is-active' : ''}`
-                                  }
-                                  onClick={() => setAreasOpen(false)}
-                                >
-                                  {service[lang].title}
-                                </NavLink>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                    <ul className="nav-dropdown-grid">
+                      {SERVICES.map((service) => (
+                        <li key={service.id}>
+                          <NavLink
+                            to={getRoutePath('serviceDetail', lang, service.id)}
+                            className={({ isActive }) =>
+                              `nav-dropdown-link${isActive ? ' is-active' : ''}`
+                            }
+                            style={{ '--dot': getServiceTheme(service.id).accent }}
+                            onClick={() => setAreasOpen(false)}
+                          >
+                            {service[lang].shortTitle}
+                          </NavLink>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                     <Link
                       to={copy.routes.services}
                       className="nav-dropdown-all"
@@ -188,7 +183,7 @@ export default function Header({ copy, lang, alternate, solid = false }) {
               </div>
             )}
 
-            <Link to={copy.routes.contact} className="btn btn-sky btn-sm header-cta">
+            <Link to={copy.routes.contact} className="x-btn x-btn-primary x-btn-sm header-cta">
               {copy.nav.cta}
             </Link>
 
@@ -261,7 +256,7 @@ export default function Header({ copy, lang, alternate, solid = false }) {
               </div>
 
               <nav className="drawer-nav" aria-label={copy.nav.navMobile}>
-                {[...NAV_KEYS, 'methodology', 'faq'].map((key) =>
+                {NAV_KEYS.map((key) =>
                   key === 'services' ? (
                     <div key={key} className="drawer-group">
                       <button
@@ -282,6 +277,7 @@ export default function Header({ copy, lang, alternate, solid = false }) {
                               className={({ isActive }) =>
                                 `drawer-sublink${isActive ? ' is-active' : ''}`
                               }
+                              style={{ '--dot': getServiceTheme(service.id).accent }}
                               onClick={closeMenu}
                             >
                               {service[lang].shortTitle}
@@ -318,12 +314,12 @@ export default function Header({ copy, lang, alternate, solid = false }) {
                   href={buildWhatsAppUrl(copy.whatsapp.defaultMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
+                  className="x-btn x-btn-line"
                   onClick={closeMenu}
                 >
                   WhatsApp
                 </a>
-                <Link to={copy.routes.contact} className="btn btn-accent" onClick={closeMenu}>
+                <Link to={copy.routes.contact} className="x-btn x-btn-primary" onClick={closeMenu}>
                   {copy.nav.cta}
                 </Link>
               </div>

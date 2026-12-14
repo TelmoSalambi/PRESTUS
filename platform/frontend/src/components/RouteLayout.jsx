@@ -7,6 +7,7 @@ import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/components.css';
 import '../styles/pages.css';
+import '../styles/site.css';
 import '../styles/service-landing.css';
 
 import { Analytics } from '@vercel/analytics/react';
@@ -16,7 +17,7 @@ import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import { ViewTransition, useEffect, useRef, useSyncExternalStore } from 'react';
 import { Outlet, useLocation, useMatches } from 'react-router';
 import { getAlternateRoutes, getCopy } from '../content/i18n.js';
-import { getServiceTheme, themeVars } from '../content/serviceThemes.js';
+import { getRouteTheme, themeVars } from '../content/serviceThemes.js';
 import { buildSeoMeta, syncClientSeo } from '../seo/meta.js';
 import FloatingActions from './FloatingActions.jsx';
 import Footer from './Footer.jsx';
@@ -32,8 +33,8 @@ export default function RouteLayout() {
   const handle = leaf?.handle || { key: 'notFound', lang: 'pt', serviceId: null };
   const { key, lang, serviceId } = handle;
   const copy = getCopy(lang);
-  // Todas as páginas abrem com banner escuro, excepto a 404: aí o cabeçalho é sólido.
-  const hasDarkHero = key !== 'notFound';
+  // Todas as páginas abrem com um bloco escuro na cor da página: o menu fica transparente por cima.
+  const theme = getRouteTheme(key, serviceId);
   const alternate = getAlternateRoutes(key, serviceId);
   const lenisRef = useRef(null);
   const telemetryReady = useSyncExternalStore(
@@ -83,25 +84,21 @@ export default function RouteLayout() {
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation} strict>
         <div
-          className={`app-shell${serviceId ? ' has-theme' : ''}`}
-          style={
-            serviceId
-              ? {
-                  ...themeVars(serviceId),
-                  '--header-solid': getServiceTheme(serviceId).deep,
-                  '--progress-color': getServiceTheme(serviceId).accent,
-                }
-              : undefined
-          }
+          className="app-shell has-theme"
+          style={{
+            ...themeVars(theme),
+            '--header-solid': theme.deep,
+            '--progress-color': theme.accent,
+          }}
         >
           <ScrollProgress />
           <a href="#main-content" className="skip-link">
             {copy.skipLink}
           </a>
-          <Header copy={copy} lang={lang} alternate={alternate} solid={!hasDarkHero} />
+          <Header copy={copy} lang={lang} alternate={alternate}  />
 
           <ViewTransition>
-            <main id="main-content" className={`app-main${hasDarkHero ? '' : ' has-solid-header'}`}>
+            <main id="main-content" className="app-main">
               <Outlet context={{ lang, copy, handle }} />
             </main>
           </ViewTransition>

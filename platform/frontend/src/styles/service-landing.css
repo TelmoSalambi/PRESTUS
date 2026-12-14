@@ -938,3 +938,94 @@
   background-color: color-mix(in oklab, var(--t-deep) 80%, #000);
   border-top-color: var(--t-accent);
 }
+
+/* ---------- Banner da página inicial (estilo das áreas, foto da equipa) ---------- */
+/* Computador: as pessoas estão à direita da foto; o lado esquerdo é liso e leva o texto. */
+.hm-hero {
+  /* Altura próxima da proporção da foto (3,2:1) para as pessoas não ficarem atrás do texto */
+  min-height: clamp(600px, 44vw, 820px);
+}
+
+.hm-hero .hm-hero-img {
+  object-position: right center;
+}
+
+/* Cor só do lado do texto: as pessoas ficam nítidas, com a cor original */
+.hm-hero .hm-hero-tint {
+  background:
+    linear-gradient(
+      90deg,
+      var(--t-deep) 0%,
+      color-mix(in oklab, var(--t-deep) 80%, transparent) 30%,
+      transparent 52%
+    ),
+    linear-gradient(0deg, color-mix(in oklab, var(--t-deep) 60%, transparent) 0%, transparent 25%),
+    linear-gradient(180deg, color-mix(in oklab, var(--t-deep) 55%, transparent) 0%, transparent 20%);
+}
+
+.hm-hero .lp-hero-img {
+  filter: none;
+}
+
+.hm-hero .lp-title {
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.8rem);
+}
+
+.hm-hero .lp-headline {
+  max-width: 40ch;
+}
+
+/* Telemóvel: foto vertical com as pessoas em baixo; o texto fica em cima, dentro do banner. */
+@media (max-width: 860px) {
+  .hm-hero {
+    align-items: flex-start;
+    min-height: 0;
+    height: calc(125vw + var(--header-height));
+  }
+  .hm-hero .hm-hero-img {
+    object-position: center bottom;
+  }
+  .hm-hero .hm-hero-tint {
+    background:
+      linear-gradient(
+        180deg,
+        var(--t-deep) 0%,
+        color-mix(in oklab, var(--t-deep) 75%, transparent) 40%,
+        transparent 60%
+      ),
+      linear-gradient(0deg, color-mix(in oklab, var(--t-deep) 70%, transparent) 0%, transparent 18%);
+  }
+  /* O texto ocupa o banner todo: título em cima, botões em baixo (sobre a faixa escura) */
+  .hm-hero .lp-hero-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--header-height) + 1.5rem);
+    padding-bottom: 1.25rem;
+  }
+  .hm-hero .lp-kicker {
+    display: none;
+  }
+  .hm-hero .lp-title {
+    margin-top: 0;
+    font-size: clamp(2.2rem, 9.5vw, 3.4rem);
+  }
+  .hm-hero .lp-headline {
+    margin-top: 0.9rem;
+    font-size: 1rem;
+  }
+  .hm-hero .lp-actions {
+    margin-top: auto;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+  .hm-hero .lp-btn {
+    width: auto;
+    flex: 1;
+    min-height: 3rem;
+    padding: 0 1rem;
+    font-size: 0.95rem;
+  }
+}

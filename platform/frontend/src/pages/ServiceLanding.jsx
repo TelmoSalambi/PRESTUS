@@ -124,7 +124,7 @@ export default function ServiceLanding({ serviceId }) {
               rel="noopener noreferrer"
               className="lp-btn lp-btn-primary"
             >
-              <span>{copy.home.ctaBand.whatsappCta}</span>
+              <span>{copy.cta.whatsappCta}</span>
               <Arrow />
             </a>
             <a href={mailtoUrl} className="lp-btn lp-btn-glass">
@@ -200,7 +200,7 @@ export default function ServiceLanding({ serviceId }) {
               viewport={{ once: true, margin: '-15% 0px' }}
               transition={{ duration: 1.4, ease: EASE }}
             />
-            {copy.methodologyPage.steps.map((step, i) => (
+            {copy.process.steps.map((step, i) => (
               <Reveal as="li" key={step.step} className="lp-step" delay={0.15 + i * 0.12}>
                 <span className="lp-step-dot">{step.step}</span>
                 <h3>{step.title}</h3>
@@ -261,11 +261,11 @@ export default function ServiceLanding({ serviceId }) {
               rel="noopener noreferrer"
               className="lp-btn lp-btn-primary"
             >
-              <span>{copy.home.ctaBand.whatsappCta}</span>
+              <span>{copy.cta.whatsappCta}</span>
               <Arrow />
             </a>
             <a href={mailtoUrl} className="lp-btn lp-btn-glass">
-              {copy.home.ctaBand.emailCta}
+              {copy.cta.emailCta}
             </a>
           </div>
         </Reveal>

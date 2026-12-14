@@ -1,54 +1,11 @@
 /**
  * src/content/services.js
- * Catálogo estruturado das 10 áreas de atuação da PRESTUS (PT & EN), sem HTML embutido.
+ * Catálogo das 10 áreas de atuação da PRESTUS (PT e EN).
  */
-
-export const SERVICE_PILLARS = [
-  {
-    id: 'engineering',
-    pt: {
-      title: 'Engenharia & Infraestrutura',
-      description:
-        'Empreitadas de construção civil e fiscalização técnica com alvarás IRCOP de 6.ª Classe.',
-    },
-    en: {
-      title: 'Engineering & Infrastructure',
-      description:
-        'Civil construction works and technical supervision backed by IRCOP Class 6 licenses.',
-    },
-  },
-  {
-    id: 'operations',
-    pt: {
-      title: 'Saúde, Educação & Operações',
-      description:
-        'Equipamento hospitalar, merenda escolar certificada e higienização de infraestruturas.',
-    },
-    en: {
-      title: 'Healthcare, Education & Operations',
-      description:
-        'Hospital equipment, certified school catering and institutional sanitation services.',
-    },
-  },
-  {
-    id: 'supply',
-    pt: {
-      title: 'Tecnologia, Logística & Fornecimentos',
-      description:
-        'Redes informáticas, mobiliário corporativo, logística nacional, pescas e aprovisionamento.',
-    },
-    en: {
-      title: 'Technology, Logistics & Supply',
-      description:
-        'IT networks, corporate furniture, national logistics, fisheries and general procurement.',
-    },
-  },
-];
 
 export const SERVICES = [
   {
     id: 'construcao',
-    pillar: 'engineering',
     image: 'construcao-civil',
     slugPt: 'construcao-civil',
     slugEn: 'civil-construction',
@@ -56,8 +13,8 @@ export const SERVICES = [
     pt: {
       title: 'Construção Civil e Obras Públicas',
       shortTitle: 'Construção Civil',
-      category: 'Engenharia & Obras Públicas',
-      headline: 'Empreitadas de Edifícios, Infraestruturas e Vias',
+      category: 'Engenharia e obras públicas',
+      headline: 'Edifícios, infraestruturas e vias, do projeto à entrega da obra.',
       summary:
         'Construção tradicional, betão armado, estruturas metálicas, revestimentos e acabamentos até 750.000.000,00 AKZ com Alvará IRCOP de 6.ª Classe.',
       licenseNote:
@@ -70,13 +27,13 @@ export const SERVICES = [
         'Controlo rigoroso de engenharia e ensaios de materiais de construção',
         'Conformidade integral com os regulamentos urbanísticos e de segurança em Angola',
       ],
-      ctaLabel: 'Solicitar Proposta Técnica',
+      ctaLabel: 'Pedir proposta para uma obra',
     },
     en: {
-      title: 'Civil Construction & Public Works',
+      title: 'Civil Construction and Public Works',
       shortTitle: 'Civil Construction',
-      category: 'Engineering & Public Works',
-      headline: 'Contracts for Buildings, Infrastructure & Roads',
+      category: 'Engineering and public works',
+      headline: 'Buildings, infrastructure and roads, from design to handover.',
       summary:
         'Traditional construction, reinforced concrete, metallic structures, coatings and finishes up to 750,000,000.00 AKZ under an IRCOP Class 6 License.',
       licenseNote:
@@ -89,12 +46,11 @@ export const SERVICES = [
         'Engineering control and quality testing of construction materials',
         'Full compliance with urban planning and safety regulations in Angola',
       ],
-      ctaLabel: 'Request Technical Proposal',
+      ctaLabel: 'Request a works proposal',
     },
   },
   {
     id: 'fiscalizacao',
-    pillar: 'engineering',
     image: 'fiscalizacao-obras',
     slugPt: 'fiscalizacao-de-obras',
     slugEn: 'works-supervision',
@@ -102,8 +58,8 @@ export const SERVICES = [
     pt: {
       title: 'Fiscalização de Obras Públicas',
       shortTitle: 'Fiscalização de Obras',
-      category: 'Fiscalização & Engenharia',
-      headline: 'Supervisão Técnica e Controlo de Qualidade de Obras',
+      category: 'Fiscalização e engenharia',
+      headline: 'Supervisão técnica e controlo de qualidade, em nome do dono da obra.',
       summary:
         'Supervisão técnica, controlo de qualidade e auditoria de edifícios e vias de circulação até 250.000.000,00 AKZ (Alvará IRCOP nº 99/FO/IRCOP/SC/2024).',
       licenseNote:
@@ -116,13 +72,13 @@ export const SERVICES = [
         'Emissão de pareceres técnicos e relatórios de progresso periódicos',
         'Supervisão de segurança e saúde no trabalho em estaleiro',
       ],
-      ctaLabel: 'Solicitar Proposta de Fiscalização',
+      ctaLabel: 'Pedir proposta de fiscalização',
     },
     en: {
       title: 'Public Works Supervision',
       shortTitle: 'Works Supervision',
-      category: 'Supervision & Engineering',
-      headline: 'Technical Supervision & Construction Quality Control',
+      category: 'Supervision and engineering',
+      headline: 'Technical supervision and quality control, on the owner’s behalf.',
       summary:
         'Technical supervision, quality control and auditing of buildings and roads up to 250,000,000.00 AKZ (IRCOP License No. 99/FO/IRCOP/SC/2024).',
       licenseNote:
@@ -135,21 +91,20 @@ export const SERVICES = [
         'Issuance of expert opinions and periodic progress reports',
         'Occupational health and safety supervision on construction sites',
       ],
-      ctaLabel: 'Request Supervision Proposal',
+      ctaLabel: 'Request a supervision proposal',
     },
   },
   {
     id: 'saude',
-    pillar: 'operations',
     image: 'saude-material-hospitalar',
     slugPt: 'saude-e-material-hospitalar',
     slugEn: 'healthcare-and-hospital-supplies',
     code: 'SNCP Nº 671/SNCP/2025 · CAE 46493',
     pt: {
       title: 'Saúde e Material Hospitalar',
-      shortTitle: 'Saúde & Hospitalar',
-      category: 'Saúde & Material Hospitalar',
-      headline: 'Equipamentos Médicos, Mobiliário Clínico e Consumíveis',
+      shortTitle: 'Saúde',
+      category: 'Saúde e material hospitalar',
+      headline: 'Equipamento médico, mobiliário clínico e consumíveis para unidades de saúde.',
       summary:
         'Fornecimento de medicamentos essenciais, mobiliário hospitalar especializado, equipamentos de diagnóstico (ecógrafos, Raios-X) e consumíveis.',
       licenseNote:
@@ -162,13 +117,13 @@ export const SERVICES = [
         'Medicamentos essenciais e reagentes laboratoriais',
         'Consumíveis clínicos e equipamentos de proteção individual (EPIs)',
       ],
-      ctaLabel: 'Solicitar Cotação Hospitalar',
+      ctaLabel: 'Pedir cotação de material hospitalar',
     },
     en: {
-      title: 'Healthcare & Hospital Supplies',
-      shortTitle: 'Healthcare & Medical',
-      category: 'Healthcare & Hospital Supplies',
-      headline: 'Medical Equipment, Clinical Furniture & Consumables',
+      title: 'Healthcare and Hospital Supplies',
+      shortTitle: 'Healthcare',
+      category: 'Healthcare and hospital supplies',
+      headline: 'Medical equipment, clinical furniture and consumables for health facilities.',
       summary:
         'Supply of essential medicines, specialized hospital furniture, diagnostic equipment (ultrasound, X-Ray) and clinical consumables.',
       licenseNote:
@@ -181,12 +136,11 @@ export const SERVICES = [
         'Essential medications and laboratory reagents',
         'Clinical consumables and personal protective equipment (PPE)',
       ],
-      ctaLabel: 'Request Medical Quote',
+      ctaLabel: 'Request a hospital supplies quote',
     },
   },
   {
     id: 'alimentacao',
-    pillar: 'operations',
     image: 'merenda-escolar',
     slugPt: 'merenda-escolar',
     slugEn: 'school-meals-and-catering',
@@ -194,8 +148,8 @@ export const SERVICES = [
     pt: {
       title: 'Merenda e Alimentação Escolar',
       shortTitle: 'Merenda Escolar',
-      category: 'Alimentação Escolar e Catering',
-      headline: 'Merenda Escolar e Confeção de Refeições Coletivas',
+      category: 'Alimentação escolar',
+      headline: 'Merenda escolar e refeições coletivas, preparadas e entregues a horas.',
       summary:
         'Planeamento alimentar escolar, confeção de refeições diárias, controlo rigoroso de qualidade nutricional e conformidade sanitária.',
       licenseNote:
@@ -208,13 +162,13 @@ export const SERVICES = [
         'Acompanhamento nutricional e menus equilibrados',
         'Conformidade com os padrões de segurança alimentar do Ministério da Saúde',
       ],
-      ctaLabel: 'Solicitar Proposta de Alimentação',
+      ctaLabel: 'Pedir proposta de alimentação',
     },
     en: {
-      title: 'School Meals & Catering',
+      title: 'School Meals and Catering',
       shortTitle: 'School Catering',
-      category: 'School Meals & Catering',
-      headline: 'School Meals & Collective Catering Operations',
+      category: 'School meals',
+      headline: 'School meals and collective catering, prepared and delivered on time.',
       summary:
         'School meal planning, daily meal preparation, strict nutritional quality control and sanitary compliance.',
       licenseNote:
@@ -227,21 +181,20 @@ export const SERVICES = [
         'Nutritional planning and balanced menu design',
         'Compliance with Ministry of Health food safety standards',
       ],
-      ctaLabel: 'Request Catering Proposal',
+      ctaLabel: 'Request a catering proposal',
     },
   },
   {
     id: 'limpeza',
-    pillar: 'operations',
     image: 'limpeza-saneamento',
     slugPt: 'limpeza-e-saneamento',
     slugEn: 'cleaning-and-sanitation',
     code: 'CAE 82900 · SNCP Nº 671/SNCP/2025',
     pt: {
       title: 'Limpeza, Saneamento e Higienização',
-      shortTitle: 'Limpeza & Saneamento',
-      category: 'Saneamento e Higiene Corporativa',
-      headline: 'Limpeza Industrial, Desinfestação e Jardinagem',
+      shortTitle: 'Limpeza e saneamento',
+      category: 'Saneamento e higiene',
+      headline: 'Limpeza industrial, desinfestação e jardinagem para edifícios públicos e privados.',
       summary:
         'Higiene especializada, desinfestação profunda de edifícios e escritórios, jardinagem e gestão de resíduos urbanos.',
       licenseNote:
@@ -254,13 +207,13 @@ export const SERVICES = [
         'Manutenção de áreas verdes, jardinagem e paisagismo',
         'Serviços de desratização, desinsetização e sanitização ambiental',
       ],
-      ctaLabel: 'Solicitar Proposta de Higienização',
+      ctaLabel: 'Pedir proposta de limpeza',
     },
     en: {
       title: 'Cleaning, Sanitation & Hygiene',
-      shortTitle: 'Cleaning & Sanitation',
-      category: 'Sanitation & Corporate Hygiene',
-      headline: 'Industrial Cleaning, Pest Control & Landscaping',
+      shortTitle: 'Cleaning and sanitation',
+      category: 'Sanitation and hygiene',
+      headline: 'Industrial cleaning, pest control and landscaping for public and private buildings.',
       summary:
         'Specialized hygiene, deep pest control of buildings and offices, landscaping and urban waste management.',
       licenseNote:
@@ -273,21 +226,20 @@ export const SERVICES = [
         'Green area maintenance, gardening and landscaping',
         'Pest control and environmental sanitization services',
       ],
-      ctaLabel: 'Request Sanitation Proposal',
+      ctaLabel: 'Request a cleaning proposal',
     },
   },
   {
     id: 'informatica',
-    pillar: 'supply',
     image: 'informatica-redes',
     slugPt: 'informatica-e-redes',
     slugEn: 'it-equipment-and-networks',
     code: 'SNCP Nº 671/SNCP/2025',
     pt: {
       title: 'Materiais e Redes Informáticas',
-      shortTitle: 'TI & Redes',
-      category: 'Tecnologia da Informação',
-      headline: 'Infraestrutura de Redes, Hardware e Suporte de TI',
+      shortTitle: 'Informática e redes',
+      category: 'Tecnologias de informação',
+      headline: 'Redes, equipamento informático e assistência técnica.',
       summary:
         'Instalação de redes estruturadas, servidores, roteadores, suporte técnico e fornecimento de computadores, impressoras e consumíveis de TI.',
       licenseNote:
@@ -300,13 +252,13 @@ export const SERVICES = [
         'Sistemas de controlo de acessos e videovigilância CCTV',
         'Contratos de suporte técnico continuado e manutenção de hardware',
       ],
-      ctaLabel: 'Solicitar Cotação de TI',
+      ctaLabel: 'Pedir cotação de informática',
     },
     en: {
-      title: 'IT Equipment & Networks',
-      shortTitle: 'IT & Networks',
-      category: 'Information Technology',
-      headline: 'Network Infrastructure, Hardware & IT Support',
+      title: 'IT Equipment and Networks',
+      shortTitle: 'IT and networks',
+      category: 'Information technology',
+      headline: 'Networks, computer equipment and technical support.',
       summary:
         'Structured network installation, servers, routers, technical support and supply of computers, printers and IT consumables.',
       licenseNote:
@@ -319,21 +271,20 @@ export const SERVICES = [
         'Access control and CCTV video surveillance systems',
         'Ongoing technical support contracts and hardware maintenance',
       ],
-      ctaLabel: 'Request IT Quote',
+      ctaLabel: 'Request an IT quote',
     },
   },
   {
     id: 'escritorio',
-    pillar: 'supply',
     image: 'mobiliario-escritorio',
     slugPt: 'mobiliario-e-escritorio',
     slugEn: 'office-furniture-and-supplies',
     code: 'SNCP Nº 671/SNCP/2025',
     pt: {
       title: 'Mobiliário e Consumíveis de Escritório',
-      shortTitle: 'Mobiliário & Escritório',
-      category: 'Mobiliário e Material de Escritório',
-      headline: 'Equipamento de Escritórios e Consumíveis Corporativos',
+      shortTitle: 'Mobiliário e escritório',
+      category: 'Mobiliário e material de escritório',
+      headline: 'Mobiliário, equipamento e consumíveis para escritórios e serviços.',
       summary:
         'Fornecimento de secretárias, cadeiras ergonómicas, armários, divisórias e material de papelaria variado para corporações e instituições.',
       licenseNote:
@@ -346,13 +297,13 @@ export const SERVICES = [
         'Material de papelaria, consumíveis de impressão e toners originais',
         'Entrega e montagem especializada em todo o território nacional',
       ],
-      ctaLabel: 'Solicitar Cotação de Mobiliário',
+      ctaLabel: 'Pedir cotação de mobiliário',
     },
     en: {
-      title: 'Office Furniture & Supplies',
-      shortTitle: 'Office & Furniture',
-      category: 'Office Furniture & Supplies',
-      headline: 'Corporate Office Equipment & Consumables',
+      title: 'Office Furniture and Supplies',
+      shortTitle: 'Office and furniture',
+      category: 'Office furniture and supplies',
+      headline: 'Furniture, equipment and consumables for offices and services.',
       summary:
         'Supply of desks, ergonomic swivel chairs, cabinets, partitions and assorted stationery for corporations and public institutions.',
       licenseNote:
@@ -365,12 +316,11 @@ export const SERVICES = [
         'Stationery, printing supplies and original toners',
         'Specialized nationwide delivery and assembly',
       ],
-      ctaLabel: 'Request Furniture Quote',
+      ctaLabel: 'Request a furniture quote',
     },
   },
   {
     id: 'logistica',
-    pillar: 'supply',
     image: 'logistica',
     slugPt: 'logistica-e-planificacao',
     slugEn: 'logistics-and-planning',
@@ -378,8 +328,8 @@ export const SERVICES = [
     pt: {
       title: 'Logística e Planificação',
       shortTitle: 'Logística',
-      category: 'Logística e Cadeia de Abastecimento',
-      headline: 'Gestão da Cadeia de Abastecimento e Transportes',
+      category: 'Logística e abastecimento',
+      headline: 'Transporte, armazenagem e planeamento de abastecimentos em todo o país.',
       summary:
         'Coordenação de transportes, otimização de stocks, armazenamento e planeamento operacional para cadeias de abastecimento.',
       licenseNote:
@@ -392,13 +342,13 @@ export const SERVICES = [
         'Planificação de rotas e otimização de prazos de entrega',
         'Apoio logístico dedicado a projetos na Huíla, Luanda e províncias adjacentes',
       ],
-      ctaLabel: 'Solicitar Proposta Logística',
+      ctaLabel: 'Pedir proposta de logística',
     },
     en: {
-      title: 'Logistics & Planning',
+      title: 'Logistics and Planning',
       shortTitle: 'Logistics',
-      category: 'Logistics & Supply Chain',
-      headline: 'Supply Chain & Freight Management',
+      category: 'Logistics and supply',
+      headline: 'Transport, storage and supply planning across the country.',
       summary:
         'Transport coordination, inventory optimization, warehousing and operational planning for supply chains.',
       licenseNote:
@@ -411,12 +361,11 @@ export const SERVICES = [
         'Route planning and delivery lead-time optimization',
         'Dedicated logistics support for projects in Huíla, Luanda and neighboring provinces',
       ],
-      ctaLabel: 'Request Logistics Proposal',
+      ctaLabel: 'Request a logistics proposal',
     },
   },
   {
     id: 'pesca',
-    pillar: 'supply',
     image: 'pescas',
     slugPt: 'recursos-pesqueiros',
     slugEn: 'fishery-resources-management',
@@ -425,7 +374,7 @@ export const SERVICES = [
       title: 'Gestão de Recursos Pesqueiros',
       shortTitle: 'Recursos Pesqueiros',
       category: 'Recursos Pesqueiros',
-      headline: 'Captação, Congelação e Comercialização de Pescado',
+      headline: 'Captura, congelação e venda de pescado.',
       summary:
         'Captação, congelação, conservação e comercialização de pescado com infraestrutura de frio e apoio às comunidades costeiras.',
       licenseNote:
@@ -438,13 +387,13 @@ export const SERVICES = [
         'Apoio ao desenvolvimento sustentável das comunidades piscatórias costeiras',
         'Distribuição de produtos do mar para redes hoteleiras, institucionais e mercados',
       ],
-      ctaLabel: 'Solicitar Cotação de Pescas',
+      ctaLabel: 'Pedir cotação de pescado',
     },
     en: {
       title: 'Fishery Resources Management',
       shortTitle: 'Fisheries',
-      category: 'Fishery Resources',
-      headline: 'Catching, Freezing & Fish Commercialization',
+      category: 'Fishery resources',
+      headline: 'Fishing, freezing and sale of fish.',
       summary:
         'Catching, freezing, cold storage and commercialization of fish alongside sustainable support for coastal communities.',
       licenseNote:
@@ -457,21 +406,20 @@ export const SERVICES = [
         'Support for the sustainable development of coastal fishing communities',
         'Distribution of seafood products to hospitality, institutional and retail networks',
       ],
-      ctaLabel: 'Request Fisheries Quote',
+      ctaLabel: 'Request a fish supply quote',
     },
   },
   {
     id: 'diversos',
-    pillar: 'supply',
     image: 'fornecimentos-diversos',
     slugPt: 'bens-e-servicos-diversos',
     slugEn: 'diverse-goods-and-services',
     code: 'CAE 82900 · SNCP Nº 671/SNCP/2025',
     pt: {
       title: 'Fornecimento de Bens e Serviços Diversos',
-      shortTitle: 'Bens & Serviços Diversos',
-      category: 'Aprovisionamento Geral',
-      headline: 'Aprovisionamento Geral, Víveres e Formação',
+      shortTitle: 'Bens e serviços diversos',
+      category: 'Aprovisionamento geral',
+      headline: 'Víveres, material diverso e formação, num só fornecedor.',
       summary:
         'Fornecimento de víveres por grosso, transporte rodoviário de passageiros ou mercadorias e formação profissional corporativa.',
       licenseNote:
@@ -484,13 +432,13 @@ export const SERVICES = [
         'Programas de formação profissional e capacitação de equipas',
         'Aprovisionamento geral de consumíveis industriais e operacionais',
       ],
-      ctaLabel: 'Solicitar Cotação Geral',
+      ctaLabel: 'Pedir cotação',
     },
     en: {
-      title: 'Diverse Goods & Services',
+      title: 'Diverse Goods and Services',
       shortTitle: 'Diverse Supply',
-      category: 'General Procurement',
-      headline: 'General Procurement, Foodstuffs & Training',
+      category: 'General procurement',
+      headline: 'Foodstuffs, general supplies and training from one supplier.',
       summary:
         'Wholesale foodstuff supply, road transport of passengers or cargo, and corporate professional training.',
       licenseNote:
@@ -503,7 +451,7 @@ export const SERVICES = [
         'Corporate professional training and workforce development programs',
         'General procurement of industrial and operational consumables',
       ],
-      ctaLabel: 'Request General Quote',
+      ctaLabel: 'Request a quote',
     },
   },
 ];

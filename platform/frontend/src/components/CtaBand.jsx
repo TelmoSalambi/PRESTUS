@@ -1,37 +1,37 @@
+/**
+ * src/components/CtaBand.jsx
+ * Chamada final comum às páginas: na cor escura da página, com WhatsApp e e-mail.
+ */
 import { PORTFOLIO_FILE, buildMailtoUrl, buildWhatsAppUrl } from '../content/company.js';
+import Reveal from './Reveal.jsx';
 
-export default function CtaBand({ copy }) {
-  const { ctaBand } = copy.home;
-
+export default function CtaBand({ copy, title, text }) {
+  const { cta } = copy;
   return (
-    <section className="section cta-band">
-      <div className="container cta-band-grid">
-        <div className="cta-band-copy">
-          <span className="eyebrow">{ctaBand.label}</span>
-          <h2>{ctaBand.title}</h2>
-          <p>{ctaBand.text}</p>
-        </div>
-
-        <div className="cta-band-actions">
+    <section className="cb">
+      <Reveal className="container cb-inner">
+        <h2 className="cb-title">{title ?? cta.title}</h2>
+        <p className="cb-text">{text ?? cta.text}</p>
+        <div className="cb-actions">
           <a
             href={buildWhatsAppUrl(copy.whatsapp.defaultMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-whatsapp btn-lg"
+            className="x-btn x-btn-primary"
           >
-            {ctaBand.whatsappCta}
+            {cta.whatsappCta}
           </a>
           <a
             href={buildMailtoUrl(copy.contactPage.emailSubject, copy.contactPage.emailBody)}
-            className="btn btn-accent btn-lg"
+            className="x-btn x-btn-line"
           >
-            {ctaBand.emailCta}
+            {cta.emailCta}
           </a>
-          <a href={PORTFOLIO_FILE} download className="btn btn-outline-light btn-lg">
-            {ctaBand.portfolioCta}
+          <a href={PORTFOLIO_FILE} download className="x-link">
+            {cta.portfolioCta} ↓
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -7,10 +7,7 @@ import { getCopy, getRoutePath } from './content/i18n.js';
 import { SERVICES } from './content/services.js';
 import CompanyPage from './pages/CompanyPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
-import CredentialsPage from './pages/CredentialsPage.jsx';
-import FaqPage from './pages/FaqPage.jsx';
 import HomePage from './pages/HomePage.jsx';
-import MethodologyPage from './pages/MethodologyPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import ProcurementPage from './pages/ProcurementPage.jsx';
 import ServicesPage, { ServiceDetailView } from './pages/ServicesPage.jsx';
@@ -41,24 +38,9 @@ function buildLocaleChildren(lang) {
       handle: { key: 'serviceDetail', lang, serviceId: service.id },
     })),
     {
-      path: copy.routes.methodology.replace(/^\/(en\/)?/, ''),
-      Component: MethodologyPage,
-      handle: { key: 'methodology', lang, serviceId: null },
-    },
-    {
       path: copy.routes.procurement.replace(/^\/(en\/)?/, ''),
       Component: ProcurementPage,
       handle: { key: 'procurement', lang, serviceId: null },
-    },
-    {
-      path: copy.routes.credentials.replace(/^\/(en\/)?/, ''),
-      Component: CredentialsPage,
-      handle: { key: 'credentials', lang, serviceId: null },
-    },
-    {
-      path: copy.routes.faq.replace(/^\/(en\/)?/, ''),
-      Component: FaqPage,
-      handle: { key: 'faq', lang, serviceId: null },
     },
     {
       path: copy.routes.contact.replace(/^\/(en\/)?/, ''),
@@ -99,16 +81,7 @@ export const routes = [
   },
 ];
 
-const STATIC_KEYS = [
-  'home',
-  'company',
-  'services',
-  'methodology',
-  'procurement',
-  'credentials',
-  'faq',
-  'contact',
-];
+const STATIC_KEYS = ['home', 'company', 'services', 'procurement', 'contact'];
 
 export const INDEXABLE_ROUTES = [
   ...STATIC_KEYS.flatMap((key) => [

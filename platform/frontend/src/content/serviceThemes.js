@@ -20,13 +20,36 @@ export const SERVICE_THEMES = {
   escritorio: { deep: '#221810', accent: '#e0b07a', glow: '#c2410c', ink: '#1c130b' },
 };
 
+/**
+ * Páginas institucionais: cores que nenhuma área usa.
+ *   home        — azul PRESTUS (o da marca e da camisa da equipa)
+ *   services    — grafite, para que as 10 cores das áreas se destaquem na lista
+ *   company     — azul-petróleo profundo
+ *   procurement — vermelho de Estado (bandeira de Angola)
+ *   contact     — preto quente e creme (papel timbrado)
+ */
+export const PAGE_THEMES = {
+  home: { deep: '#0a1d4a', accent: '#3b9cf0', glow: '#1d6fd1', ink: '#06122e' },
+  services: { deep: '#15171c', accent: '#f4f4f2', glow: '#9aa0ab', ink: '#15171c' },
+  company: { deep: '#0b2a33', accent: '#5fc4c9', glow: '#1f8a95', ink: '#06191e' },
+  procurement: { deep: '#2b070b', accent: '#ef3b45', glow: '#b3141d', ink: '#fff' },
+  contact: { deep: '#1c1a17', accent: '#f3e3c3', glow: '#a8957a', ink: '#1c1a17' },
+  notFound: { deep: '#15171c', accent: '#f4f4f2', glow: '#9aa0ab', ink: '#15171c' },
+};
+
+/** Tema de uma rota: área (serviceId) ou página (key) */
+export function getRouteTheme(key, serviceId) {
+  if (serviceId && SERVICE_THEMES[serviceId]) return SERVICE_THEMES[serviceId];
+  return PAGE_THEMES[key] ?? PAGE_THEMES.home;
+}
+
 export function getServiceTheme(id) {
   return SERVICE_THEMES[id] ?? SERVICE_THEMES.construcao;
 }
 
-/** Variáveis CSS do tema, para aplicar num elemento com style={...} */
-export function themeVars(id) {
-  const t = getServiceTheme(id);
+/** Variáveis CSS de um tema (objeto) ou de uma área (id), para style={...} */
+export function themeVars(idOrTheme) {
+  const t = typeof idOrTheme === 'string' ? getServiceTheme(idOrTheme) : idOrTheme;
   return {
     '--t-deep': t.deep,
     '--t-accent': t.accent,

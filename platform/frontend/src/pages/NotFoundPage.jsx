@@ -5,18 +5,16 @@ export default function NotFoundPage() {
   const page = copy.notFoundPage;
 
   return (
-    <section className="section">
-      <div className="container not-found-box">
-        <p className="not-found-code">{page.code}</p>
-        <h1 style={{ marginTop: '0.75rem', fontSize: 'var(--text-3xl)' }}>{page.title}</h1>
-        <p style={{ marginTop: '1rem', color: 'var(--ink-700)', fontSize: 'var(--text-lg)' }}>
-          {page.text}
-        </p>
-        <div className="hero-actions">
-          <Link to={copy.routes.home} className="btn btn-primary">
+    <section className="pi pi-full">
+      <div className="container">
+        <p className="nf-code">{page.code}</p>
+        <h1 className="pi-title">{page.title}</h1>
+        <p className="pi-lead">{page.text}</p>
+        <div className="cb-actions">
+          <Link to={copy.routes.home} className="x-btn x-btn-primary">
             {page.ctaHome}
           </Link>
-          <Link to={copy.routes.services} className="btn btn-outline">
+          <Link to={copy.routes.services} className="x-btn x-btn-line">
             {page.ctaServices}
           </Link>
         </div>

@@ -219,8 +219,8 @@ export function buildSeoMeta({ key = 'home', lang = 'pt', serviceId = null }) {
         ]),
       );
 
-      if (key === 'faq') {
-        jsonLd.push(buildFaqSchema(copy.faqPage.items));
+      if (key === 'contact') {
+        jsonLd.push(buildFaqSchema(copy.contactPage.faq));
       }
     }
   }
