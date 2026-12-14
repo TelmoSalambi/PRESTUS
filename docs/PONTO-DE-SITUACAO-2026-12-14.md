@@ -30,3 +30,26 @@ certidão tributária caducada (12/03/2026), NISS visível, fotos pequenas/de or
 ## Ficheiros soltos na raiz (não estão no git)
 `deliverables-2026-12-14.zip`, `files.zip` (documentos Word, não são do site),
 `stitch_plataforma_institucional_prestus.zip`, `PRESTUS banner sem texto e sem logotipo 1920x600.jpg`.
+
+---
+
+## Atualização — fim da sessão (14/12, noite)
+
+Tudo gravado e enviado no ramo `redesign-multipagina` (último commit `582424d`).
+**Ainda NÃO publicado**: o dono aprovou publicar em https://prestus.vercel.app, mas o
+merge do PR #1 falhou por rede (GitHub instável) e a sessão foi interrompida.
+
+### Feito nesta sessão
+- Banner da equipa nítido (`Nitido.jpg`, 7680×2400) → `banner-equipa.jpg` 3840×1200 + versão telemóvel.
+- Cada área com landing page própria: cor própria, banner com foto, animações (`ServiceLanding.jsx`,
+  `serviceThemes.js`, `service-landing.css`). **O dono quer as fotos nos banners das áreas** — não tirar.
+- Banner da página inicial no mesmo estilo das áreas (foto da equipa); texto ao centro do banner.
+- Revisão completa: menu com 5 entradas (Início, Empresa, Serviços, Contratação pública, Contactos);
+  Metodologia → Empresa, Credenciais → Contratação pública, FAQ → Contactos (redirecionamentos no
+  `vercel.json` da raiz); textos PT/EN reescritos; páginas institucionais com cor própria (`site.css`).
+
+### Próximo passo (amanhã)
+1. Publicar: `gh pr merge 1 --merge` (ou merge de `redesign-multipagina` em `main` e push) →
+   a Vercel publica em https://prestus.vercel.app. Confirmar no fim que o link mostra a versão nova.
+2. Perguntar ao dono se quer banner com foto também em Empresa, Serviços, Contratação pública e
+   Contactos (hoje abrem com bloco de cor sem foto) e que fotos usar.
