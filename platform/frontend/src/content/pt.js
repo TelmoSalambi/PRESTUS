@@ -85,9 +85,30 @@ export default {
       phoneLabel: 'Ligar para a PRESTUS',
       imageAlt: 'Dois colaboradores da PRESTUS com a camisa da empresa',
     },
+    trust: [
+      { title: 'Alvará IRCOP 6.ª classe', text: 'Construção civil e obras públicas' },
+      { title: 'Alvará IRCOP 6.ª classe', text: 'Fiscalização de obras públicas' },
+      { title: 'Fornecedor do Estado', text: 'Registo SNCP n.º 671/2025' },
+      { title: 'Lubango e Luanda', text: 'Sede na Huíla, sucursal em Belas' },
+    ],
     statement: {
       text: 'Uma empresa angolana com alvarás de 6.ª classe, registo de fornecedor do Estado e equipa no Lubango e em Luanda.',
       link: 'Conhecer a empresa',
+    },
+    about: {
+      label: 'Quem somos',
+      title: 'Uma empresa angolana, feita para cumprir.',
+      paragraphs: [
+        'A PRESTUS — Comércio & Prestação de Serviços (SU), LDA nasceu no Lubango em 2022 com uma regra simples: fazer o que está no contrato, no prazo e com os documentos em ordem.',
+        'Hoje construímos e fiscalizamos obras, e fornecemos material hospitalar, informático, mobiliário, alimentação escolar e logística a instituições públicas e empresas privadas.',
+      ],
+      points: [
+        'Habilitação legal que qualquer júri pode verificar',
+        'Uma só empresa responsável por todo o contrato',
+        'Equipa própria no Sul e no Centro-Norte do país',
+      ],
+      imageAlt: 'Equipa da PRESTUS em trabalho',
+      badge: 'Desde 2022',
     },
     numbers: [
       { value: '6.ª', label: 'classe nos alvarás IRCOP de construção e de fiscalização' },
@@ -100,12 +121,85 @@ export default {
       title: 'Dez áreas. Uma só empresa responsável.',
       text: 'Cada área tem a sua página, com o que fazemos, os documentos que a habilitam e o contacto direto.',
       viewAll: 'Ver todas as áreas',
+      featured: 'Área principal',
+      open: 'Ver área',
+    },
+    sectors: {
+      label: 'Para quem trabalhamos',
+      title: 'Clientes públicos e privados, em todo o país.',
+      items: [
+        {
+          title: 'Administração do Estado',
+          text: 'Ministérios, governos provinciais e administrações municipais: obras, fiscalização e fornecimentos por concurso público.',
+        },
+        {
+          title: 'Saúde',
+          text: 'Hospitais e centros de saúde: material hospitalar, consumíveis, equipamento e manutenção das instalações.',
+        },
+        {
+          title: 'Educação',
+          text: 'Escolas e direções de educação: merenda escolar, mobiliário, material de escritório e reabilitação de salas.',
+        },
+        {
+          title: 'Empresas privadas',
+          text: 'Comércio, indústria e serviços: construção, limpeza, informática, redes e logística à medida.',
+        },
+      ],
+    },
+    why: {
+      label: 'Porquê a PRESTUS',
+      title: 'Seis razões para nos confiar o próximo contrato.',
+      items: [
+        {
+          title: 'Habilitação verificável',
+          text: 'Alvarás IRCOP de 6.ª classe e registo SNCP com números públicos que pode confirmar nas entidades emissoras.',
+        },
+        {
+          title: 'Um só responsável',
+          text: 'Da obra ao fornecimento, um contrato, um interlocutor e uma empresa que responde por tudo.',
+        },
+        {
+          title: 'Resposta rápida',
+          text: 'Propostas em 24 a 48 horas úteis, com equipa, materiais, prazo e preço definidos.',
+        },
+        {
+          title: 'Presença no terreno',
+          text: 'Sede no Lubango e sucursal em Luanda para chegarmos depressa a qualquer obra ou entrega.',
+        },
+        {
+          title: 'Papéis em ordem',
+          text: 'Situação fiscal e contributiva regularizada, garantias, certificados e faturação conforme a lei.',
+        },
+        {
+          title: 'Preço claro',
+          text: 'Propostas discriminadas por item, sem custos surpresa a meio do contrato.',
+        },
+      ],
     },
     procurement: {
       label: 'Contratação pública',
       title: 'Pronta para concorrer.',
       text: 'Alvarás, registo SNCP e situação fiscal em dia. Enviamos o dossier completo para qualquer concurso.',
       cta: 'Ver credenciais',
+      dossierCta: 'Pedir o dossier',
+      dossierMessage: 'Olá PRESTUS! Gostaria de receber o dossier da empresa para um concurso.',
+      verify: 'Confirme sempre nas entidades emissoras.',
+    },
+    presence: {
+      label: 'Onde estamos',
+      title: 'No Sul e no Centro-Norte de Angola.',
+      text: 'Duas bases para responder depressa, da Huíla a Luanda.',
+      hq: 'Sede · Lubango, Huíla',
+      branch: 'Sucursal · Luanda',
+      operational: 'Sede operacional',
+      commercial: 'Escritório comercial',
+      address: 'Morada',
+      map: 'Ver no mapa',
+    },
+    faq: {
+      label: 'Perguntas frequentes',
+      title: 'O que nos perguntam mais.',
+      more: 'Ver todas as perguntas',
     },
   },
 
@@ -178,7 +272,8 @@ export default {
       },
     ],
     presenceTitle: 'Onde estamos',
-    presenceText: 'Sede no Sul e sucursal no Centro-Norte, para chegarmos depressa a qualquer obra.',
+    presenceText:
+      'Sede no Sul e sucursal no Centro-Norte, para chegarmos depressa a qualquer obra.',
   },
 
   servicesPage: {
@@ -203,7 +298,8 @@ export default {
       faqEyebrow: 'Perguntas frequentes',
       faqTitle: 'Dúvidas sobre esta área',
       finalEyebrow: 'Pedido de proposta',
-      finalText: 'Envie os requisitos ou o caderno de encargos. Respondemos em 24 a 48 horas úteis.',
+      finalText:
+        'Envie os requisitos ou o caderno de encargos. Respondemos em 24 a 48 horas úteis.',
       prev: 'Área anterior',
       next: 'Área seguinte',
       allAreas: 'Todas as áreas',
@@ -260,7 +356,8 @@ export default {
   contactPage: {
     label: 'Contactos',
     title: 'Fale connosco.',
-    subtitle: 'O mais rápido é o WhatsApp. Para pedidos formais e cadernos de encargos, use o e-mail.',
+    subtitle:
+      'O mais rápido é o WhatsApp. Para pedidos formais e cadernos de encargos, use o e-mail.',
     phonesTitle: 'Telefones',
     emailTitle: 'E-mail',
     officesTitle: 'Moradas',
@@ -321,7 +418,8 @@ export default {
   whatsapp: {
     ariaLabel: 'Falar com a PRESTUS no WhatsApp',
     defaultMessage: 'Olá PRESTUS! Gostaria de pedir uma proposta.',
-    serviceMessage: (serviceTitle) => `Olá PRESTUS! Gostaria de pedir uma proposta na área de ${serviceTitle}.`,
+    serviceMessage: (serviceTitle) =>
+      `Olá PRESTUS! Gostaria de pedir uma proposta na área de ${serviceTitle}.`,
   },
 
   email: {

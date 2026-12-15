@@ -437,6 +437,470 @@
   color: #2b070b;
 }
 
+.hm-proc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Faixa de credenciais, colada ao banner */
+.hm-trust {
+  background: var(--t-deep);
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hm-trust-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hm-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.6rem 1.25rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hm-trust-item:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.hm-trust-item strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hm-trust-item span span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hm-trust-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--t-accent) 20%, transparent);
+  color: var(--t-accent);
+}
+
+/* Quem somos */
+.hm-about {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.hm-about-media {
+  position: relative;
+}
+
+.hm-about-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.hm-about-badge {
+  position: absolute;
+  right: -1rem;
+  bottom: 1.5rem;
+  padding: 1rem 1.4rem;
+  background: var(--t-accent);
+  color: var(--t-ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  border-radius: 4px;
+  box-shadow: var(--shadow-lg);
+}
+
+.hm-checks {
+  list-style: none;
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hm-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-weight: 600;
+}
+
+.hm-checks svg {
+  flex: none;
+  color: var(--x-tone);
+  margin-top: 0.1rem;
+}
+
+.hm-about-cta {
+  margin-top: 2rem;
+}
+
+/* Áreas: grelha com foto */
+.hm-areas {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.hm-area-lg {
+  grid-column: span 2;
+}
+
+.hm-area-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 300px;
+  padding: 1.35rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--a-deep);
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.hm-area-lg .hm-area-link {
+  min-height: 400px;
+  padding: 2rem;
+}
+
+.hm-area-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hm-area-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.hm-area-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--a-deep) 35%, transparent) 0%,
+    color-mix(in oklab, var(--a-deep) 55%, transparent) 40%,
+    color-mix(in oklab, var(--a-deep) 94%, transparent) 100%
+  );
+  transition: background-color 0.4s var(--ease-out);
+}
+
+.hm-area-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hm-area-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--a-accent);
+}
+
+.hm-area-tag {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--a-accent);
+  color: var(--a-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hm-area-body {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.hm-area-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hm-area-lg .hm-area-title {
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem);
+}
+
+.hm-area-sub {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hm-area-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--a-accent);
+}
+
+.hm-area-go svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.hm-area-link:focus-visible {
+  outline: 3px solid var(--a-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .hm-area-link:hover .hm-area-img {
+    transform: scale(1.06);
+  }
+  .hm-area-link:hover .hm-area-go svg {
+    transform: translateX(4px);
+  }
+}
+
+.hm-areas-foot {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+/* Para quem trabalhamos */
+.hm-sector-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.hm-sector {
+  padding: 2rem 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.3s var(--ease-out),
+    background-color 0.3s var(--ease-out);
+}
+
+.hm-sector-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--t-accent);
+}
+
+.hm-sector h3 {
+  margin-top: 2.5rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hm-sector p {
+  margin-top: 0.8rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (hover: hover) {
+  .hm-sector:hover {
+    border-color: var(--t-accent);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* Porquê a PRESTUS */
+.hm-why {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--x-line);
+  border-left: 1px solid var(--x-line);
+}
+
+.hm-why-item {
+  padding: 2.25rem 2rem;
+  border-right: 1px solid var(--x-line);
+  border-bottom: 1px solid var(--x-line);
+}
+
+.hm-why-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--t-accent) 14%, #fff);
+  color: var(--x-tone);
+}
+
+.hm-why-item h3 {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hm-why-item p {
+  margin-top: 0.7rem;
+  line-height: 1.65;
+  color: var(--x-muted);
+}
+
+/* Contratação pública: cartões dos alvarás */
+.hm-lic {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.hm-lic-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hm-lic-status {
+  align-self: flex-start;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(239, 59, 69, 0.18);
+  color: #ffb3b7;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.hm-lic-card h3 {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hm-lic-num {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #ef3b45;
+  word-break: break-word;
+}
+
+.hm-lic-detail {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hm-lic-note {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Onde estamos */
+.hm-offices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.hm-office {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border: 1px solid var(--x-line);
+  border-top: 3px solid var(--t-accent);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.hm-office-tag {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hm-office dl {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.hm-office dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--x-tone);
+}
+
+.hm-office dd {
+  margin-top: 0.35rem;
+  line-height: 1.6;
+  color: var(--x-muted);
+}
+
+.hm-office-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+.hm-office-foot a:first-child {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--x-ink);
+  text-decoration: none;
+}
+
+.hm-office-foot .x-link {
+  margin-top: 0;
+}
+
 /* ---------- Índice das áreas ---------- */
 .ai {
   list-style: none;
@@ -1015,6 +1479,21 @@
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 1024px) {
+  .hm-trust-list,
+  .hm-sector-grid,
+  .hm-lic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hm-trust-item:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .hm-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hm-why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .hm-numbers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.5rem 2rem;
@@ -1036,6 +1515,8 @@
   .x-head-split,
   .x-split,
   .hm-proc-inner,
+  .hm-about,
+  .hm-offices,
   .ct-grid,
   .x-doc {
     grid-template-columns: 1fr;
@@ -1059,6 +1540,11 @@
 }
 
 @media (max-width: 600px) {
+  .hm-trust-list,
+  .hm-sector-grid,
+  .hm-lic,
+  .hm-areas,
+  .hm-why,
   .hm-numbers,
   .ps,
   .ft-grid {
@@ -1066,6 +1552,25 @@
   }
   .ai-sub {
     display: none;
+  }
+  .hm-trust-item {
+    border-left: 0;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hm-trust-item:first-child {
+    border-top: 0;
+  }
+  .hm-area-lg {
+    grid-column: auto;
+  }
+  .hm-area-link,
+  .hm-area-lg .hm-area-link {
+    min-height: 280px;
+    padding: 1.35rem;
+  }
+  .hm-about-badge {
+    right: 0.75rem;
   }
   .cb-actions .x-btn {
     width: 100%;

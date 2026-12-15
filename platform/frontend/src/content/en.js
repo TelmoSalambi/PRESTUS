@@ -85,9 +85,30 @@ export default {
       phoneLabel: 'Call PRESTUS',
       imageAlt: 'Two PRESTUS team members wearing the company shirt',
     },
+    trust: [
+      { title: 'IRCOP Class 6 licence', text: 'Civil construction and public works' },
+      { title: 'IRCOP Class 6 licence', text: 'Public works supervision' },
+      { title: 'State supplier', text: 'SNCP registration no. 671/2025' },
+      { title: 'Lubango and Luanda', text: 'Head office in Huíla, branch in Belas' },
+    ],
     statement: {
       text: 'An Angolan company with Class 6 licences, State supplier registration and a team in Lubango and Luanda.',
       link: 'About the company',
+    },
+    about: {
+      label: 'Who we are',
+      title: 'An Angolan company, built to deliver.',
+      paragraphs: [
+        'PRESTUS — Comércio & Prestação de Serviços (SU), LDA was founded in Lubango in 2022 with a simple rule: do what the contract says, on time and with the paperwork in order.',
+        'Today we build and supervise works, and supply hospital, IT, furniture, school meals and logistics to public institutions and private companies.',
+      ],
+      points: [
+        'Legal qualifications any tender board can verify',
+        'One company accountable for the whole contract',
+        'Our own team in the South and Centre-North of the country',
+      ],
+      imageAlt: 'PRESTUS team at work',
+      badge: 'Since 2022',
     },
     numbers: [
       { value: 'Class 6', label: 'IRCOP licences for construction and for works supervision' },
@@ -100,12 +121,85 @@ export default {
       title: 'Ten areas. One accountable company.',
       text: 'Each area has its own page with what we do, the documents that qualify us and a direct contact.',
       viewAll: 'See all areas',
+      featured: 'Core area',
+      open: 'View area',
+    },
+    sectors: {
+      label: 'Who we work for',
+      title: 'Public and private clients, nationwide.',
+      items: [
+        {
+          title: 'State administration',
+          text: 'Ministries, provincial governments and municipal administrations: works, supervision and supplies through public tenders.',
+        },
+        {
+          title: 'Healthcare',
+          text: 'Hospitals and health centres: hospital supplies, consumables, equipment and facility maintenance.',
+        },
+        {
+          title: 'Education',
+          text: 'Schools and education departments: school meals, furniture, office supplies and classroom rehabilitation.',
+        },
+        {
+          title: 'Private companies',
+          text: 'Retail, industry and services: construction, cleaning, IT, networks and tailored logistics.',
+        },
+      ],
+    },
+    why: {
+      label: 'Why PRESTUS',
+      title: 'Six reasons to trust us with your next contract.',
+      items: [
+        {
+          title: 'Verifiable credentials',
+          text: 'IRCOP Class 6 licences and SNCP registration with public numbers you can confirm with the issuers.',
+        },
+        {
+          title: 'One accountable party',
+          text: 'From works to supplies, one contract, one point of contact and one company answerable for it all.',
+        },
+        {
+          title: 'Fast response',
+          text: 'Proposals within 24 to 48 business hours, with team, materials, schedule and price defined.',
+        },
+        {
+          title: 'On the ground',
+          text: 'Head office in Lubango and a branch in Luanda, so we reach any site or delivery quickly.',
+        },
+        {
+          title: 'Paperwork in order',
+          text: 'Tax and social security up to date, guarantees, certificates and invoicing as the law requires.',
+        },
+        {
+          title: 'Clear pricing',
+          text: 'Itemised proposals, with no surprise costs halfway through the contract.',
+        },
+      ],
     },
     procurement: {
       label: 'Public procurement',
       title: 'Ready to bid.',
       text: 'Licences, SNCP registration and tax status up to date. We send the full dossier for any tender.',
       cta: 'See credentials',
+      dossierCta: 'Request the dossier',
+      dossierMessage: 'Hello PRESTUS! I would like to receive the company dossier for a tender.',
+      verify: 'Always confirm with the issuing bodies.',
+    },
+    presence: {
+      label: 'Where we are',
+      title: 'In the South and Centre-North of Angola.',
+      text: 'Two bases to respond quickly, from Huíla to Luanda.',
+      hq: 'Head office · Lubango, Huíla',
+      branch: 'Branch · Luanda',
+      operational: 'Operational head office',
+      commercial: 'Commercial office',
+      address: 'Address',
+      map: 'View on map',
+    },
+    faq: {
+      label: 'FAQ',
+      title: 'What we are asked most.',
+      more: 'See all questions',
     },
   },
 
@@ -178,7 +272,8 @@ export default {
       },
     ],
     presenceTitle: 'Where we are',
-    presenceText: 'Headquarters in the South and a branch in the Centre-North, so we reach any site quickly.',
+    presenceText:
+      'Headquarters in the South and a branch in the Centre-North, so we reach any site quickly.',
   },
 
   servicesPage: {
@@ -203,7 +298,8 @@ export default {
       faqEyebrow: 'Questions',
       faqTitle: 'Questions about this area',
       finalEyebrow: 'Request a proposal',
-      finalText: 'Send us the requirements or the specifications. We reply within 24 to 48 business hours.',
+      finalText:
+        'Send us the requirements or the specifications. We reply within 24 to 48 business hours.',
       prev: 'Previous area',
       next: 'Next area',
       allAreas: 'All areas',
@@ -321,7 +417,8 @@ export default {
   whatsapp: {
     ariaLabel: 'Chat with PRESTUS on WhatsApp',
     defaultMessage: 'Hello PRESTUS! I would like to request a proposal.',
-    serviceMessage: (serviceTitle) => `Hello PRESTUS! I would like to request a proposal for ${serviceTitle}.`,
+    serviceMessage: (serviceTitle) =>
+      `Hello PRESTUS! I would like to request a proposal for ${serviceTitle}.`,
   },
 
   email: {
