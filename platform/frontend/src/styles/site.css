@@ -1298,12 +1298,22 @@
   font-weight: 600;
 }
 
-/* ---------- Rodapé ---------- */
+/* ---------- Rodapé: azul e dourado da marca em todas as páginas ---------- */
 .ft {
-  background: #0b0c0f;
-  color: rgba(255, 255, 255, 0.85);
+  /* Faixas diagonais do banner principal, à direita, sobre o azul PRESTUS */
+  background:
+    linear-gradient(
+      115deg,
+      transparent 58%,
+      rgba(64, 140, 235, 0.16) 58% 66%,
+      transparent 66% 71%,
+      rgba(64, 140, 235, 0.1) 71% 88%,
+      transparent 88%
+    ),
+    linear-gradient(180deg, #113a86, #0b2560);
+  color: #fff;
   padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem;
-  border-top: 4px solid var(--t-accent);
+  border-top: 4px solid var(--gold-400);
 }
 
 .ft-grid {
@@ -1321,7 +1331,7 @@
   margin-top: 1.25rem;
   max-width: 28ch;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .ft-heading {
@@ -1329,7 +1339,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--gold-400);
   margin-bottom: 1.1rem;
 }
 
@@ -1349,18 +1359,18 @@
 }
 
 .ft-list a {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
 }
 
 .ft-list a:hover {
-  color: #fff;
+  color: var(--gold-400);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
 .ft-muted {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .ft-bottom {
@@ -1370,9 +1380,9 @@
   gap: 0.75rem 2rem;
   margin-top: 3.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 /* ---------- Responsivo ---------- */

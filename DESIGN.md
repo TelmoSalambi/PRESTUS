@@ -14,6 +14,7 @@ parecer sólido e fácil de verificar: fotografia grande, letra forte, números 
   Nunca em texto sobre branco.
 - **Cada página tem a sua paleta**, com quatro variáveis: `--t-deep` (fundo escuro), `--t-accent` (botões e
   números), `--t-glow` (brilho secundário) e `--t-ink` (texto sobre o accent). Nenhuma área repete a cor de outra.
+- **O rodapé é igual em todas as páginas:** azul PRESTUS, dourado e as faixas diagonais do banner. Nunca preto.
 - A fotografia mantém as suas cores e funde-se em `--t-deep`; não leva véu colorido por cima.
 
 ## Letra
