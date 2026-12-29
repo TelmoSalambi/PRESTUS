@@ -402,6 +402,7 @@ export default {
     text: 'The address may be wrong or the page has moved.',
     ctaHome: 'Go to home',
     ctaServices: 'See services',
+    areasTitle: 'Most requested areas',
   },
 
   footer: {
@@ -414,6 +415,7 @@ export default {
     tagline: 'Commitment and Delivery',
   },
 
+  copyButton: { copy: 'Copy', copied: 'Copied' },
   mobileBar: { label: 'Shortcuts', call: 'Call' },
   whatsapp: {
     ariaLabel: 'Chat with PRESTUS on WhatsApp',

@@ -1,0 +1,38 @@
+# PRESTUS — Ponto de situação (29/12/2026)
+
+Novo desenho aplicado no ramo `pagina-inicial-secoes`. **Não está em produção**: o `main` não foi alterado.
+Regras do desenho: `DESIGN.md`. Plano de origem: `PONTO-DE-SITUACAO-2026-12-28.md`.
+
+## Feito
+
+- **Todas as páginas:** cabeçalho em cápsula de vidro, com lente que desliza no menu e lista das áreas em vidro;
+  barra no fundo do telemóvel (Início, Serviços, Ligar, WhatsApp) em vez do botão que tapava texto; rodapé alinhado.
+- **Conteúdo sempre visível:** o HTML pré-renderizado deixou de ter blocos com `opacity:0`.
+- **Início:** azul-marinho e dourado; a cápsula já não tapa a cabeça de ninguém na foto; credenciais num cartão de
+  vidro dentro do banner; áreas em carrossel no telemóvel.
+- **10 áreas (modelo comum):** foto à vista e com as suas cores, cartão com a habilitação no banner, bento em
+  «O que fazemos», número do alvará em fundo opaco.
+- **Serviços:** fotografia em cada linha. **Empresa** e **Contratação pública:** banner com foto.
+- **Contratação pública e Contactos:** botões para copiar. **Contactos:** mapa também para Luanda.
+- **404:** atalhos para quatro áreas.
+
+## Verificado
+
+Lint e build sem erros; todas as páginas PT e EN em 1440 e 390 px, mais 1024 e 320 px na página inicial; sem
+deslocamento horizontal; contraste medido sobre as fotografias nos textos dos banners, menus e etiquetas (4,5:1 ou mais).
+Só no Chrome: **falta ver no Safari e no Firefox**, e num telemóvel real.
+
+## Escolhas a confirmar pelo dono
+
+1. O modelo das áreas é um só, por isso a mudança pensada para Construção Civil ficou nas 10.
+2. As fotos dos banners de Empresa e Contratação pública são as que já existiam no site (geradas por IA).
+3. «As áreas mais procuradas» na 404 são as quatro primeiras da lista, não um dado medido.
+
+## Por fazer
+
+- Do plano: mapa de Angola em SVG, «Pedir proposta» por passos, passagem de cor para a área seguinte, juntar
+  secções repetidas na página inicial. Da React Bits não foi copiado nenhum componente.
+- Fotografias reais e maiores: as actuais têm no máximo 1200 px (logística 730 px).
+- Alvará de fiscalização (99/FO/IRCOP/SC/2024) válido até **fev/2027**: tratar da renovação.
+- Domínio `prestus.ao`, depois auditoria de SEO antes de publicar.
+- `pages.css` e `layout.css` têm estilos antigos sem uso, a limpar numa sessão própria.

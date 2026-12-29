@@ -1,4 +1,7 @@
 import { Link, useOutletContext } from 'react-router';
+import { getRoutePath } from '../content/i18n.js';
+import { getServiceTheme } from '../content/serviceThemes.js';
+import { SERVICES } from '../content/services.js';
 
 export default function NotFoundPage() {
   const { copy } = useOutletContext();
@@ -18,6 +21,19 @@ export default function NotFoundPage() {
             {page.ctaServices}
           </Link>
         </div>
+        <h2 className="nf-title">{page.areasTitle}</h2>
+        <ul className="nf-areas">
+          {SERVICES.slice(0, 4).map((service) => (
+            <li key={service.id}>
+              <Link
+                to={getRoutePath('serviceDetail', copy.lang, service.id)}
+                style={{ '--dot': getServiceTheme(service.id).accent }}
+              >
+                {service[copy.lang].shortTitle}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

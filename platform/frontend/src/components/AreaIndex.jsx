@@ -1,12 +1,13 @@
 /**
  * src/components/AreaIndex.jsx
- * Índice das 10 áreas: uma linha por área, numerada. Ao passar o rato (ou com foco),
+ * Índice das 10 áreas: uma linha por área, numerada e com a fotografia. Ao passar o rato (ou com foco),
  * a linha enche-se com a cor da área — é a porta de entrada para cada landing page.
  */
 import { Link } from 'react-router';
 import { getRoutePath } from '../content/i18n.js';
 import { getServiceTheme } from '../content/serviceThemes.js';
 import { SERVICES } from '../content/services.js';
+import Picture from './Picture.jsx';
 import Reveal from './Reveal.jsx';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -29,6 +30,7 @@ export default function AreaIndex({ lang, showHeadline = true }) {
                 <span className="ai-title">{s.title}</span>
                 {showHeadline && <span className="ai-sub">{s.headline}</span>}
               </span>
+              <Picture slug={service.image} alt="" sizes="200px" className="ai-photo" />
               <svg
                 className="ai-arrow"
                 width="28"

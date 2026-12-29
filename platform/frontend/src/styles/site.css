@@ -10,7 +10,7 @@
   --x-muted: #575d69;
   --x-line: #e4e5e8;
   --x-soft: #f4f4f1;
-  --x-tone: color-mix(in oklab, var(--t-accent) 58%, #111318);
+  --x-tone: color-mix(in oklab, var(--t-accent) 44%, #111318);
 }
 
 /* ---------- Tipografia e blocos base ---------- */
@@ -768,7 +768,7 @@
   margin-top: 0.75rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: #ef3b45;
+  color: #ff9aa0;
   word-break: break-word;
 }
 

@@ -4,6 +4,7 @@
  * alvarás e registos em forma de ficha, situação fiscal e pedido do dossier.
  */
 import { useOutletContext } from 'react-router';
+import CopyButton from '../components/CopyButton.jsx';
 import PageIntro from '../components/PageIntro.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { COMPANY, PORTFOLIO_FILE, buildWhatsAppUrl } from '../content/company.js';
@@ -19,8 +20,9 @@ export default function ProcurementPage() {
         label={page.label}
         title={page.title}
         lead={page.subtitle}
+        image="fiscalizacao-obras"
         aside={
-          <dl className="pi-facts">
+          <dl className="pi-facts pi-card">
             <div>
               <dt>SNCP</dt>
               <dd>{COMPANY.licenses.sncp.code}</dd>
@@ -53,6 +55,13 @@ export default function ProcurementPage() {
                   <div>
                     <dt>{item.number}</dt>
                     <dd>{item.detail}</dd>
+                    <dd>
+                      <CopyButton
+                        value={item.number.replace(/^(N\.º|No\.)\s*/i, '')}
+                        what={`${item.title}, ${item.number}`}
+                        labels={copy.copyButton}
+                      />
+                    </dd>
                   </div>
                   <div className="x-doc-valid">{item.validity}</div>
                 </dl>

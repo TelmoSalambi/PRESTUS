@@ -24,7 +24,9 @@ export default function Reveal({
     const el = ref.current;
     if (!el || !('IntersectionObserver' in window)) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return undefined;
+    const box = el.getBoundingClientRect();
+    // Já no ecrã, ou fora dele para o lado (carrossel): fica visível.
+    if (box.top < window.innerHeight * 0.9 || box.left >= window.innerWidth) return undefined;
 
     el.dataset.reveal = 'wait';
     const observer = new IntersectionObserver(

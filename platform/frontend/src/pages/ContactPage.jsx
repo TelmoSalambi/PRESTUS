@@ -3,6 +3,7 @@
  * Contactos e perguntas frequentes (a antiga página FAQ foi integrada aqui).
  */
 import { useOutletContext } from 'react-router';
+import CopyButton from '../components/CopyButton.jsx';
 import PageIntro from '../components/PageIntro.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { COMPANY, buildMailtoUrl, buildWhatsAppUrl } from '../content/company.js';
@@ -34,6 +35,7 @@ export default function ContactPage() {
                     {phone.display}
                   </a>
                   <span>{en ? phone.labelEn : phone.labelPt}</span>
+                  <CopyButton value={phone.display} labels={copy.copyButton} />
                 </li>
               ))}
             </ul>
@@ -41,6 +43,7 @@ export default function ContactPage() {
             <a className="ct-email" href={`mailto:${COMPANY.email}`}>
               {COMPANY.email}
             </a>
+            <CopyButton value={COMPANY.email} labels={copy.copyButton} />
             <div className="cb-actions ct-actions">
               <a
                 href={whatsappUrl}
@@ -87,6 +90,14 @@ export default function ContactPage() {
             <div className="ct-office">
               <h3>{page.branchTitle}</h3>
               <p>{en ? COMPANY.offices.luanda.addressEn : COMPANY.offices.luanda.addressPt}</p>
+              <a
+                className="x-link"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Edifício Gabela, Kifica, Belas, Luanda')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {page.mapOpen} →
+              </a>
             </div>
             <p className="ct-nif">NIF {COMPANY.nif}</p>
           </Reveal>

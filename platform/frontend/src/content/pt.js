@@ -403,6 +403,7 @@ export default {
     text: 'O endereço pode estar errado ou a página mudou de lugar.',
     ctaHome: 'Ir para o início',
     ctaServices: 'Ver serviços',
+    areasTitle: 'As áreas mais procuradas',
   },
 
   footer: {
@@ -415,6 +416,7 @@ export default {
     tagline: 'Compromisso e Realização',
   },
 
+  copyButton: { copy: 'Copiar', copied: 'Copiado' },
   mobileBar: { label: 'Atalhos', call: 'Ligar' },
   whatsapp: {
     ariaLabel: 'Falar com a PRESTUS no WhatsApp',

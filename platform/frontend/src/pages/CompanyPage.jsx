@@ -39,7 +39,19 @@ export default function CompanyPage() {
 
   return (
     <>
-      <PageIntro copy={copy} label={page.label} title={page.title} lead={page.intro} />
+      <PageIntro
+        copy={copy}
+        label={page.label}
+        title={page.title}
+        lead={page.intro}
+        image="quem-somos"
+        aside={
+          <p className="pi-card pi-since">
+            <strong>{copy.home.about.badge}</strong>
+            {copy.home.trust[3].title}
+          </p>
+        }
+      />
 
       {/* Quem somos + ficha */}
       <section className="x-section">
