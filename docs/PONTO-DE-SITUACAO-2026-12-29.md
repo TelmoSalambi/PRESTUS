@@ -49,5 +49,6 @@ deslocamento horizontal.
 - Do plano: juntar secções repetidas na página inicial. Da React Bits não foi copiado nenhum componente.
 - Fotografias reais e maiores: as actuais têm no máximo 1200 px (logística 730 px).
 - Alvará de fiscalização (99/FO/IRCOP/SC/2024) válido até **fev/2027**: tratar da renovação.
-- Domínio `prestus.ao`, depois auditoria de SEO antes de publicar.
+- **Semana de 04/01/2027:** comprar o domínio `prestus.ao` (a 29/12 ainda não estava comprado) e ligá-lo ao site na Vercel.
+- **Depois do domínio:** criar o perfil da empresa na Google, com fotografias reais, e fazer a auditoria de SEO.
 - `pages.css` e `layout.css` têm estilos antigos sem uso, a limpar numa sessão própria.
