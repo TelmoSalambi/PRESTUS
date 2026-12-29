@@ -10,6 +10,7 @@ import '../styles/pages.css';
 import '../styles/site.css';
 import '../styles/service-landing.css';
 import '../styles/glass.css';
+import '../styles/blocks.css';
 
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';

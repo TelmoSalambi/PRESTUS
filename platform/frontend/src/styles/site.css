@@ -954,61 +954,6 @@
   outline-offset: -3px;
 }
 
-/* ---------- Passos ---------- */
-.ps {
-  position: relative;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-.ps-line {
-  position: absolute;
-  top: 1.35rem;
-  left: 1.35rem;
-  right: 1.35rem;
-  height: 2px;
-  background: var(--x-ink);
-  transform-origin: left center;
-}
-
-.ps-step {
-  position: relative;
-}
-
-.ps-dot {
-  display: grid;
-  place-items: center;
-  width: 2.7rem;
-  height: 2.7rem;
-  border-radius: 50%;
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--t-ink);
-  background: var(--t-accent);
-  box-shadow: 0 0 0 6px var(--ps-bg, #fff);
-}
-
-.x-soft .ps-dot {
-  --ps-bg: var(--x-soft);
-}
-
-.ps-step h3 {
-  margin-top: 1.5rem;
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.ps-step p {
-  margin-top: 0.6rem;
-  line-height: 1.6;
-  color: var(--x-muted);
-}
-
 /* ---------- Chamada final ---------- */
 .cb {
   background: var(--t-deep);
@@ -1446,13 +1391,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.5rem 2rem;
   }
-  .ps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 3rem;
-  }
-  .ps-line {
-    display: none;
-  }
   .ft-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1464,7 +1402,6 @@
   .x-split,
   .hm-proc-inner,
   .hm-about,
-  .hm-offices,
   .ct-grid,
   .x-doc {
     grid-template-columns: 1fr;
@@ -1493,7 +1430,6 @@
   .hm-areas,
   .hm-why,
   .hm-numbers,
-  .ps,
   .ft-grid {
     grid-template-columns: 1fr;
   }

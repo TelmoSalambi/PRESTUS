@@ -5,7 +5,9 @@
 import { useOutletContext } from 'react-router';
 import CopyButton from '../components/CopyButton.jsx';
 import PageIntro from '../components/PageIntro.jsx';
+import ProposalForm from '../components/ProposalForm.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Title from '../components/Title.jsx';
 import { COMPANY, buildMailtoUrl, buildWhatsAppUrl } from '../content/company.js';
 
 export default function ContactPage() {
@@ -18,6 +20,19 @@ export default function ContactPage() {
   return (
     <>
       <PageIntro copy={copy} label={page.label} title={page.title} lead={page.subtitle} />
+
+      {/* Pedido de proposta */}
+      <section className="x-section x-soft">
+        <div className="container pf-grid">
+          <Reveal>
+            <Title className="x-h2">{copy.proposalForm.title}</Title>
+            <p className="x-lead pf-lead">{copy.proposalForm.text}</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ProposalForm copy={copy} />
+          </Reveal>
+        </div>
+      </section>
 
       {/* Canais */}
       <section className="x-section">
@@ -105,10 +120,10 @@ export default function ContactPage() {
       </section>
 
       {/* Perguntas frequentes */}
-      <section className="x-section x-soft">
+      <section className="x-section x-section-tight">
         <div className="container x-split">
           <Reveal>
-            <h2 className="x-h2">{page.faqTitle}</h2>
+            <Title className="x-h2">{page.faqTitle}</Title>
           </Reveal>
           <Reveal className="x-faq" delay={0.1}>
             {page.faq.map((item, i) => (

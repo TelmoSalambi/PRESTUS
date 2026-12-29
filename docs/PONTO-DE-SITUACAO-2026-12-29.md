@@ -16,6 +16,15 @@ Regras do desenho: `DESIGN.md`. Plano de origem: `PONTO-DE-SITUACAO-2026-12-28.m
 - **Contratação pública e Contactos:** botões para copiar. **Contactos:** mapa também para Luanda.
 - **404:** atalhos para quatro áreas.
 
+### Segunda parte do dia
+
+- **Menu Serviços** abre sozinho ao passar o rato, com as 10 áreas e a foto da área apontada.
+- **Mais movimento:** títulos palavra a palavra, passos que se empilham, áreas que se alargam, luz nos cartões,
+  contagem em «750 M», foto da área seguinte a crescer. Regras em `DESIGN.md`.
+- **Mapa de Angola** na página inicial e **pedido de proposta por passos** em Contactos e nas 10 áreas.
+- **Logística:** o cartão dizia a mesma coisa duas vezes; «Sedes» passou a «Cobertura: Sul e Centro-Norte».
+- Entre 861 e 1620 px o botão do WhatsApp mostra só o ícone, para não tapar conteúdo.
+
 ## Verificado
 
 Lint e build sem erros; todas as páginas PT e EN em 1440 e 390 px, mais 1024 e 320 px na página inicial; sem
@@ -28,10 +37,13 @@ Só no Chrome: **falta ver no Safari e no Firefox**, e num telemóvel real.
 2. As fotos dos banners de Empresa e Contratação pública são as que já existiam no site (geradas por IA).
 3. «As áreas mais procuradas» na 404 são as quatro primeiras da lista, não um dado medido.
 
+4. **Saúde:** o site apresenta o CAE 46493 como licença para vender produtos farmacêuticos. O CAE é um código de
+   actividade: confirmar que autorização existe mesmo e corrigir o texto se for preciso.
+5. **Limpeza:** os textos alternam «desinfestação» e «desinfeção», que são serviços diferentes. Confirmar quais presta.
+
 ## Por fazer
 
-- Do plano: mapa de Angola em SVG, «Pedir proposta» por passos, passagem de cor para a área seguinte, juntar
-  secções repetidas na página inicial. Da React Bits não foi copiado nenhum componente.
+- Do plano: juntar secções repetidas na página inicial. Da React Bits não foi copiado nenhum componente.
 - Fotografias reais e maiores: as actuais têm no máximo 1200 px (logística 730 px).
 - Alvará de fiscalização (99/FO/IRCOP/SC/2024) válido até **fev/2027**: tratar da renovação.
 - Domínio `prestus.ao`, depois auditoria de SEO antes de publicar.

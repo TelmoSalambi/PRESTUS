@@ -3,29 +3,25 @@
  * Landing page de cada área de atuação. Cada área tem a sua própria paleta
  * (src/content/serviceThemes.js), aplicada por variáveis CSS (--t-*) no wrapper.
  * Estrutura: banner com foto, texto e cartão de vidro com a habilitação → o que fazemos
- * (bento) → enquadramento → como trabalhamos → para começar + FAQ → CTA → área seguinte.
+ * (bento) → enquadramento → como trabalhamos → para começar + FAQ → pedido de proposta → área seguinte.
  * Movimento: Reveal, .rise (CSS) e parallax do banner; tudo parado com prefers-reduced-motion.
  */
 import { Link, useOutletContext } from 'react-router';
 import HeroMedia from '../components/HeroMedia.jsx';
+import NextArea from '../components/NextArea.jsx';
 import Picture from '../components/Picture.jsx';
+import ProcessSteps from '../components/ProcessSteps.jsx';
+import ProposalForm from '../components/ProposalForm.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Title from '../components/Title.jsx';
 import { buildMailtoUrl, buildWhatsAppUrl } from '../content/company.js';
 import { getRoutePath } from '../content/i18n.js';
 import { getServiceLanding } from '../content/serviceLanding.js';
-import { getServiceTheme, themeVars } from '../content/serviceThemes.js';
+import { themeVars } from '../content/serviceThemes.js';
 import { SERVICES } from '../content/services.js';
+import { trackSpotlight } from '../lib/spotlight.js';
 
 const pad = (n) => String(n).padStart(2, '0');
-
-/** Luz suave que segue o rato dentro do cartão apontado (só lê a posição; a cor vem do CSS) */
-function trackSpotlight(e) {
-  const card = e.target.closest('.lp-card');
-  if (!card) return;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty('--mx', `${e.clientX - box.left}px`);
-  card.style.setProperty('--my', `${e.clientY - box.top}px`);
-}
 
 function Arrow() {
   return (
@@ -53,7 +49,6 @@ export default function ServiceLanding({ serviceId }) {
   const total = SERVICES.length;
   const next = SERVICES[(index + 1) % total];
   const prev = SERVICES[(index - 1 + total) % total];
-  const nextTheme = getServiceTheme(next.id);
   const whatsappUrl = buildWhatsAppUrl(copy.whatsapp.serviceMessage(localized.title));
   const mailtoUrl = buildMailtoUrl(
     copy.email.serviceSubject(localized.title),
@@ -123,12 +118,12 @@ export default function ServiceLanding({ serviceId }) {
         <div className="container">
           <Reveal className="lp-head">
             <span className="lp-eyebrow">{t.scopeEyebrow}</span>
-            <h2 className="lp-h2">{t.scopeTitle}</h2>
+            <Title className="lp-h2">{t.scopeTitle}</Title>
             <p className="lp-lead">{localized.summary}</p>
           </Reveal>
           <ol className="lp-cards" onPointerMove={trackSpotlight}>
             {localized.deliverables.map((item, i) => (
-              <Reveal as="li" key={item} className="lp-card" delay={(i % 3) * 0.08}>
+              <Reveal as="li" key={item} className="lp-card" data-spot="" delay={(i % 3) * 0.08}>
                 <span className="lp-card-num">{pad(i + 1)}</span>
                 <p>{item}</p>
               </Reveal>
@@ -142,7 +137,7 @@ export default function ServiceLanding({ serviceId }) {
         <div className="container lp-split">
           <Reveal>
             <span className="lp-eyebrow">{t.frameworkEyebrow}</span>
-            <h2 className="lp-h2">{t.frameworkTitle}</h2>
+            <Title className="lp-h2">{t.frameworkTitle}</Title>
             <p className="lp-body">{localized.technicalScope}</p>
           </Reveal>
           <Reveal className="lp-licence" delay={0.12}>
@@ -154,28 +149,7 @@ export default function ServiceLanding({ serviceId }) {
 
       {/* 4. Como trabalhamos */}
       <section className="lp-section">
-        <div className="container">
-          <Reveal className="lp-head">
-            <span className="lp-eyebrow">{t.processEyebrow}</span>
-            <h2 className="lp-h2">{t.processTitle}</h2>
-          </Reveal>
-          <ol className="lp-steps">
-            <Reveal
-              as="span"
-              className="lp-steps-line"
-              aria-hidden="true"
-              from="scaleX(0)"
-              duration={1.3}
-            />
-            {copy.process.steps.map((step, i) => (
-              <Reveal as="li" key={step.step} className="lp-step" delay={0.15 + i * 0.12}>
-                <span className="lp-step-dot">{step.step}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+        <ProcessSteps process={copy.process} />
       </section>
 
       {/* 5. Para começar + FAQ */}
@@ -184,7 +158,7 @@ export default function ServiceLanding({ serviceId }) {
           <div className="container lp-split">
             <Reveal>
               <span className="lp-eyebrow">{t.needsEyebrow}</span>
-              <h2 className="lp-h2">{t.needsTitle}</h2>
+              <Title className="lp-h2">{t.needsTitle}</Title>
               <p className="lp-body">{t.needsText}</p>
               <ul className="lp-checks">
                 {landing.requirements.map((item) => (
@@ -194,7 +168,7 @@ export default function ServiceLanding({ serviceId }) {
             </Reveal>
             <Reveal delay={0.1}>
               <span className="lp-eyebrow">{t.faqEyebrow}</span>
-              <h2 className="lp-h2">{t.faqTitle}</h2>
+              <Title className="lp-h2">{t.faqTitle}</Title>
               <div className="lp-faq">
                 {landing.faq.map((item, i) => (
                   <details key={item.q} open={i === 0}>
@@ -211,53 +185,27 @@ export default function ServiceLanding({ serviceId }) {
         </section>
       )}
 
-      {/* 6. CTA */}
+      {/* 6. Pedido de proposta, já com a área escolhida */}
       <section className="lp-cta">
         <div className="lp-ambient" aria-hidden="true">
           <span className="lp-orb lp-orb-a" />
           <span className="lp-orb lp-orb-b" />
         </div>
-        <Reveal className="container lp-cta-inner">
-          <span className="lp-eyebrow">{t.finalEyebrow}</span>
-          <h2 className="lp-cta-title">{localized.ctaLabel}</h2>
-          <p>{t.finalText}</p>
-          <div className="lp-actions lp-actions-center">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lp-btn lp-btn-primary"
-            >
-              <span>{copy.cta.whatsappCta}</span>
-              <Arrow />
-            </a>
-            <a href={mailtoUrl} className="lp-btn lp-btn-glass">
-              {copy.cta.emailCta}
-            </a>
-          </div>
-        </Reveal>
+        <div className="container pf-grid">
+          <Reveal>
+            <span className="lp-eyebrow">{t.finalEyebrow}</span>
+            <Title className="lp-cta-title">{localized.ctaLabel}</Title>
+            <p>{copy.proposalForm.text}</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ProposalForm key={service.id} copy={copy} serviceId={service.id} />
+          </Reveal>
+        </div>
       </section>
 
-      {/* 7. Área seguinte (já na cor da próxima área) */}
+      {/* 7. Área seguinte: a foto dela cresce até às margens */}
       <nav className="lp-next" aria-label={t.allAreas}>
-        <Link
-          to={getRoutePath('serviceDetail', lang, next.id)}
-          className="lp-next-link"
-          rel="next"
-          style={{
-            '--n-deep': nextTheme.deep,
-            '--n-accent': nextTheme.accent,
-            '--n-glow': nextTheme.glow,
-          }}
-        >
-          <span className="container lp-next-inner">
-            <span className="lp-next-label">{t.next}</span>
-            <span className="lp-next-title">
-              {next[lang].shortTitle}
-              <Arrow />
-            </span>
-          </span>
-        </Link>
+        <NextArea key={next.id} service={next} lang={lang} label={t.next} />
         <div className="container lp-next-row">
           <Link to={getRoutePath('serviceDetail', lang, prev.id)} rel="prev">
             ← {prev[lang].shortTitle}

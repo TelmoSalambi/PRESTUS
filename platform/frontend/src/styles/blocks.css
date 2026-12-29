@@ -1,0 +1,802 @@
+/* =============================================================================
+   Blocos com movimento: pré-visualização no menu, luz do rato, passos empilhados,
+   áreas que se alargam, mapa de Angola, pedido de proposta e área seguinte.
+   ========================================================================== */
+
+.word {
+  display: inline-block;
+}
+
+[data-reveal='wait'] .word {
+  will-change: transform, opacity;
+}
+
+/* ---------- Menu: lista das áreas com fotografia ---------- */
+.nav-dropdown-panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 1.25rem;
+  width: min(860px, 92vw);
+}
+
+/* Ponte invisível entre o botão e a lista, para o rato não «cair» no intervalo */
+.nav-dropdown-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 24px;
+}
+
+.nav-dropdown-link {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.nav-dropdown-link::before {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.nav-dropdown-link:hover {
+  transform: translateX(4px);
+}
+
+.nav-dropdown-link:hover::before {
+  transform: scale(1.6);
+}
+
+.nav-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 290px;
+  border-radius: 18px;
+  background: var(--a-deep);
+  color: #fff;
+  animation: preview-in 0.45s var(--ease-out);
+}
+
+.nav-preview picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.nav-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+  animation: preview-zoom 1.2s var(--ease-out);
+}
+
+.nav-preview-text {
+  width: 100%;
+  padding: 4rem 1.1rem 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  background: linear-gradient(0deg, var(--a-deep) 45%, transparent);
+}
+
+.nav-preview-text strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--a-accent);
+}
+
+@keyframes preview-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes preview-zoom {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+/* ---------- Luz que segue o rato ---------- */
+[data-spot] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+[data-spot]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--spot, var(--t-accent)) 30%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.hm-lic-card {
+  --spot: #ef3b45;
+}
+
+@media (hover: hover) {
+  [data-spot]:hover::before {
+    opacity: 1;
+  }
+  .hm-why-item .hm-why-icon {
+    transition: transform 0.5s var(--ease-out);
+  }
+  .hm-why-item:hover .hm-why-icon {
+    transform: translateY(-4px) scale(1.12);
+  }
+  .hm-sector h3,
+  .lp-card p {
+    transition: transform 0.45s var(--ease-out);
+  }
+  .hm-sector:hover h3,
+  .lp-card:hover p {
+    transform: translateX(6px);
+  }
+}
+
+/* Cantos iguais em toda a página */
+.hm-area-link,
+.hm-sector,
+.hm-lic-card,
+.hm-office {
+  border-radius: 22px;
+}
+
+.hm-about-img {
+  border-radius: 22px;
+}
+
+.hm-about-badge {
+  border-radius: 14px;
+}
+
+.hm-why {
+  overflow: hidden;
+  border: 1px solid var(--x-line);
+  border-radius: 22px;
+}
+
+.hm-why-item {
+  margin: 0 -1px -1px 0;
+}
+
+/* ---------- As 10 áreas: a que está debaixo do rato alarga-se ---------- */
+@media (min-width: 1025px) and (hover: hover) {
+  .hm-areas {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .hm-area {
+    flex: 1 1 21%;
+    min-width: 0;
+    transition: flex-grow 0.6s var(--ease-out);
+  }
+  .hm-area-lg {
+    flex-basis: 40%;
+  }
+  .hm-area:hover,
+  .hm-area:focus-within {
+    flex-grow: 9;
+  }
+  .hm-area-lg:hover,
+  .hm-area-lg:focus-within {
+    flex-grow: 3;
+  }
+}
+
+/* ---------- Passos: cartões que se empilham ---------- */
+.st {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.st-head {
+  position: sticky;
+  top: 130px;
+}
+
+.st-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.st-card {
+  position: sticky;
+  top: calc(110px + var(--i) * 22px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: end;
+  min-height: 250px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 26px;
+  color: #11131a;
+  background: color-mix(in oklab, var(--t-accent) 12%, #fff);
+  box-shadow: 0 -14px 34px -22px rgba(10, 14, 30, 0.45);
+}
+
+.st-card:nth-child(2) {
+  background: color-mix(in oklab, var(--t-accent) 30%, #fff);
+}
+
+.st-card:nth-child(3) {
+  color: var(--t-ink);
+  background: var(--t-accent);
+}
+
+.st-card:nth-child(4) {
+  color: #fff;
+  background: var(--t-deep);
+}
+
+.st-num {
+  align-self: start;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.st-card h3 {
+  font-size: clamp(1.35rem, 1rem + 1.2vw, 1.9rem);
+}
+
+.st-card p {
+  margin-top: 0.6rem;
+  max-width: 40ch;
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .st {
+    grid-template-columns: 1fr;
+  }
+  .st-head {
+    position: static;
+  }
+  .st-card {
+    top: calc(92px + var(--i) * 14px);
+    min-height: 210px;
+  }
+}
+
+/* ---------- Mapa de Angola ---------- */
+.hm-offices {
+  grid-template-columns: 5fr 7fr;
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.hm-map {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.am {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.am-land {
+  fill: color-mix(in oklab, var(--t-deep) 9%, #fff);
+  stroke: var(--t-deep);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.am-route {
+  fill: none;
+  stroke: var(--t-deep);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+.am-dot {
+  fill: var(--t-accent);
+  stroke: var(--t-deep);
+  stroke-width: 2;
+  transition: r 0.4s var(--ease-out);
+}
+
+.am-pulse {
+  fill: var(--t-accent);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.am text {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--t-deep);
+}
+
+.hm-offices:has(.hm-office:nth-child(2):hover) .am-lubango .am-dot,
+.hm-offices:has(.hm-office:nth-child(3):hover) .am-luanda .am-dot {
+  r: 9px;
+}
+
+@media (hover: hover) {
+  .hm-office {
+    transition:
+      transform 0.45s var(--ease-out),
+      box-shadow 0.45s var(--ease-out);
+  }
+  .hm-office:hover {
+    transform: translateX(8px);
+    box-shadow: 0 24px 50px -30px rgba(10, 14, 30, 0.5);
+  }
+}
+
+@media (max-width: 860px) {
+  .hm-offices {
+    grid-template-columns: 1fr;
+  }
+  .hm-map {
+    grid-row: auto;
+    width: min(320px, 82vw);
+    margin: 0 auto 1rem;
+  }
+}
+
+/* ---------- Pedido de proposta ---------- */
+.pf-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.pf-lead {
+  margin-top: 1.25rem;
+}
+
+.pf {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid #dfe1e6;
+  border-radius: 28px;
+  text-align: left;
+  color: #11131a;
+  background: #fff;
+}
+
+.pf-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.pf-steps li {
+  position: relative;
+  padding-top: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5b616d;
+}
+
+.pf-steps li::before,
+.pf-steps li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 4px;
+  background: #e3e5ea;
+}
+
+.pf-steps li::after {
+  background: var(--t-deep);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.pf-steps .is-done {
+  color: #11131a;
+}
+
+.pf-steps .is-done::after {
+  transform: none;
+}
+
+.pf-panel h3 {
+  margin-block: 1.75rem 1.25rem;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem);
+  outline: none;
+}
+
+.pf-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pf-areas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0 1.1rem;
+  border: 1.5px solid #cfd2d9;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    transform 0.3s var(--ease-out),
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.pf-areas button::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.pf-areas button:hover,
+.pf-areas button[aria-pressed='true'] {
+  color: #fff;
+  border-color: var(--t-deep);
+  background: var(--t-deep);
+}
+
+.pf-areas button:hover {
+  transform: translateY(-2px);
+}
+
+.pf form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1rem;
+}
+
+.pf-field:first-child,
+.pf-entity,
+.pf form .pf-nav {
+  grid-column: 1 / -1;
+}
+
+.pf label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.pf label span {
+  font-weight: 400;
+  color: #5b616d;
+}
+
+.pf input,
+.pf textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #8d939e;
+  border-radius: 14px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  resize: vertical;
+}
+
+.pf :is(input, textarea, button, a):focus-visible {
+  outline: 3px solid var(--t-deep);
+  outline-offset: 2px;
+}
+
+.pf [aria-invalid='true'] {
+  border-color: #b3141d;
+}
+
+.pf .pf-error {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b3141d;
+}
+
+.pf-hint {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #5b616d;
+}
+
+.pf-hint li {
+  padding-left: 1rem;
+  text-indent: -0.75rem;
+}
+
+.pf-hint li::before {
+  content: '· ';
+  font-weight: 800;
+}
+
+.pf-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.pf-next {
+  margin-left: auto;
+  color: #fff;
+  background: var(--t-deep);
+}
+
+.pf-nav .x-btn-outline {
+  margin-left: auto;
+  color: #11131a;
+  border-color: #11131a;
+}
+
+.pf-nav .x-btn-outline:hover {
+  color: #fff;
+}
+
+.pf-nav .x-btn-outline + .pf-next {
+  margin-left: 0;
+}
+
+.pf-wa {
+  background: var(--whatsapp-dark);
+}
+
+.pf-back {
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.pf-review {
+  margin-bottom: 1.5rem;
+}
+
+.pf-review > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.25rem 1rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid #e3e5ea;
+}
+
+.pf-review dt {
+  color: #5b616d;
+}
+
+.pf-review dd {
+  font-weight: 600;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.pf .pf-note {
+  margin-top: 1.1rem;
+  max-width: none;
+  font-size: 0.85rem;
+  color: #5b616d;
+}
+
+@media (max-width: 860px) {
+  .pf-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .pf form,
+  .pf-review > div {
+    grid-template-columns: 1fr;
+  }
+  .pf-nav .x-btn {
+    width: 100%;
+    margin-left: 0;
+  }
+  .pf-nav {
+    flex-direction: column-reverse;
+  }
+}
+
+/* ---------- Área seguinte ---------- */
+.na {
+  display: block;
+  color: #fff;
+  background: #fff;
+}
+
+.na-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(440px, 74svh, 720px);
+  background: var(--n-deep);
+}
+
+.na-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.na-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 30%;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.na-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    var(--n-deep) 12%,
+    color-mix(in oklab, var(--n-deep) 86%, transparent) 55%,
+    color-mix(in oklab, var(--n-deep) 12%, transparent) 90%
+  );
+}
+
+.na-text {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.6rem 1.5rem;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.na-label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  color: #fff;
+}
+
+.na-title {
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.3rem + 3.4vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.na-sub {
+  grid-column: 1;
+  max-width: 44ch;
+  font-size: var(--text-lg);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.na-go {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 7vw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--n-deep);
+  background: var(--n-accent);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.na:focus-visible .na-frame {
+  outline: 4px solid var(--n-accent);
+  outline-offset: -8px;
+}
+
+@media (hover: hover) {
+  .na:hover .na-photo img {
+    transform: scale(1.05);
+  }
+  .na:hover .na-go {
+    transform: translateX(8px) scale(1.06);
+  }
+}
+
+/* ---------- Movimento contínuo e entradas ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pf-panel > * {
+    animation: rise-in 0.55s var(--ease-out) backwards;
+  }
+  .pf-panel > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .am-pulse {
+    animation: map-pulse 2.6s var(--ease-out) infinite;
+  }
+  .am-lubango .am-pulse {
+    animation-delay: 1.3s;
+  }
+  .am-route {
+    animation: map-route 5.2s ease-in-out infinite;
+  }
+  details[open] > p {
+    animation: rise-in 0.45s var(--ease-out);
+  }
+}
+
+@keyframes map-pulse {
+  from {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.2);
+  }
+}
+
+@keyframes map-route {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+/* ---------- Acertos ---------- */
+.hm-area-num {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--a-deep);
+}
+
+.lp-cta-title {
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.7rem);
+}
+
+/* Só há espaço ao lado do conteúdo para o botão com texto em ecrãs largos */
+@media (min-width: 861px) and (max-width: 1620px) {
+  .fab-whatsapp {
+    width: 52px;
+    height: 52px;
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .fab-whatsapp-label {
+    display: none;
+  }
+}

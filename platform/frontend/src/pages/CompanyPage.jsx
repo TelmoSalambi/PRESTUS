@@ -8,6 +8,7 @@ import CtaBand from '../components/CtaBand.jsx';
 import PageIntro from '../components/PageIntro.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Title from '../components/Title.jsx';
 import { COMPANY } from '../content/company.js';
 
 export default function CompanyPage() {
@@ -82,7 +83,7 @@ export default function CompanyPage() {
       <section className="x-section x-dark">
         <div className="container">
           <Reveal className="x-head">
-            <h2 className="x-h2">{page.principlesTitle}</h2>
+            <Title className="x-h2">{page.principlesTitle}</Title>
           </Reveal>
           <div className="x-cols">
             {page.principles.map((item, i) => (
@@ -97,20 +98,14 @@ export default function CompanyPage() {
 
       {/* Como trabalhamos */}
       <section className="x-section">
-        <div className="container">
-          <Reveal className="x-head">
-            <p className="x-label">{copy.process.label}</p>
-            <h2 className="x-h2">{copy.process.title}</h2>
-          </Reveal>
-          <ProcessSteps steps={copy.process.steps} />
-        </div>
+        <ProcessSteps process={copy.process} />
       </section>
 
       {/* Onde estamos */}
       <section className="x-section x-soft">
         <div className="container">
           <Reveal className="x-head x-head-split">
-            <h2 className="x-h2">{page.presenceTitle}</h2>
+            <Title className="x-h2">{page.presenceTitle}</Title>
             <p className="x-lead">{page.presenceText}</p>
           </Reveal>
           <div className="x-cols">

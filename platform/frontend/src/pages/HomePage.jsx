@@ -8,16 +8,20 @@
  *  5. para quem trabalhamos    10. perguntas frequentes → contacto final
  */
 import { Link, useOutletContext } from 'react-router';
+import AngolaMap from '../components/AngolaMap.jsx';
+import CountUp from '../components/CountUp.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import HeroMedia from '../components/HeroMedia.jsx';
 import Picture from '../components/Picture.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Title from '../components/Title.jsx';
 import imagesManifest from '../content/images.json';
 import { COMPANY, buildWhatsAppUrl } from '../content/company.js';
 import { getRoutePath } from '../content/i18n.js';
 import { getServiceTheme } from '../content/serviceThemes.js';
 import { SERVICES } from '../content/services.js';
+import { trackSpotlight } from '../lib/spotlight.js';
 
 // Até este ponto de quebra usa-se o banner vertical (desenho do dono para telemóvel).
 const BANNER_MOBILE_QUERY = '(max-width: 860px)';
@@ -76,6 +80,28 @@ const Check = () => (
       d="M5 12.5l4.5 4.5L19 7.5"
       stroke="currentColor"
       strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** Um ícone por razão, pela ordem dos textos: habilitação, responsável, rapidez, terreno, papéis, preço */
+const WHY_ICONS = [
+  'M12 3l7 3v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6zM9 12l2.200 2.200L15.200 10',
+  'M12 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM5 20c.6-3.600 3.400-5.500 7-5.500s6.400 1.900 7 5.500',
+  'M12 21a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17zM12 8v4.500l3 2M9.500 2h5',
+  'M12 21c4.300-4.200 6.500-7.700 6.500-10.700a6.500 6.500 0 0 0-13 0C5.500 13.300 7.700 16.800 12 21zM12 12.500a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z',
+  'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
+  'M4 12V5a1 1 0 0 1 1-1h7l8 8-8 8zM8.500 8.500h.01',
+];
+
+const WhyIcon = ({ d }) => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path
+      d={d}
+      stroke="currentColor"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
@@ -154,7 +180,7 @@ export default function HomePage() {
       <section className="x-section">
         <div className="container">
           <div className="hm-about">
-            <Reveal className="hm-about-media">
+            <Reveal className="hm-about-media" mask>
               <Picture
                 slug="quem-somos"
                 alt={about.imageAlt}
@@ -165,7 +191,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal className="hm-about-text" delay={0.1}>
               <p className="x-label">{about.label}</p>
-              <h2 className="x-h2">{about.title}</h2>
+              <Title className="x-h2">{about.title}</Title>
               {about.paragraphs.map((p) => (
                 <p key={p} className="x-body">
                   {p}
@@ -189,7 +215,7 @@ export default function HomePage() {
           <dl className="hm-numbers">
             {numbers.map((item, i) => (
               <Reveal key={item.value} className="hm-number" delay={i * 0.08}>
-                <dt>{item.value}</dt>
+                <dt>{item.value === '750 M' ? <CountUp value={item.value} /> : item.value}</dt>
                 <dd>{item.label}</dd>
               </Reveal>
             ))}
@@ -203,7 +229,7 @@ export default function HomePage() {
           <Reveal className="x-head x-head-split">
             <div>
               <p className="x-label">{areas.label}</p>
-              <h2 className="x-h2">{areas.title}</h2>
+              <Title className="x-h2">{areas.title}</Title>
             </div>
             <p className="x-lead">{areas.text}</p>
           </Reveal>
@@ -269,11 +295,11 @@ export default function HomePage() {
         <div className="container">
           <Reveal className="x-head">
             <p className="x-label">{sectors.label}</p>
-            <h2 className="x-h2">{sectors.title}</h2>
+            <Title className="x-h2">{sectors.title}</Title>
           </Reveal>
-          <ol className="hm-sector-grid">
+          <ol className="hm-sector-grid" onPointerMove={trackSpotlight}>
             {sectors.items.map((item, i) => (
-              <Reveal as="li" key={item.title} className="hm-sector" delay={i * 0.08}>
+              <Reveal as="li" key={item.title} className="hm-sector" data-spot="" delay={i * 0.08}>
                 <span className="hm-sector-num">{pad(i + 1)}</span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
@@ -289,15 +315,21 @@ export default function HomePage() {
           <Reveal className="x-head x-head-split">
             <div>
               <p className="x-label">{why.label}</p>
-              <h2 className="x-h2">{why.title}</h2>
+              <Title className="x-h2">{why.title}</Title>
             </div>
             <p className="x-lead">{copy.home.statement.text}</p>
           </Reveal>
-          <ul className="hm-why">
+          <ul className="hm-why" onPointerMove={trackSpotlight}>
             {why.items.map((item, i) => (
-              <Reveal as="li" key={item.title} className="hm-why-item" delay={(i % 3) * 0.08}>
+              <Reveal
+                as="li"
+                key={item.title}
+                className="hm-why-item"
+                data-spot=""
+                delay={(i % 3) * 0.08}
+              >
                 <span className="hm-why-icon" aria-hidden="true">
-                  <Check />
+                  <WhyIcon d={WHY_ICONS[i]} />
                 </span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
@@ -309,13 +341,7 @@ export default function HomePage() {
 
       {/* 7. Como trabalhamos */}
       <section className="x-section x-soft">
-        <div className="container">
-          <Reveal className="x-head">
-            <p className="x-label">{copy.process.label}</p>
-            <h2 className="x-h2">{copy.process.title}</h2>
-          </Reveal>
-          <ProcessSteps steps={copy.process.steps} />
-        </div>
+        <ProcessSteps process={copy.process} />
       </section>
 
       {/* 8. Contratação pública: alvarás e registos */}
@@ -324,7 +350,7 @@ export default function HomePage() {
           <div className="hm-proc-inner">
             <Reveal>
               <p className="x-label">{procurement.label}</p>
-              <h2 className="hm-proc-title">{procurement.title}</h2>
+              <Title className="hm-proc-title">{procurement.title}</Title>
             </Reveal>
             <Reveal delay={0.1} className="hm-proc-side">
               <p>{procurement.text}</p>
@@ -345,9 +371,9 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <ul className="hm-lic">
+          <ul className="hm-lic" onPointerMove={trackSpotlight}>
             {licences.map((lic, i) => (
-              <Reveal as="li" key={lic.title} className="hm-lic-card" delay={i * 0.07}>
+              <Reveal as="li" key={lic.title} className="hm-lic-card" data-spot="" delay={i * 0.07}>
                 <span className="hm-lic-status">{lic.validity}</span>
                 <h3>{lic.title}</h3>
                 <p className="hm-lic-num">{lic.number}</p>
@@ -365,11 +391,14 @@ export default function HomePage() {
           <Reveal className="x-head x-head-split">
             <div>
               <p className="x-label">{presence.label}</p>
-              <h2 className="x-h2">{presence.title}</h2>
+              <Title className="x-h2">{presence.title}</Title>
             </div>
             <p className="x-lead">{presence.text}</p>
           </Reveal>
           <div className="hm-offices">
+            <Reveal className="hm-map">
+              <AngolaMap label={presence.mapLabel} />
+            </Reveal>
             <Reveal className="hm-office">
               <p className="hm-office-tag">{presence.hq}</p>
               <dl>
@@ -423,7 +452,7 @@ export default function HomePage() {
         <div className="container x-split">
           <Reveal>
             <p className="x-label">{faq.label}</p>
-            <h2 className="x-h2">{faq.title}</h2>
+            <Title className="x-h2">{faq.title}</Title>
             <Link to={copy.routes.contact} className="x-link">
               {faq.more} →
             </Link>

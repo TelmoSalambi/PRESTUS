@@ -7,6 +7,7 @@ import { useOutletContext } from 'react-router';
 import CopyButton from '../components/CopyButton.jsx';
 import PageIntro from '../components/PageIntro.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Title from '../components/Title.jsx';
 import { COMPANY, PORTFOLIO_FILE, buildWhatsAppUrl } from '../content/company.js';
 
 export default function ProcurementPage() {
@@ -42,7 +43,7 @@ export default function ProcurementPage() {
       <section className="x-section">
         <div className="container">
           <Reveal className="x-head">
-            <h2 className="x-h2">{page.licencesTitle}</h2>
+            <Title className="x-h2">{page.licencesTitle}</Title>
           </Reveal>
           <ol className="x-docs">
             {page.licences.map((item, i) => (
@@ -74,7 +75,7 @@ export default function ProcurementPage() {
       <section className="x-section x-soft">
         <div className="container">
           <Reveal className="x-head">
-            <h2 className="x-h2">{page.complianceTitle}</h2>
+            <Title className="x-h2">{page.complianceTitle}</Title>
           </Reveal>
           <div className="x-cols">
             {page.compliance.map((item, i) => (
@@ -89,7 +90,7 @@ export default function ProcurementPage() {
 
       <section className="cb">
         <Reveal className="container cb-inner">
-          <h2 className="cb-title">{page.dossierTitle}</h2>
+          <Title className="cb-title">{page.dossierTitle}</Title>
           <p className="cb-text">{page.dossierText}</p>
           <div className="cb-actions">
             <a

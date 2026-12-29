@@ -352,7 +352,7 @@ export const SERVICE_LANDING = {
 
   logistica: {
     pt: {
-      facts: supplyFacts('pt', [{ label: 'Sedes', value: 'Lubango & Belas' }]),
+      facts: supplyFacts('pt', [{ label: 'Cobertura', value: 'Sul e Centro-Norte' }]),
       requirements: [
         'Tipo e volume de carga',
         'Origem, destino e datas pretendidas',
@@ -371,7 +371,7 @@ export const SERVICE_LANDING = {
       ],
     },
     en: {
-      facts: supplyFacts('en', [{ label: 'Offices', value: 'Lubango & Belas' }]),
+      facts: supplyFacts('en', [{ label: 'Coverage', value: 'South & Centre-North' }]),
       requirements: [
         'Type and volume of cargo',
         'Origin, destination and target dates',

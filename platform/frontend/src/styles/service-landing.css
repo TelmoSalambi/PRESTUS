@@ -334,58 +334,6 @@
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* ---------- 5. Passos ---------- */
-.lp-steps {
-  position: relative;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-.lp-steps-line {
-  position: absolute;
-  top: 1.4rem;
-  left: 1.4rem;
-  right: 1.4rem;
-  height: 2px;
-  background: linear-gradient(90deg, var(--t-accent), var(--t-glow));
-  transform-origin: left center;
-}
-
-.lp-step {
-  position: relative;
-}
-
-.lp-step-dot {
-  display: grid;
-  place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  border-radius: 50%;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--t-ink);
-  background: var(--t-accent);
-  box-shadow:
-    0 0 0 8px #fff,
-    0 0 0 9px var(--t-line);
-}
-
-.lp-step h3 {
-  margin-top: 1.5rem;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.25;
-}
-
-.lp-step p {
-  margin-top: 0.7rem;
-  color: #545a68;
-  line-height: 1.6;
-}
-
 /* ---------- 6. Requisitos + FAQ ---------- */
 .lp-checks {
   list-style: none;
@@ -508,14 +456,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(5.5rem, 12vw, 10rem);
-  text-align: center;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
   color: #fff;
   background: var(--t-deep);
-}
-
-.lp-cta-inner {
-  max-width: 900px;
 }
 
 .lp-cta .lp-eyebrow {
@@ -533,85 +476,13 @@
 }
 
 .lp-cta p {
-  margin: 1.25rem auto 0;
+  margin-top: 1.25rem;
   max-width: 52ch;
   font-size: var(--text-lg);
   color: rgba(255, 255, 255, 0.78);
 }
 
 /* ---------- 8. Área seguinte ---------- */
-.lp-next-link {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  color: #fff;
-  text-decoration: none;
-  background: var(--n-deep);
-}
-
-.lp-next-link::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, var(--n-accent), var(--n-glow));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.7s var(--ease-out);
-}
-
-.lp-next-inner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
-}
-
-.lp-next-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--n-accent);
-  transition: color 0.4s var(--ease-out);
-}
-
-.lp-next-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 1.3rem + 3vw, 4rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-}
-
-.lp-next-title svg {
-  width: clamp(1.6rem, 3vw, 2.6rem);
-  height: auto;
-  transition: transform 0.5s var(--ease-out);
-}
-
-@media (hover: hover) {
-  .lp-next-link:hover::before {
-    transform: scaleX(1);
-  }
-  .lp-next-link:hover .lp-next-label {
-    color: rgba(0, 0, 0, 0.65);
-  }
-  .lp-next-link:hover .lp-next-title {
-    color: #0b0b0f;
-  }
-  .lp-next-link:hover .lp-next-title svg {
-    transform: translateX(10px);
-  }
-}
-
-.lp-next-link:focus-visible {
-  outline: 3px solid var(--n-accent);
-  outline-offset: -3px;
-}
-
 .lp-next-row {
   display: flex;
   justify-content: space-between;
@@ -665,15 +536,6 @@
 }
 
 /* ---------- Responsivo ---------- */
-@media (max-width: 1024px) {
-  .lp-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 3rem;
-  }
-  .lp-steps-line {
-    display: none;
-  }
-}
 
 @media (max-width: 760px) {
   .lp-btn {
@@ -681,8 +543,7 @@
     justify-content: center;
   }
   .lp-split,
-  .lp-cards,
-  .lp-steps {
+  .lp-cards {
     grid-template-columns: 1fr;
   }
   .lp-next-row {

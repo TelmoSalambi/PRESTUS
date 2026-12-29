@@ -1,20 +1,30 @@
 /**
  * src/components/ProcessSteps.jsx
- * Os quatro passos de trabalho, ligados por uma linha que se desenha ao entrar no ecrã.
+ * «Como trabalhamos»: o título fica preso à esquerda e os quatro cartões empilham-se uns
+ * sobre os outros ao descer a página (position: sticky, sem JavaScript).
  */
-import Reveal from './Reveal.jsx';
+import Title from './Title.jsx';
 
-export default function ProcessSteps({ steps }) {
+export default function ProcessSteps({ process }) {
   return (
-    <ol className="ps">
-      <Reveal as="span" className="ps-line" aria-hidden="true" from="scaleX(0)" duration={1.3} />
-      {steps.map((step, i) => (
-        <Reveal as="li" key={step.step} className="ps-step" delay={0.12 + i * 0.1}>
-          <span className="ps-dot">{step.step}</span>
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
-        </Reveal>
-      ))}
-    </ol>
+    <div className="container st">
+      <div className="st-head">
+        <p className="x-label">{process.label}</p>
+        <Title className="x-h2">{process.title}</Title>
+      </div>
+      <ol className="st-list">
+        {process.steps.map((step, i) => (
+          <li key={step.step} className="st-card" style={{ '--i': i }}>
+            <span className="st-num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

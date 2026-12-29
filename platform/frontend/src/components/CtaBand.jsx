@@ -4,13 +4,14 @@
  */
 import { PORTFOLIO_FILE, buildMailtoUrl, buildWhatsAppUrl } from '../content/company.js';
 import Reveal from './Reveal.jsx';
+import Title from './Title.jsx';
 
 export default function CtaBand({ copy, title, text }) {
   const { cta } = copy;
   return (
     <section className="cb">
       <Reveal className="container cb-inner">
-        <h2 className="cb-title">{title ?? cta.title}</h2>
+        <Title className="cb-title">{title ?? cta.title}</Title>
         <p className="cb-text">{text ?? cta.text}</p>
         <div className="cb-actions">
           <a

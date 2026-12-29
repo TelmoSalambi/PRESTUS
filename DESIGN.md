@@ -50,8 +50,21 @@ Código próprio; a Liquid Glass UI é só referência de aspecto.
   está abaixo do ecrã, depois de o JavaScript arrancar.
 - **Parallax:** `HeroMedia`, 90 px no máximo, só na foto do banner.
 - **Menu:** uma lente desliza até ao item activo ou apontado.
-- **Blocos do bento:** luz suave que segue o rato.
+- **Lista das áreas:** abre ao passar o rato em «Serviços», com a foto da área apontada. Com o teclado ou o dedo,
+  abre ao carregar. Escape fecha.
+- **Títulos de secção:** `Title`, as palavras sobem uma a uma.
+- **Cartões com `data-spot`:** luz suave que segue o rato (`lib/spotlight.js`).
+- **Como trabalhamos:** `ProcessSteps`, quatro cartões que se empilham (`position: sticky`, sem JavaScript).
+- **Áreas na página inicial:** a que está debaixo do rato alarga-se (só a partir de 1025 px).
+- **Área seguinte:** `NextArea`, a foto cresce até às margens ao descer a página.
+- **Contagem:** `CountUp`, só em «750 M». Nunca em números de alvará, registo ou NIF.
+- **Mapa de Angola:** `AngolaMap`, contorno simplificado da Natural Earth (domínio público).
 - Tudo parado com `prefers-reduced-motion`. No máximo um efeito forte por ecrã.
+
+## Pedido de proposta
+
+`ProposalForm`, em Contactos (três passos) e no fim de cada área (dois, com a área já escolhida). Não envia nem
+guarda dados: abre o WhatsApp ou o e-mail do visitante com a mensagem escrita.
 
 ## Telemóvel
 

@@ -5,6 +5,7 @@ import { buildWhatsAppUrl } from '../content/company.js';
 import { getRoutePath } from '../content/i18n.js';
 import { getServiceTheme } from '../content/serviceThemes.js';
 import { SERVICES } from '../content/services.js';
+import Picture from './Picture.jsx';
 
 const NAV_KEYS = ['home', 'company', 'services', 'procurement', 'contact'];
 
@@ -39,6 +40,8 @@ function placeLens(nav, link) {
 
 /**
  * Cabeçalho em cápsula de vidro, por cima do banner; mais opaco ao fazer scroll.
+ * A lista das áreas abre ao passar o rato em «Serviços» (com o teclado ou o dedo, ao carregar)
+ * e mostra a fotografia da área apontada.
  * No menu do computador, uma lente de vidro desliza até à página activa ou ao item apontado.
  */
 export default function Header({ copy, lang, alternate }) {
@@ -47,7 +50,9 @@ export default function Header({ copy, lang, alternate }) {
   const [scrolled, setScrolled] = useState(false);
   const [areasOpen, setAreasOpen] = useState(false);
   const [drawerAreasOpen, setDrawerAreasOpen] = useState(false);
+  const [previewId, setPreviewId] = useState(null);
   const dropdownRef = useRef(null);
+  const hoverTimer = useRef(0);
   const navRef = useRef(null);
 
   const servicesActive =
@@ -60,6 +65,25 @@ export default function Header({ copy, lang, alternate }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  // Só o rato abre ao passar; uma pequena espera a fechar perdoa desvios do ponteiro.
+  const hoverAreas = (open) => (e) => {
+    if (e.pointerType !== 'mouse') return;
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setAreasOpen(open), open ? 60 : 260);
+  };
+  const closeAreas = () => {
+    window.clearTimeout(hoverTimer.current);
+    setAreasOpen(false);
+  };
+  const preview =
+    SERVICES.find((service) => service.id === previewId) ??
+    SERVICES.find(
+      (service) => location.pathname === getRoutePath('serviceDetail', lang, service.id),
+    ) ??
+    SERVICES[0];
 
   // Lente do menu: mede o item activo depois de cada navegação e quando a largura muda.
   useEffect(() => {
@@ -139,13 +163,20 @@ export default function Header({ copy, lang, alternate }) {
                   key={key}
                   ref={dropdownRef}
                   className={`nav-dropdown${areasOpen ? ' is-open' : ''}`}
+                  onPointerEnter={hoverAreas(true)}
+                  onPointerLeave={hoverAreas(false)}
                 >
                   <button
                     type="button"
                     className={`nav-link nav-dropdown-trigger${servicesActive ? ' is-active' : ''}`}
                     aria-expanded={areasOpen}
                     aria-controls="areas-menu"
-                    onClick={() => setAreasOpen((open) => !open)}
+                    onClick={(e) => {
+                      // detail 0 = teclado; com o rato a lista já abriu ao passar.
+                      const mouse = e.detail > 0 && e.nativeEvent.pointerType === 'mouse';
+                      window.clearTimeout(hoverTimer.current);
+                      setAreasOpen((open) => mouse || !open);
+                    }}
                   >
                     {copy.nav.services}
                     <Chevron />
@@ -157,30 +188,57 @@ export default function Header({ copy, lang, alternate }) {
                     hidden={!areasOpen}
                     aria-label={copy.nav.areasMenu}
                   >
-                    <ul className="nav-dropdown-grid">
-                      {SERVICES.map((service, i) => (
-                        <li key={service.id} style={{ '--i': i }}>
-                          <NavLink
-                            to={getRoutePath('serviceDetail', lang, service.id)}
-                            className={({ isActive }) =>
-                              `nav-dropdown-link${isActive ? ' is-active' : ''}`
-                            }
-                            style={{ '--dot': getServiceTheme(service.id).accent }}
-                            onClick={() => setAreasOpen(false)}
+                    <div className="nav-dropdown-list">
+                      <ul className="nav-dropdown-grid">
+                        {SERVICES.map((service, i) => (
+                          <li
+                            key={service.id}
+                            style={{ '--i': i }}
+                            onPointerEnter={() => setPreviewId(service.id)}
+                            onFocus={() => setPreviewId(service.id)}
                           >
-                            {service[lang].shortTitle}
-                          </NavLink>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link
-                      to={copy.routes.services}
-                      className="nav-dropdown-all"
-                      onClick={() => setAreasOpen(false)}
-                    >
-                      {copy.nav.allAreas}
-                      <span aria-hidden="true">→</span>
-                    </Link>
+                            <NavLink
+                              to={getRoutePath('serviceDetail', lang, service.id)}
+                              className={({ isActive }) =>
+                                `nav-dropdown-link${isActive ? ' is-active' : ''}`
+                              }
+                              style={{ '--dot': getServiceTheme(service.id).accent }}
+                              onClick={closeAreas}
+                            >
+                              {service[lang].shortTitle}
+                            </NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link
+                        to={copy.routes.services}
+                        className="nav-dropdown-all"
+                        onClick={closeAreas}
+                      >
+                        {copy.nav.allAreas}
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                    {areasOpen && (
+                      <Link
+                        key={preview.id}
+                        to={getRoutePath('serviceDetail', lang, preview.id)}
+                        className="nav-preview"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        style={{
+                          '--a-deep': getServiceTheme(preview.id).deep,
+                          '--a-accent': getServiceTheme(preview.id).accent,
+                        }}
+                        onClick={closeAreas}
+                      >
+                        <Picture slug={preview.image} alt="" sizes="320px" priority />
+                        <span className="nav-preview-text">
+                          <strong>{preview[lang].shortTitle}</strong>
+                          {preview[lang].headline}
+                        </span>
+                      </Link>
+                    )}
                   </div>
                 </div>
               ) : (
