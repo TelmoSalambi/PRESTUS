@@ -7,12 +7,12 @@
  *  4. as 10 áreas, com foto     9. onde estamos (Lubango e Luanda)
  *  5. para quem trabalhamos    10. perguntas frequentes → contacto final
  */
-import { m } from 'motion/react';
 import { Link, useOutletContext } from 'react-router';
 import CtaBand from '../components/CtaBand.jsx';
+import HeroMedia from '../components/HeroMedia.jsx';
 import Picture from '../components/Picture.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
-import Reveal, { EASE } from '../components/Reveal.jsx';
+import Reveal from '../components/Reveal.jsx';
 import imagesManifest from '../content/images.json';
 import { COMPANY, buildWhatsAppUrl } from '../content/company.js';
 import { getRoutePath } from '../content/i18n.js';
@@ -82,16 +82,6 @@ const Check = () => (
   </svg>
 );
 
-/** Entrada escalonada do banner (igual às áreas) */
-const heroParent = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
-};
-const heroChild = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
-};
-
 const GENERAL_PHONE = COMPANY.phones.find((phone) => phone.id === 'general');
 const WHATSAPP_PHONE = COMPANY.phones.find((phone) => phone.id === 'whatsapp');
 const pad = (n) => String(n).padStart(2, '0');
@@ -110,35 +100,24 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Banner no mesmo estilo das áreas, com a foto da equipa */}
+      {/* 1. Banner com a foto da equipa e 2. faixa de credenciais, num só cartão de vidro */}
       <div className="lp">
         <section className="lp-hero hm-hero">
-          <div className="lp-hero-media">
+          <HeroMedia>
             <BannerPicture alt={hero.imageAlt} />
-          </div>
+          </HeroMedia>
           <div className="lp-hero-tint hm-hero-tint" aria-hidden="true" />
-          <div className="lp-ambient" aria-hidden="true">
-            <span className="lp-orb lp-orb-a" />
-            <span className="lp-orb lp-orb-b" />
-          </div>
 
-          <m.div
-            className="container lp-hero-inner"
-            variants={heroParent}
-            initial="hidden"
-            animate="show"
-          >
-            <m.p className="lp-kicker" variants={heroChild}>
+          <div className="container lp-hero-inner rise">
+            <p className="lp-kicker">
               <span className="lp-kicker-line" aria-hidden="true" />
               {hero.kicker}
-            </m.p>
-            <m.h1 className="lp-title" variants={heroChild}>
-              {hero.titleLine1} {hero.titleLine2}
-            </m.h1>
-            <m.p className="lp-headline" variants={heroChild}>
-              {hero.subtitle}
-            </m.p>
-            <m.div className="lp-actions" variants={heroChild}>
+            </p>
+            <h1 className="lp-title">
+              {hero.titleLine1} <span className="hm-title-gold">{hero.titleLine2}</span>
+            </h1>
+            <p className="lp-headline">{hero.subtitle}</p>
+            <div className="lp-actions">
               <Link to={copy.routes.contact} className="lp-btn lp-btn-primary">
                 <span>{hero.ctaPrimary}</span>
                 <Arrow />
@@ -150,29 +129,26 @@ export default function HomePage() {
               >
                 {GENERAL_PHONE.display}
               </a>
-            </m.div>
-          </m.div>
+            </div>
+          </div>
 
-          <span className="lp-scroll-cue" aria-hidden="true" />
+          <div className="container hm-trust">
+            <ul className="hm-trust-list" aria-label={copy.procurementPage.licencesTitle}>
+              {trust.map((item) => (
+                <li key={item.text} className="hm-trust-item">
+                  <span className="hm-trust-icon" aria-hidden="true">
+                    <Check />
+                  </span>
+                  <span>
+                    <strong>{item.title}</strong>
+                    <span>{item.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       </div>
-
-      {/* 2. Faixa de credenciais */}
-      <section className="hm-trust" aria-label={copy.procurementPage.licencesTitle}>
-        <ul className="container hm-trust-list">
-          {trust.map((item, i) => (
-            <Reveal as="li" key={item.text} className="hm-trust-item" delay={i * 0.06} y={12}>
-              <span className="hm-trust-icon" aria-hidden="true">
-                <Check />
-              </span>
-              <span>
-                <strong>{item.title}</strong>
-                <span>{item.text}</span>
-              </span>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
 
       {/* 3. Quem somos + números */}
       <section className="x-section">

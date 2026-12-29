@@ -2,47 +2,29 @@
  * src/pages/ServiceLanding.jsx
  * Landing page de cada área de atuação. Cada área tem a sua própria paleta
  * (src/content/serviceThemes.js), aplicada por variáveis CSS (--t-*) no wrapper.
- * Estrutura: banner a toda a largura com o texto por cima → faixa de credenciais →
- * o que fazemos → como trabalhamos → para começar + FAQ → CTA → área seguinte.
- * Animações com motion (desligadas automaticamente com prefers-reduced-motion).
+ * Estrutura: banner com foto, texto e cartão de vidro com a habilitação → o que fazemos
+ * (bento) → enquadramento → como trabalhamos → para começar + FAQ → CTA → área seguinte.
+ * Movimento: Reveal, .rise (CSS) e parallax do banner; tudo parado com prefers-reduced-motion.
  */
-import { m } from 'motion/react';
 import { Link, useOutletContext } from 'react-router';
+import HeroMedia from '../components/HeroMedia.jsx';
 import Picture from '../components/Picture.jsx';
+import Reveal from '../components/Reveal.jsx';
 import { buildMailtoUrl, buildWhatsAppUrl } from '../content/company.js';
 import { getRoutePath } from '../content/i18n.js';
 import { getServiceLanding } from '../content/serviceLanding.js';
 import { getServiceTheme, themeVars } from '../content/serviceThemes.js';
 import { SERVICES } from '../content/services.js';
 
-const EASE = [0.16, 1, 0.3, 1];
 const pad = (n) => String(n).padStart(2, '0');
 
-/** Entrada escalonada do banner */
-const heroParent = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
-};
-const heroChild = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
-};
-
-/** Revelação ao fazer scroll */
-function Reveal({ as = 'div', delay = 0, y = 32, className, children, ...rest }) {
-  const Tag = m[as];
-  return (
-    <Tag
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-12% 0px' }}
-      transition={{ duration: 0.75, delay, ease: EASE }}
-      {...rest}
-    >
-      {children}
-    </Tag>
-  );
+/** Luz suave que segue o rato dentro do cartão apontado (só lê a posição; a cor vem do CSS) */
+function trackSpotlight(e) {
+  const card = e.target.closest('.lp-card');
+  if (!card) return;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - box.left}px`);
+  card.style.setProperty('--my', `${e.clientY - box.top}px`);
 }
 
 function Arrow() {
@@ -80,77 +62,63 @@ export default function ServiceLanding({ serviceId }) {
 
   return (
     <div className="lp" style={themeVars(service.id)}>
-      {/* 1. Banner */}
-      <section className="lp-hero">
-        <div className="lp-hero-media" aria-hidden="true">
-          <Picture slug={service.image} alt="" sizes="100vw" priority imgClassName="lp-hero-img" />
-        </div>
+      {/* 1. Banner, com a habilitação num cartão de vidro */}
+      <section className="lp-hero ar-hero">
+        <HeroMedia aria-hidden="true">
+          <Picture
+            slug={service.image}
+            alt=""
+            sizes="(max-width: 860px) 125vw, 86vw"
+            priority
+            imgClassName="lp-hero-img"
+          />
+        </HeroMedia>
         <div className="lp-hero-tint" aria-hidden="true" />
-        <div className="lp-ambient" aria-hidden="true">
-          <span className="lp-orb lp-orb-a" />
-          <span className="lp-orb lp-orb-b" />
+
+        <div className="container ar-hero-grid">
+          <div className="lp-hero-inner rise">
+            <nav className="lp-crumbs" aria-label="Breadcrumb">
+              <Link to={copy.routes.home}>{copy.nav.home}</Link>
+              <span aria-hidden="true">/</span>
+              <Link to={copy.routes.services}>{copy.nav.services}</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{localized.shortTitle}</span>
+            </nav>
+            <h1 className="lp-title">{localized.title}</h1>
+            <p className="lp-headline">{localized.headline}</p>
+            <div className="lp-actions">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lp-btn lp-btn-primary"
+              >
+                <span>{copy.cta.whatsappCta}</span>
+                <Arrow />
+              </a>
+              <a href={mailtoUrl} className="lp-btn lp-btn-glass">
+                {localized.ctaLabel}
+              </a>
+            </div>
+          </div>
+
+          {landing && (
+            <aside className="ar-card" aria-label={t.proofLabel}>
+              <p className="ar-card-title">{t.proofLabel}</p>
+              <dl>
+                {landing.facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          )}
         </div>
-        <span className="lp-hero-index" aria-hidden="true">
-          {pad(index + 1)}
-        </span>
-
-        <m.div
-          className="container lp-hero-inner"
-          variants={heroParent}
-          initial="hidden"
-          animate="show"
-        >
-          <m.nav className="lp-crumbs" aria-label="Breadcrumb" variants={heroChild}>
-            <Link to={copy.routes.home}>{copy.nav.home}</Link>
-            <span aria-hidden="true">/</span>
-            <Link to={copy.routes.services}>{copy.nav.services}</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{localized.shortTitle}</span>
-          </m.nav>
-          <m.p className="lp-kicker" variants={heroChild}>
-            <span className="lp-kicker-line" aria-hidden="true" />
-            {t.areaOf} {pad(index + 1)} / {pad(total)} · {localized.category}
-          </m.p>
-          <m.h1 className="lp-title" variants={heroChild}>
-            {localized.title}
-          </m.h1>
-          <m.p className="lp-headline" variants={heroChild}>
-            {localized.headline}
-          </m.p>
-          <m.div className="lp-actions" variants={heroChild}>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lp-btn lp-btn-primary"
-            >
-              <span>{copy.cta.whatsappCta}</span>
-              <Arrow />
-            </a>
-            <a href={mailtoUrl} className="lp-btn lp-btn-glass">
-              {localized.ctaLabel}
-            </a>
-          </m.div>
-        </m.div>
-
-        <span className="lp-scroll-cue" aria-hidden="true" />
       </section>
 
-      {/* 2. Credenciais */}
-      {landing && (
-        <section className="lp-facts" aria-label={t.proofLabel}>
-          <dl className="container lp-facts-grid">
-            {landing.facts.map((fact, i) => (
-              <Reveal key={fact.label} className="lp-fact" delay={i * 0.08} y={20}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </Reveal>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      {/* 3. O que fazemos */}
+      {/* 2. O que fazemos */}
       <section className="lp-section">
         <div className="container">
           <Reveal className="lp-head">
@@ -158,7 +126,7 @@ export default function ServiceLanding({ serviceId }) {
             <h2 className="lp-h2">{t.scopeTitle}</h2>
             <p className="lp-lead">{localized.summary}</p>
           </Reveal>
-          <ol className="lp-cards">
+          <ol className="lp-cards" onPointerMove={trackSpotlight}>
             {localized.deliverables.map((item, i) => (
               <Reveal as="li" key={item} className="lp-card" delay={(i % 3) * 0.08}>
                 <span className="lp-card-num">{pad(i + 1)}</span>
@@ -169,7 +137,7 @@ export default function ServiceLanding({ serviceId }) {
         </div>
       </section>
 
-      {/* 4. Enquadramento (bloco escuro com a cor da área) */}
+      {/* 3. Enquadramento (bloco escuro com a cor da área) */}
       <section className="lp-section lp-dark">
         <div className="container lp-split">
           <Reveal>
@@ -177,14 +145,14 @@ export default function ServiceLanding({ serviceId }) {
             <h2 className="lp-h2">{t.frameworkTitle}</h2>
             <p className="lp-body">{localized.technicalScope}</p>
           </Reveal>
-          <Reveal className="lp-glass" delay={0.12}>
+          <Reveal className="lp-licence" delay={0.12}>
             <h3>{copy.servicesPage.licensingTitle}</h3>
             <p>{localized.licenseNote}</p>
           </Reveal>
         </div>
       </section>
 
-      {/* 5. Como trabalhamos */}
+      {/* 4. Como trabalhamos */}
       <section className="lp-section">
         <div className="container">
           <Reveal className="lp-head">
@@ -192,13 +160,12 @@ export default function ServiceLanding({ serviceId }) {
             <h2 className="lp-h2">{t.processTitle}</h2>
           </Reveal>
           <ol className="lp-steps">
-            <m.span
+            <Reveal
+              as="span"
               className="lp-steps-line"
               aria-hidden="true"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, margin: '-15% 0px' }}
-              transition={{ duration: 1.4, ease: EASE }}
+              from="scaleX(0)"
+              duration={1.3}
             />
             {copy.process.steps.map((step, i) => (
               <Reveal as="li" key={step.step} className="lp-step" delay={0.15 + i * 0.12}>
@@ -211,7 +178,7 @@ export default function ServiceLanding({ serviceId }) {
         </div>
       </section>
 
-      {/* 6. Para começar + FAQ */}
+      {/* 5. Para começar + FAQ */}
       {landing && (
         <section className="lp-section lp-tinted">
           <div className="container lp-split">
@@ -244,7 +211,7 @@ export default function ServiceLanding({ serviceId }) {
         </section>
       )}
 
-      {/* 7. CTA */}
+      {/* 6. CTA */}
       <section className="lp-cta">
         <div className="lp-ambient" aria-hidden="true">
           <span className="lp-orb lp-orb-a" />
@@ -271,7 +238,7 @@ export default function ServiceLanding({ serviceId }) {
         </Reveal>
       </section>
 
-      {/* 8. Área seguinte (já na cor da próxima área) */}
+      {/* 7. Área seguinte (já na cor da próxima área) */}
       <nav className="lp-next" aria-label={t.allAreas}>
         <Link
           to={getRoutePath('serviceDetail', lang, next.id)}

@@ -29,8 +29,21 @@ export default function AreaIndex({ lang, showHeadline = true }) {
                 <span className="ai-title">{s.title}</span>
                 {showHeadline && <span className="ai-sub">{s.headline}</span>}
               </span>
-              <svg className="ai-arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                className="ai-arrow"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </Link>
           </Reveal>

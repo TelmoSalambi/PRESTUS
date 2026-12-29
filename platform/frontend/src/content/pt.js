@@ -415,6 +415,7 @@ export default {
     tagline: 'Compromisso e Realização',
   },
 
+  mobileBar: { label: 'Atalhos', call: 'Ligar' },
   whatsapp: {
     ariaLabel: 'Falar com a PRESTUS no WhatsApp',
     defaultMessage: 'Olá PRESTUS! Gostaria de pedir uma proposta.',

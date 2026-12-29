@@ -22,14 +22,14 @@ export const SERVICE_THEMES = {
 
 /**
  * Páginas institucionais: cores que nenhuma área usa.
- *   home        — azul PRESTUS (o da marca e da camisa da equipa)
+ *   home        — azul PRESTUS com o dourado da marca nos botões e detalhes
  *   services    — grafite, para que as 10 cores das áreas se destaquem na lista
  *   company     — azul-petróleo profundo
  *   procurement — vermelho de Estado (bandeira de Angola)
  *   contact     — preto quente e creme (papel timbrado)
  */
 export const PAGE_THEMES = {
-  home: { deep: '#0a1d4a', accent: '#3b9cf0', glow: '#1d6fd1', ink: '#06122e' },
+  home: { deep: '#0a1d4a', accent: '#dcba4c', glow: '#1d6fd1', ink: '#06122e' },
   services: { deep: '#15171c', accent: '#f4f4f2', glow: '#9aa0ab', ink: '#15171c' },
   company: { deep: '#0b2a33', accent: '#5fc4c9', glow: '#1f8a95', ink: '#06191e' },
   procurement: { deep: '#2b070b', accent: '#ef3b45', glow: '#b3141d', ink: '#fff' },

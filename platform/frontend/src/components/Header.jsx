@@ -25,17 +25,30 @@ function Chevron() {
   );
 }
 
+function placeLens(nav, link) {
+  if (!link) {
+    delete nav.dataset.lens;
+    return;
+  }
+  const navBox = nav.getBoundingClientRect();
+  const box = link.getBoundingClientRect();
+  nav.style.setProperty('--lens-x', `${box.left - navBox.left}px`);
+  nav.style.setProperty('--lens-w', `${box.width}px`);
+  nav.dataset.lens = 'on';
+}
+
 /**
- * Cabeçalho por cima do banner: transparente no topo da página, fundo azul sólido ao fazer
- * scroll. `solid` força o fundo desde o início (páginas sem banner escuro, como a 404).
+ * Cabeçalho em cápsula de vidro, por cima do banner; mais opaco ao fazer scroll.
+ * No menu do computador, uma lente de vidro desliza até à página activa ou ao item apontado.
  */
-export default function Header({ copy, lang, alternate, solid = false }) {
+export default function Header({ copy, lang, alternate }) {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [areasOpen, setAreasOpen] = useState(false);
   const [drawerAreasOpen, setDrawerAreasOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const navRef = useRef(null);
 
   const servicesActive =
     location.pathname === copy.routes.services ||
@@ -47,6 +60,27 @@ export default function Header({ copy, lang, alternate, solid = false }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Lente do menu: mede o item activo depois de cada navegação e quando a largura muda.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return undefined;
+    const reset = () => placeLens(nav, nav.querySelector('.nav-link.is-active'));
+    const onOver = (e) => {
+      const link = e.target.closest('.nav-link');
+      if (link) placeLens(nav, link);
+    };
+    reset();
+    const observer = new ResizeObserver(reset);
+    observer.observe(nav);
+    nav.addEventListener('pointerover', onOver);
+    nav.addEventListener('pointerleave', reset);
+    return () => {
+      observer.disconnect();
+      nav.removeEventListener('pointerover', onOver);
+      nav.removeEventListener('pointerleave', reset);
+    };
+  }, [location.pathname]);
 
   // Fecha a lista de áreas com Escape ou clique fora.
   useEffect(() => {
@@ -80,7 +114,7 @@ export default function Header({ copy, lang, alternate, solid = false }) {
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
-  const isSolid = solid || scrolled || areasOpen;
+  const isSolid = scrolled || areasOpen;
 
   return (
     <>
@@ -97,7 +131,8 @@ export default function Header({ copy, lang, alternate, solid = false }) {
             />
           </Link>
 
-          <nav className="desktop-nav" aria-label={copy.nav.navDesktop}>
+          <nav ref={navRef} className="desktop-nav" aria-label={copy.nav.navDesktop}>
+            <span className="nav-lens" aria-hidden="true" />
             {NAV_KEYS.map((key) =>
               key === 'services' ? (
                 <div
@@ -123,8 +158,8 @@ export default function Header({ copy, lang, alternate, solid = false }) {
                     aria-label={copy.nav.areasMenu}
                   >
                     <ul className="nav-dropdown-grid">
-                      {SERVICES.map((service) => (
-                        <li key={service.id}>
+                      {SERVICES.map((service, i) => (
+                        <li key={service.id} style={{ '--i': i }}>
                           <NavLink
                             to={getRoutePath('serviceDetail', lang, service.id)}
                             className={({ isActive }) =>

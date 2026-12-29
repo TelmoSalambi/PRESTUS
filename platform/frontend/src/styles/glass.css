@@ -1,0 +1,882 @@
+/* =============================================================================
+   Vidro PRESTUS (código próprio; referência de aspecto: Liquid Glass UI)
+   Regras em DESIGN.md. Carrega por último: cabeçalho em cápsula, lista das áreas,
+   barra do telemóvel, banners e cartões das áreas.
+   O desfoque da cápsula está num ::before para a lista das áreas, que é filha do
+   cabeçalho, poder desfocar a página e não só a cápsula.
+   ========================================================================== */
+
+.app-shell {
+  --glass-clear: color-mix(in oklab, var(--t-deep) 64%, transparent);
+  --glass-strong: color-mix(in oklab, var(--t-deep) 86%, transparent);
+  --glass-blur: blur(18px) saturate(165%);
+  --glass-line: rgba(255, 255, 255, 0.2);
+  --glass-light: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-shell {
+    --glass-clear: var(--glass-strong);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-shell {
+    --glass-clear: var(--t-deep);
+    --glass-strong: var(--t-deep);
+    --glass-blur: none;
+  }
+}
+
+/* ---------- Movimento de entrada ---------- */
+[data-reveal='wait'] {
+  opacity: 0;
+}
+
+@media print {
+  [data-reveal='wait'] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise > *,
+  .pi-aside,
+  .ar-card,
+  .hm-trust-item {
+    animation: rise-in 0.8s var(--ease-out) backwards;
+  }
+  .rise > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .rise > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .rise > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+  .rise > :nth-child(5),
+  .pi-aside,
+  .ar-card,
+  .hm-trust-item:nth-child(1) {
+    animation-delay: 280ms;
+  }
+  .hm-trust-item:nth-child(2) {
+    animation-delay: 350ms;
+  }
+  .hm-trust-item:nth-child(3) {
+    animation-delay: 420ms;
+  }
+  .hm-trust-item:nth-child(4) {
+    animation-delay: 490ms;
+  }
+  .pi-rule {
+    animation: rule-in 1.2s var(--ease-out) 0.2s backwards;
+  }
+  .nav-dropdown-grid li {
+    animation: rise-in 0.4s var(--ease-out) backwards;
+    animation-delay: calc(var(--i) * 25ms);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- Cabeçalho em cápsula ---------- */
+.site-header {
+  padding: 0.75rem var(--gutter) 0;
+  pointer-events: none;
+}
+
+.site-header .header-inner {
+  position: relative;
+  max-width: calc(var(--container-max) - 2 * var(--gutter));
+  min-height: 64px;
+  padding-inline: 1.35rem 0.75rem;
+  pointer-events: auto;
+}
+
+.site-header .header-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  border: 1px solid var(--glass-line);
+  background-color: var(--glass-clear);
+  box-shadow:
+    var(--glass-light),
+    0 18px 40px -24px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.site-header.is-solid .header-inner::before {
+  background-color: var(--glass-strong);
+}
+
+.site-header .brand-logo {
+  height: 42px;
+}
+
+.desktop-nav {
+  position: relative;
+}
+
+.nav-link {
+  z-index: 1;
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-link:hover {
+  background-color: transparent;
+}
+
+.nav-link.is-active {
+  font-weight: 600;
+}
+
+.nav-link.is-active::after {
+  left: 0.9rem;
+  right: 0.9rem;
+  background-color: var(--t-accent);
+}
+
+/* Com a lente activa, o sublinhado deixa de ser preciso */
+.desktop-nav[data-lens] .nav-link.is-active::after {
+  display: none;
+}
+
+.nav-lens {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--lens-w, 0);
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: var(--glass-light);
+  transform: translateX(var(--lens-x, 0));
+  opacity: 0;
+  transition:
+    transform 0.45s var(--ease-out),
+    width 0.45s var(--ease-out),
+    opacity 0.2s var(--ease-out);
+}
+
+.desktop-nav[data-lens] .nav-lens {
+  opacity: 1;
+}
+
+.menu-toggle {
+  border-radius: 999px;
+}
+
+.lang-pill {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.nav-link:focus-visible,
+.nav-dropdown-link:focus-visible,
+.lang-pill:focus-visible,
+.menu-toggle:focus-visible,
+.mb-item:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Lista das áreas: cresce a partir do botão */
+.nav-dropdown-panel {
+  top: calc(100% + 20px);
+  width: min(640px, 92vw);
+  padding: 1.25rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 28px;
+  color: #fff;
+  background-color: var(--glass-strong);
+  box-shadow:
+    var(--glass-light),
+    0 30px 70px -20px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transform-origin: 50% 0;
+  animation: panel-in 0.32s var(--ease-out);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.92);
+  }
+}
+
+.site-header .nav-dropdown-grid {
+  gap: 0.15rem 0.5rem;
+}
+
+.nav-dropdown-link {
+  margin-inline: 0;
+  padding: 0.7rem 0.9rem 0.7rem 2rem;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.nav-dropdown-link::before {
+  left: 0.9rem;
+  top: calc(0.7rem + 0.5lh - 0.25rem);
+}
+
+.nav-dropdown-link:hover,
+.nav-dropdown-link.is-active {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-dropdown-all {
+  margin-top: 0.75rem;
+  padding: 1rem 0.9rem 0.25rem;
+  border-top-color: rgba(255, 255, 255, 0.16);
+  color: var(--t-accent);
+}
+
+.nav-dropdown-all:hover {
+  color: #fff;
+}
+
+.mobile-drawer {
+  background-color: var(--t-deep);
+}
+
+.drawer-link,
+.drawer-sublink {
+  border-radius: 14px;
+}
+
+.drawer-link {
+  border-left: 0;
+}
+
+.drawer-close {
+  border-radius: 999px;
+}
+
+.drawer-sublink {
+  padding-left: 1.5rem;
+}
+
+.drawer-sublink::before {
+  left: 0.4rem;
+  top: calc(0.55rem + 0.5lh - 0.25rem);
+}
+
+.drawer-sublink-all {
+  color: var(--t-accent);
+}
+
+/* ---------- Barra do telemóvel ---------- */
+.mb {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    background: #0b0c0f;
+  }
+  .mb {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.6rem + env(safe-area-inset-bottom));
+    z-index: var(--z-floating);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.35rem;
+    border: 1px solid var(--glass-line);
+    border-radius: 24px;
+    background-color: var(--glass-strong);
+    box-shadow:
+      var(--glass-light),
+      0 18px 40px -16px rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  .mb-item {
+    display: grid;
+    justify-items: center;
+    gap: 0.15rem;
+    padding: 0.45rem 0.25rem;
+    border-radius: 18px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .mb-item.is-active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .mb-whatsapp {
+    color: #fff;
+    background: var(--whatsapp-dark);
+  }
+  .fab-whatsapp {
+    display: none;
+  }
+  .floating-actions {
+    right: 0.75rem;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+.fab-backtop {
+  border-radius: 999px;
+}
+
+/* ---------- Banners ---------- */
+.lp-hero-media {
+  overflow: hidden;
+}
+
+/* ---------- Banner da página inicial ---------- */
+/* A foto começa por baixo da cápsula do menu, com o topo esbatido, para a cápsula não
+   tapar a cabeça de ninguém. À esquerda a foto é lisa e leva o texto. */
+.hm-hero {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  min-height: clamp(680px, 49vw, 900px);
+}
+
+.hm-hero .lp-hero-media {
+  top: 72px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 56px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 56px);
+}
+
+.hm-hero .hm-hero-img {
+  object-position: right center;
+  filter: none;
+}
+
+.hm-hero .hm-hero-tint {
+  background:
+    linear-gradient(
+      90deg,
+      var(--t-deep) 0%,
+      color-mix(in oklab, var(--t-deep) 80%, transparent) 30%,
+      transparent 52%
+    ),
+    linear-gradient(0deg, color-mix(in oklab, var(--t-deep) 75%, transparent) 0%, transparent 28%);
+}
+
+.hm-hero .lp-hero-inner {
+  padding-top: calc(var(--header-height) + 1.5rem);
+  padding-bottom: 1.5rem;
+}
+
+.hm-hero .lp-kicker {
+  margin-top: 0;
+}
+
+.hm-hero .lp-kicker-line {
+  background: var(--t-accent);
+}
+
+.hm-hero .lp-title {
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 1.4rem + 3.6vw, 5.2rem);
+}
+
+.hm-title-gold {
+  color: var(--t-accent);
+}
+
+.hm-hero .lp-headline {
+  max-width: 40ch;
+}
+
+.hm-trust {
+  padding-bottom: 1.5rem;
+}
+
+.hm-trust-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--glass-line);
+  border-radius: 24px;
+  background-color: color-mix(in oklab, var(--t-deep) 74%, transparent);
+  box-shadow: var(--glass-light);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.hm-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 1.15rem;
+}
+
+.hm-trust-item + .hm-trust-item {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hm-trust-item strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.hm-trust-item span span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hm-trust-icon {
+  flex: none;
+  color: var(--t-accent);
+}
+
+/* Tablet: a foto fica mais baixa para as pessoas não ficarem atrás do texto */
+@media (min-width: 861px) and (max-width: 1240px) {
+  .hm-hero .lp-hero-media {
+    top: auto;
+    bottom: 0;
+    height: 46vw;
+  }
+  .hm-hero .lp-title {
+    font-size: clamp(2.6rem, 5.2vw, 4rem);
+  }
+  .hm-hero .lp-headline {
+    max-width: 30ch;
+  }
+}
+
+@media (max-width: 1080px) {
+  .hm-trust-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hm-trust-item:nth-child(3) {
+    border-left: 0;
+  }
+  .hm-trust-item:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* Telemóvel: foto vertical com as pessoas em baixo; o texto fica em cima, dentro do banner */
+@media (max-width: 860px) {
+  .hm-hero {
+    --photo-h: calc(125vw + var(--header-height));
+    grid-template-rows: var(--photo-h) auto;
+    min-height: 0;
+  }
+  .hm-hero .lp-hero-media,
+  .hm-hero .hm-hero-tint {
+    top: 0;
+    bottom: auto;
+    height: var(--photo-h);
+  }
+  .hm-hero .lp-hero-media {
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 90px);
+    mask-image: linear-gradient(0deg, transparent 0, #000 90px);
+  }
+  .hm-hero .hm-hero-img {
+    object-position: center bottom;
+  }
+  .hm-hero .hm-hero-tint {
+    background:
+      linear-gradient(
+        180deg,
+        var(--t-deep) 0%,
+        color-mix(in oklab, var(--t-deep) 75%, transparent) 40%,
+        transparent 60%
+      ),
+      linear-gradient(0deg, var(--t-deep) 0%, transparent 24%);
+  }
+  .hm-hero .lp-hero-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: calc(var(--header-height) + 1.25rem);
+    padding-bottom: 1rem;
+  }
+  .hm-hero .lp-kicker {
+    display: none;
+  }
+  .hm-hero .lp-title {
+    margin-top: 0;
+    font-size: clamp(2.2rem, 10vw, 3.6rem);
+  }
+  .hm-hero .lp-headline {
+    margin-top: 0.8rem;
+    max-width: 40ch;
+    font-size: 1rem;
+  }
+  .hm-hero .lp-actions {
+    margin-top: auto;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+  .hm-hero .lp-btn {
+    width: auto;
+    flex: 1 1 auto;
+    min-height: 3rem;
+    padding: 0 0.9rem;
+    font-size: 0.9rem;
+  }
+  .hm-trust-item {
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.9rem 0.8rem;
+  }
+  .hm-trust-icon svg {
+    width: 16px;
+  }
+  .hm-trust-item strong {
+    font-size: 0.86rem;
+  }
+  .hm-trust-item span span {
+    font-size: 0.78rem;
+  }
+}
+
+/* ---------- Banner das áreas ---------- */
+.ar-hero {
+  align-items: stretch;
+  min-height: clamp(640px, 92svh, 880px);
+}
+
+/* A foto ocupa a direita, na sua cor, e funde-se no fundo escuro da área */
+.ar-hero .lp-hero-media {
+  left: 14%;
+}
+
+.ar-hero .lp-hero-img {
+  object-position: right 35%;
+  filter: none;
+}
+
+.ar-hero .lp-hero-tint {
+  background:
+    linear-gradient(
+      90deg,
+      var(--t-deep) 14%,
+      color-mix(in oklab, var(--t-deep) 86%, transparent) 34%,
+      color-mix(in oklab, var(--t-deep) 30%, transparent) 56%,
+      color-mix(in oklab, var(--t-deep) 12%, transparent) 100%
+    ),
+    linear-gradient(0deg, color-mix(in oklab, var(--t-deep) 80%, transparent) 0%, transparent 40%);
+}
+
+.ar-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  width: 100%;
+  padding-top: calc(var(--header-height) + 1.5rem);
+  padding-bottom: 2.5rem;
+}
+
+.ar-hero .lp-hero-inner {
+  grid-column: 1 / span 7;
+  align-self: center;
+  padding-block: 0;
+}
+
+.ar-hero .lp-title {
+  margin-top: 1.5rem;
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 1.5rem + 3.3vw, 4.7rem);
+  line-height: 1;
+}
+
+.ar-hero .lp-headline {
+  max-width: 36ch;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ar-hero .lp-crumbs {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ar-card {
+  grid-column: 9 / span 4;
+  align-self: end;
+  padding: 1.35rem 1.5rem 0.75rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 26px;
+  background-color: color-mix(in oklab, var(--t-deep) 84%, transparent);
+  box-shadow:
+    var(--glass-light),
+    0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.ar-card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ar-card dl {
+  margin-top: 0.6rem;
+}
+
+.ar-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ar-card dt {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.ar-card dd {
+  font-weight: 650;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--t-accent);
+}
+
+@media (max-width: 1080px) {
+  .ar-hero .lp-hero-inner {
+    grid-column: 1 / -1;
+  }
+  .ar-card {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+  }
+  .ar-card dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+  .ar-card dl > div {
+    display: block;
+  }
+  .ar-card dd {
+    margin-top: 0.15rem;
+    font-size: 0.92rem;
+    text-align: left;
+  }
+}
+
+/* Telemóvel: a foto enche o topo do banner e o texto assenta na parte escura */
+@media (max-width: 860px) {
+  .ar-hero {
+    min-height: 0;
+  }
+  .ar-hero .lp-hero-media {
+    left: 0;
+    bottom: auto;
+    height: 116vw;
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 45%);
+    mask-image: linear-gradient(0deg, transparent 0, #000 45%);
+  }
+  .ar-hero .lp-hero-img {
+    object-position: var(--focus, 60%) 30%;
+  }
+  .ar-hero .lp-hero-tint {
+    height: 117vw;
+    bottom: auto;
+    background: linear-gradient(
+      0deg,
+      var(--t-deep) 4%,
+      color-mix(in oklab, var(--t-deep) 92%, transparent) 36%,
+      color-mix(in oklab, var(--t-deep) 20%, transparent) 66%,
+      color-mix(in oklab, var(--t-deep) 40%, transparent) 100%
+    );
+  }
+  .ar-hero-grid {
+    padding-top: 74vw;
+    padding-bottom: 1.5rem;
+  }
+  .ar-hero .lp-title {
+    margin-top: 0.8rem;
+    font-size: clamp(2.2rem, 10.2vw, 3.6rem);
+  }
+  .ar-hero .lp-headline {
+    margin-top: 1rem;
+  }
+  .ar-hero .lp-actions {
+    margin-top: 1.5rem;
+  }
+  .ar-card {
+    margin-top: 1.5rem;
+  }
+}
+
+/* ---------- O que fazemos: bento de 12 colunas ---------- */
+.lp-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.lp-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  min-height: 230px;
+  padding: 1.75rem;
+  border-radius: 24px;
+  background: var(--t-soft);
+  color: #11131a;
+}
+
+.lp-card:nth-child(4n + 1),
+.lp-card:nth-child(4n) {
+  grid-column: span 7;
+}
+
+.lp-card:first-child {
+  color: #fff;
+  background: var(--t-deep);
+}
+
+/* Luz que segue o rato */
+.lp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--t-accent) 38%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lp-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.lp-card-num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in oklab, var(--t-accent) 45%, #111);
+}
+
+.lp-card:first-child .lp-card-num {
+  color: var(--t-accent);
+}
+
+.lp-card p {
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  .lp-cards {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .lp-card,
+  .lp-card:nth-child(n) {
+    grid-column: auto;
+    min-height: 0;
+    gap: 1.25rem;
+    padding: 1.35rem;
+  }
+}
+
+/* Dados legais: sempre em fundo opaco, sem vidro */
+.lp-licence {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  color: #11131a;
+  background: #fff;
+}
+
+.lp-licence h3 {
+  font-size: 1.35rem;
+}
+
+.lp-licence p {
+  margin-top: 0.8rem;
+  line-height: 1.65;
+  color: #3b404c;
+}
+
+/* ---------- Página inicial: as 10 áreas em carrossel no telemóvel ---------- */
+@media (max-width: 600px) {
+  .hm-areas {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .hm-areas::-webkit-scrollbar {
+    display: none;
+  }
+  .hm-area {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+  .hm-area .hm-area-link,
+  .hm-area-lg .hm-area-link {
+    height: 100%;
+    min-height: 380px;
+  }
+}
+
+/* Ecrãs estreitos: só um botão no banner; a chamada continua na barra de baixo */
+@media (max-width: 420px) {
+  .hm-hero .lp-btn-primary svg {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .hm-hero .lp-btn-glass {
+    display: none;
+  }
+}

@@ -9,6 +9,7 @@ import '../styles/components.css';
 import '../styles/pages.css';
 import '../styles/site.css';
 import '../styles/service-landing.css';
+import '../styles/glass.css';
 
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
@@ -22,6 +23,7 @@ import { buildSeoMeta, syncClientSeo } from '../seo/meta.js';
 import FloatingActions from './FloatingActions.jsx';
 import Footer from './Footer.jsx';
 import Header from './Header.jsx';
+import MobileBar from './MobileBar.jsx';
 import ScrollProgress from './ScrollProgress.jsx';
 
 const emptySubscribe = () => () => {};
@@ -87,7 +89,6 @@ export default function RouteLayout() {
           className="app-shell has-theme"
           style={{
             ...themeVars(theme),
-            '--header-solid': theme.deep,
             '--progress-color': theme.accent,
           }}
         >
@@ -95,7 +96,7 @@ export default function RouteLayout() {
           <a href="#main-content" className="skip-link">
             {copy.skipLink}
           </a>
-          <Header copy={copy} lang={lang} alternate={alternate}  />
+          <Header copy={copy} lang={lang} alternate={alternate} />
 
           <ViewTransition>
             <main id="main-content" className="app-main">
@@ -105,6 +106,7 @@ export default function RouteLayout() {
 
           <Footer copy={copy} lang={lang} />
           <FloatingActions copy={copy} />
+          <MobileBar copy={copy} />
           {telemetryReady && (
             <>
               <Analytics />

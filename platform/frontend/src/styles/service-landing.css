@@ -86,11 +86,7 @@
 
 .lp-btn-primary {
   color: var(--t-ink);
-  background: linear-gradient(
-    120deg,
-    var(--t-accent),
-    color-mix(in oklab, var(--t-accent) 60%, var(--t-glow))
-  );
+  background: var(--t-accent);
   box-shadow: 0 12px 34px -10px color-mix(in oklab, var(--t-accent) 70%, transparent);
 }
 
@@ -110,9 +106,12 @@
 
 .lp-btn-glass {
   color: #fff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(14px) saturate(160%);
+  background: var(--glass-clear);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: var(--glass-light);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  white-space: nowrap;
 }
 
 @media (hover: hover) {
@@ -222,21 +221,6 @@
   opacity: 0.3;
 }
 
-.lp-hero-index {
-  position: absolute;
-  right: clamp(1rem, 4vw, 4rem);
-  bottom: clamp(-2rem, -2vw, -1rem);
-  z-index: -1;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(10rem, 26vw, 24rem);
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--t-accent) 55%, transparent);
-  user-select: none;
-}
-
 .lp-hero-inner {
   position: relative;
   padding-top: calc(var(--header-height) + 2rem);
@@ -291,14 +275,7 @@
   line-height: 0.98;
   letter-spacing: -0.04em;
   text-wrap: balance;
-  background: linear-gradient(
-    100deg,
-    #fff 30%,
-    color-mix(in oklab, var(--t-accent) 55%, #fff) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #fff;
 }
 
 .lp-headline {
@@ -308,68 +285,6 @@
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.82);
   text-wrap: pretty;
-}
-
-.lp-scroll-cue {
-  position: absolute;
-  left: 50%;
-  bottom: 1.5rem;
-  width: 1.5rem;
-  height: 2.4rem;
-  margin-left: -0.75rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
-  border-radius: 999px;
-}
-
-.lp-scroll-cue::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0.45rem;
-  width: 4px;
-  height: 8px;
-  margin-left: -2px;
-  border-radius: 2px;
-  background: var(--t-accent);
-}
-
-/* ---------- 2. Credenciais ---------- */
-.lp-facts {
-  position: relative;
-  background: var(--t-deep);
-  color: #fff;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.lp-facts-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.lp-fact {
-  padding: 2rem 1.5rem 2.25rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.lp-fact:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-
-.lp-fact dt {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.lp-fact dd {
-  margin-top: 0.6rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem);
-  font-weight: 700;
-  color: var(--t-accent);
 }
 
 /* ---------- Secções ---------- */
@@ -392,72 +307,6 @@
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(2.5rem, 6vw, 6rem);
   align-items: start;
-}
-
-/* ---------- 3. Cartões ---------- */
-.lp-cards {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
-  counter-reset: none;
-}
-
-.lp-card {
-  position: relative;
-  padding: 2rem 1.75rem 2.25rem;
-  border: 1px solid var(--t-line);
-  border-radius: 20px;
-  background: #fff;
-  transition:
-    transform 0.45s var(--ease-out),
-    box-shadow 0.45s var(--ease-out),
-    border-color 0.45s var(--ease-out);
-}
-
-.lp-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(120% 80% at 0% 0%, var(--t-soft), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.45s var(--ease-out);
-}
-
-.lp-card > * {
-  position: relative;
-}
-
-.lp-card-num {
-  display: inline-grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--t-ink);
-  background: linear-gradient(135deg, var(--t-accent), var(--t-glow));
-}
-
-.lp-card p {
-  margin-top: 1.25rem;
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: #20232c;
-}
-
-@media (hover: hover) {
-  .lp-card:hover {
-    transform: translateY(-6px);
-    border-color: color-mix(in oklab, var(--t-accent) 55%, transparent);
-    box-shadow: 0 24px 50px -24px color-mix(in oklab, var(--t-glow) 55%, transparent);
-  }
-  .lp-card:hover::before {
-    opacity: 1;
-  }
 }
 
 /* ---------- 4. Bloco escuro ---------- */
@@ -483,27 +332,6 @@
 
 .lp-dark .lp-body {
   color: rgba(255, 255, 255, 0.75);
-}
-
-.lp-glass {
-  padding: clamp(1.75rem, 3vw, 2.5rem);
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
-  backdrop-filter: blur(18px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-
-.lp-glass h3 {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--t-accent);
-}
-
-.lp-glass p {
-  margin-top: 0.9rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.82);
 }
 
 /* ---------- 5. Passos ---------- */
@@ -813,9 +641,6 @@
   .lp-orb-b {
     animation: lp-drift-b 19s ease-in-out infinite alternate;
   }
-  .lp-scroll-cue::after {
-    animation: lp-cue 1.8s ease-in-out infinite;
-  }
 }
 
 @keyframes lp-kenburns {
@@ -839,25 +664,8 @@
   }
 }
 
-@keyframes lp-cue {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  80% {
-    transform: translateY(12px);
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
 /* ---------- Responsivo ---------- */
 @media (max-width: 1024px) {
-  .lp-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .lp-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 3rem;
@@ -865,40 +673,9 @@
   .lp-steps-line {
     display: none;
   }
-  .lp-facts-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .lp-fact:nth-child(3) {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .lp-fact:nth-child(n + 3) {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
 }
 
 @media (max-width: 760px) {
-  .lp-hero {
-    min-height: 100svh;
-  }
-  .lp-hero-tint {
-    background:
-      linear-gradient(
-        0deg,
-        var(--t-deep) 8%,
-        color-mix(in oklab, var(--t-deep) 70%, transparent) 55%,
-        color-mix(in oklab, var(--t-deep) 55%, transparent) 100%
-      ),
-      color-mix(in oklab, var(--t-glow) 20%, transparent);
-  }
-  .lp-hero-index {
-    top: calc(var(--header-height) + 1rem);
-    bottom: auto;
-    font-size: 9rem;
-  }
-  .lp-scroll-cue {
-    display: none;
-  }
   .lp-btn {
     width: 100%;
     justify-content: center;
@@ -907,12 +684,6 @@
   .lp-cards,
   .lp-steps {
     grid-template-columns: 1fr;
-  }
-  .lp-fact {
-    padding: 1.5rem 1rem 1.5rem 0;
-  }
-  .lp-fact:nth-child(even) {
-    padding-left: 1rem;
   }
   .lp-next-row {
     flex-direction: column;
@@ -937,95 +708,4 @@
 .has-theme .site-footer {
   background-color: color-mix(in oklab, var(--t-deep) 80%, #000);
   border-top-color: var(--t-accent);
-}
-
-/* ---------- Banner da página inicial (estilo das áreas, foto da equipa) ---------- */
-/* Computador: as pessoas estão à direita da foto; o lado esquerdo é liso e leva o texto. */
-.hm-hero {
-  /* Altura próxima da proporção da foto (3,2:1) para as pessoas não ficarem atrás do texto */
-  min-height: clamp(600px, 44vw, 820px);
-}
-
-.hm-hero .hm-hero-img {
-  object-position: right center;
-}
-
-/* Cor só do lado do texto: as pessoas ficam nítidas, com a cor original */
-.hm-hero .hm-hero-tint {
-  background:
-    linear-gradient(
-      90deg,
-      var(--t-deep) 0%,
-      color-mix(in oklab, var(--t-deep) 80%, transparent) 30%,
-      transparent 52%
-    ),
-    linear-gradient(0deg, color-mix(in oklab, var(--t-deep) 60%, transparent) 0%, transparent 25%),
-    linear-gradient(180deg, color-mix(in oklab, var(--t-deep) 55%, transparent) 0%, transparent 20%);
-}
-
-.hm-hero .lp-hero-img {
-  filter: none;
-}
-
-.hm-hero .lp-title {
-  max-width: 12ch;
-  font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.8rem);
-}
-
-.hm-hero .lp-headline {
-  max-width: 40ch;
-}
-
-/* Telemóvel: foto vertical com as pessoas em baixo; o texto fica em cima, dentro do banner. */
-@media (max-width: 860px) {
-  .hm-hero {
-    align-items: flex-start;
-    min-height: 0;
-    height: calc(125vw + var(--header-height));
-  }
-  .hm-hero .hm-hero-img {
-    object-position: center bottom;
-  }
-  .hm-hero .hm-hero-tint {
-    background:
-      linear-gradient(
-        180deg,
-        var(--t-deep) 0%,
-        color-mix(in oklab, var(--t-deep) 75%, transparent) 40%,
-        transparent 60%
-      ),
-      linear-gradient(0deg, color-mix(in oklab, var(--t-deep) 70%, transparent) 0%, transparent 18%);
-  }
-  /* O texto ocupa o banner todo: título em cima, botões em baixo (sobre a faixa escura) */
-  .hm-hero .lp-hero-inner {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    padding-top: calc(var(--header-height) + 1.5rem);
-    padding-bottom: 1.25rem;
-  }
-  .hm-hero .lp-kicker {
-    display: none;
-  }
-  .hm-hero .lp-title {
-    margin-top: 0;
-    font-size: clamp(2.2rem, 9.5vw, 3.4rem);
-  }
-  .hm-hero .lp-headline {
-    margin-top: 0.9rem;
-    font-size: 1rem;
-  }
-  .hm-hero .lp-actions {
-    margin-top: auto;
-    flex-wrap: nowrap;
-    gap: 0.6rem;
-  }
-  .hm-hero .lp-btn {
-    width: auto;
-    flex: 1;
-    min-height: 3rem;
-    padding: 0 1rem;
-    font-size: 0.95rem;
-  }
 }

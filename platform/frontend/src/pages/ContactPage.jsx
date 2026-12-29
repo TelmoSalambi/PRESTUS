@@ -42,10 +42,18 @@ export default function ContactPage() {
               {COMPANY.email}
             </a>
             <div className="cb-actions ct-actions">
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="x-btn x-btn-dark">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="x-btn x-btn-dark"
+              >
                 {page.whatsappCta}
               </a>
-              <a href={buildMailtoUrl(page.emailSubject, page.emailBody)} className="x-btn x-btn-outline">
+              <a
+                href={buildMailtoUrl(page.emailSubject, page.emailBody)}
+                className="x-btn x-btn-outline"
+              >
                 {page.emailCta}
               </a>
             </div>
