@@ -800,3 +800,170 @@
     display: none;
   }
 }
+
+/* ---------- Ecrãs pequenos: nada cortado e ligações à medida do dedo ---------- */
+.x-doc > *,
+.x-doc-meta > div:first-child > * {
+  min-width: 0;
+}
+
+.x-doc h3,
+.x-doc-meta dd,
+.ct-email {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  .x-doc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ft-list,
+  .ft-areas {
+    row-gap: 0;
+  }
+  .ft-list a,
+  .ft-muted,
+  .hm-office-foot a,
+  .ct-office a,
+  .ct-email,
+  .lp-next-row a,
+  .x-link {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+  .ft-areas a {
+    display: block;
+  }
+  .ft-areas a::before {
+    top: calc(0.6rem + 0.5lh - 0.25rem);
+  }
+  .pi-crumbs a,
+  .lp-crumbs a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    margin-block: -0.6rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .lp-btn {
+    max-width: 100%;
+    padding-inline: 1rem;
+    text-align: center;
+  }
+  .ar-card dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 350px) {
+  .ar-card dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-btn {
+    font-size: 0.93rem;
+  }
+}
+
+/* O número do alvará fica inteiro numa linha e o botão de copiar passa para baixo */
+@media (max-width: 420px) {
+  .x-doc-meta > div:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .x-doc-meta > div:first-child > :last-child {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0.6rem;
+  }
+  .x-doc-meta dt {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .hm-hero .lp-btn,
+  .ar-hero .lp-btn {
+    padding-inline: 0.7rem;
+  }
+}
+
+/* Tablet em pé e telemóvel deitado: banner como no computador, com o texto ao lado da foto */
+@media (min-width: 601px) and (max-width: 860px) {
+  .lp-hero .lp-btn {
+    width: auto;
+  }
+  .ar-hero .lp-title {
+    font-size: clamp(2.4rem, 6vw, 3.2rem);
+  }
+  /* A foto fica na metade direita, com a pessoa à vista; o texto na esquerda */
+  .ar-hero .lp-hero-media,
+  .pi-photo .lp-hero-media {
+    left: 42%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 45%);
+  }
+  .ar-hero .lp-hero-img {
+    object-position: var(--focus, 60%) 30%;
+  }
+  .ar-hero .lp-headline,
+  .pi-photo .pi-title,
+  .pi-photo .pi-lead {
+    max-width: 52vw;
+  }
+  .pi-photo .pi-title {
+    font-size: clamp(2.3rem, 6vw, 3.2rem);
+  }
+  /* Página inicial: as pessoas ficam acima do cartão das credenciais */
+  .hm-hero .lp-hero-media {
+    bottom: 120px;
+    height: 50vw;
+  }
+  .hm-hero .lp-hero-media img {
+    object-position: right bottom;
+  }
+  .hm-hero .lp-headline {
+    max-width: 33vw;
+  }
+  .hm-hero .hm-hero-tint {
+    background: linear-gradient(90deg, var(--t-deep) 12%, transparent 44%);
+  }
+  .hm-hero .lp-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Ecrãs baixos (telemóvel deitado): barra fina e cartões que não se empilham */
+@media (max-height: 520px) {
+  .lp-hero,
+  .hm-hero {
+    min-height: 0;
+  }
+  .st-head,
+  .st-card {
+    position: static;
+  }
+  .st-card {
+    min-height: 0;
+  }
+}
+
+@media (max-height: 520px) and (max-width: 860px) {
+  .mb-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding-block: 0;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1000px) {
+  .lp-hero .lp-btn-glass {
+    background-color: var(--glass-strong);
+  }
+  .hm-hero .lp-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

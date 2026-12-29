@@ -458,7 +458,7 @@
 }
 
 /* Tablet: a foto fica mais baixa para as pessoas não ficarem atrás do texto */
-@media (min-width: 861px) and (max-width: 1240px) {
+@media (min-width: 601px) and (max-width: 1240px) {
   .hm-hero .lp-hero-media {
     top: auto;
     bottom: 0;
@@ -485,7 +485,7 @@
 }
 
 /* Telemóvel: foto vertical com as pessoas em baixo; o texto fica em cima, dentro do banner */
-@media (max-width: 860px) {
+@media (max-width: 600px) {
   .hm-hero {
     --photo-h: calc(125vw + var(--header-height));
     grid-template-rows: var(--photo-h) auto;
@@ -689,7 +689,7 @@
 }
 
 /* Telemóvel: a foto enche o topo do banner e o texto assenta na parte escura */
-@media (max-width: 860px) {
+@media (max-width: 600px) {
   .ar-hero {
     min-height: 0;
   }
@@ -854,7 +854,7 @@
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 379px) {
   .hm-hero .lp-btn-glass {
     display: none;
   }
@@ -916,7 +916,7 @@
   color: var(--t-accent);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 600px) {
   .pi-photo {
     padding-top: 62vw;
   }

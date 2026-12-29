@@ -71,6 +71,10 @@ guarda dados: abre o WhatsApp ou o e-mail do visitante com a mensagem escrita.
 
 - Barra de vidro no fundo com Início, Serviços, Ligar e WhatsApp (até 860 px). Não juntar outros botões flutuantes.
 - As 10 áreas da página inicial passam a carrossel até 600 px.
+- **Banners:** foto em cima e texto em baixo só até 600 px. De 601 a 860 px (tablet em pé, telemóvel deitado) o texto
+  fica à esquerda e a foto à direita, com a pessoa à vista.
+- Ecrãs baixos (até 520 px de altura): barra fina e passos sem empilhar.
+- Ligações com pelo menos 40 px de altura e campos com letra de 16 px, para o iPhone não aproximar a página.
 
 ## Não fazer
 

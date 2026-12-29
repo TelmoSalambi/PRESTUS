@@ -24,7 +24,7 @@ import { SERVICES } from '../content/services.js';
 import { trackSpotlight } from '../lib/spotlight.js';
 
 // Até este ponto de quebra usa-se o banner vertical (desenho do dono para telemóvel).
-const BANNER_MOBILE_QUERY = '(max-width: 860px)';
+const BANNER_MOBILE_QUERY = '(max-width: 600px)';
 
 function srcSet(slug, format) {
   return imagesManifest[slug].widths.map((w) => `/img/${slug}-${w}.${format} ${w}w`).join(', ');

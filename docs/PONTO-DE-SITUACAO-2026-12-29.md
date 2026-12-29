@@ -1,6 +1,6 @@
 # PRESTUS — Ponto de situação (29/12/2026)
 
-Novo desenho aplicado no ramo `pagina-inicial-secoes`. **Não está em produção**: o `main` não foi alterado.
+Novo desenho publicado em prestus.vercel.app a 29/12/2026, com autorização do dono (ramo `pagina-inicial-secoes` junto ao `main`).
 Regras do desenho: `DESIGN.md`. Plano de origem: `PONTO-DE-SITUACAO-2026-12-28.md`.
 
 ## Feito
@@ -30,6 +30,9 @@ Regras do desenho: `DESIGN.md`. Plano de origem: `PONTO-DE-SITUACAO-2026-12-28.m
 Lint e build sem erros; todas as páginas PT e EN em 1440 e 390 px, mais 1024 e 320 px na página inicial; sem
 deslocamento horizontal; contraste medido sobre as fotografias nos textos dos banners, menus e etiquetas (4,5:1 ou mais).
 Só no Chrome: **falta ver no Safari e no Firefox**, e num telemóvel real.
+
+Responsividade: 30 páginas em 12 tamanhos (320 a 2560 px, incluindo telemóvel deitado), sem texto cortado nem
+deslocamento horizontal.
 
 ## Escolhas a confirmar pelo dono
 
